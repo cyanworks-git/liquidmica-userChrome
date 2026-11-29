@@ -184,6 +184,15 @@
         transparent !important;
 }
 
+/* Keep the header's empty area on the normal cursor; only controls are clickable. */
+#panel-sidebar-header {
+    cursor: default !important;
+}
+
+#panel-sidebar-header :is(button, toolbarbutton, [role="button"], .panel-sidebar-actions) {
+    cursor: pointer !important;
+}
+
 
 /* =====================================================================
    5. ALL LEFT SIDEBAR BUTTONS — LIQUID GLASS BASE
@@ -2056,7 +2065,35 @@ menupopup:not(.in-menulist)
 
     #main-window:not([lwtheme-brighttext]):not([lwt-default-theme-in-dark-mode="true"])
     #panel-sidebar-header {
+      background-color: rgba(250, 251, 252, 0.80) !important;
+      background-image: none !important;
+      backdrop-filter: blur(24px) saturate(112%) brightness(104%) !important;
+      -webkit-backdrop-filter: blur(24px) saturate(112%) brightness(104%) !important;
       box-shadow: inset 0 -1px 0 rgba(55, 63, 73, 0.12) !important;
+    }
+
+    @supports not (backdrop-filter: blur(1px)) {
+      #main-window:not([lwtheme-brighttext]):not([lwt-default-theme-in-dark-mode="true"])
+      #panel-sidebar-header {
+        background-color: rgba(250, 251, 252, 0.97) !important;
+      }
+    }
+
+    #main-window:not([lwtheme-brighttext]):not([lwt-default-theme-in-dark-mode="true"])
+    #panel-sidebar-header .panel-sidebar-actions,
+    #main-window:not([lwtheme-brighttext]):not([lwt-default-theme-in-dark-mode="true"])
+    #panel-sidebar-header .panel-sidebar-actions
+    :is(.toolbarbutton-icon, .toolbarbutton-badge-stack, svg, image) {
+      color: rgb(37, 40, 44) !important;
+      fill: currentColor !important;
+      --toolbarbutton-icon-fill: currentColor !important;
+      --toolbarbutton-icon-fill-attention: currentColor !important;
+    }
+
+    #main-window:not([lwtheme-brighttext]):not([lwt-default-theme-in-dark-mode="true"])
+    #panel-sidebar-header .panel-sidebar-actions
+    :is(.toolbarbutton-icon, svg, image) {
+      filter: brightness(0) saturate(100%) !important;
     }
 
     #main-window:not([lwtheme-brighttext]):not([lwt-default-theme-in-dark-mode="true"])
@@ -2064,6 +2101,126 @@ menupopup:not(.in-menulist)
       box-shadow:
         0 14px 34px rgba(26, 42, 64, 0.16),
         inset 0 1px 0 rgba(255, 255, 255, 0.86) !important;
+    }
+  }
+}
+
+/* In the dark browser theme, explicitly tint Floorp's monochrome rail
+   glyphs. Set the icon tokens on the icon nodes themselves because some
+   Floorp controls define their own toolbarbutton fill token. Web-panel and
+   extension artwork remains untouched. */
+@media (-moz-pref("browser.theme.toolbar-theme", 0)) {
+  @-moz-document url("chrome://browser/content/browser.xhtml") {
+    #panel-sidebar-header {
+      color-scheme: dark !important;
+      color: rgba(255, 255, 255, 0.96) !important;
+      /* Preserve the native Mica surface, but deepen its dark tint slightly. */
+      box-shadow:
+        inset 0 0 0 9999px rgba(0, 0, 0, 0.42),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.10) !important;
+      border-bottom-color: rgba(255, 255, 255, 0.10) !important;
+    }
+
+    #panel-sidebar-header .panel-sidebar-actions,
+    #panel-sidebar-header .panel-sidebar-actions
+    :is(.toolbarbutton-icon, .toolbarbutton-badge-stack, svg, image) {
+      color: rgba(255, 255, 255, 0.96) !important;
+      fill: currentColor !important;
+      --toolbarbutton-icon-fill: currentColor !important;
+      --toolbarbutton-icon-fill-attention: currentColor !important;
+    }
+
+    #panel-sidebar-header .panel-sidebar-actions
+    :is(img, image)[src^="chrome://"] {
+      filter: brightness(0) invert(1) !important;
+    }
+
+    /* The navigation controls may not use .panel-sidebar-actions in every
+       Floorp build. Cover the actual header buttons and their icon nodes too. */
+    #panel-sidebar-header :is(button, toolbarbutton) {
+      color: rgba(255, 255, 255, 0.96) !important;
+      --toolbarbutton-icon-fill: currentColor !important;
+      --toolbarbutton-icon-fill-attention: currentColor !important;
+    }
+
+    #panel-sidebar-header :is(button, toolbarbutton)
+    :is(.toolbarbutton-icon, .toolbarbutton-badge-stack, svg, img, image) {
+      color: rgba(255, 255, 255, 0.96) !important;
+      fill: currentColor !important;
+      filter: brightness(0) invert(1) !important;
+    }
+
+    #panel-sidebar-select-box,
+    #panel-sidebar-select-box .panel-sidebar-panel {
+      color: rgba(255, 255, 255, 0.94) !important;
+      --toolbarbutton-icon-fill: currentColor !important;
+      --toolbarbutton-icon-fill-attention: currentColor !important;
+    }
+
+    #panel-sidebar-select-box .panel-sidebar-panel
+    > :is(.toolbarbutton-icon, .toolbarbutton-badge-stack) {
+      color: rgba(255, 255, 255, 0.94) !important;
+      --toolbarbutton-icon-fill: currentColor !important;
+      --toolbarbutton-icon-fill-attention: currentColor !important;
+    }
+
+    #panel-sidebar-select-box .panel-sidebar-panel
+    > :is(img, image)[src^="chrome://"] {
+      filter: brightness(0) invert(1) !important;
+    }
+  }
+}
+
+/* Floating sidebar windows keep the dark native header overlay even when
+   the content area is in light mode. Override the whole header surface here
+   (including the inset overlay), and let the native Mica/backdrop show
+   through a bright translucent layer. */
+@-moz-document url("chrome://browser/content/browser.xhtml") {
+  :root:has(#panel-sidebar-box[data-floating="true"]) #panel-sidebar-header {
+    color-scheme: light !important;
+    color: rgb(37, 40, 44) !important;
+    background-color: rgba(255, 255, 255, 0.68) !important;
+    background-image: none !important;
+    backdrop-filter: blur(24px) saturate(115%) brightness(1.12) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(115%) brightness(1.12) !important;
+    box-shadow:
+      inset 0 0 0 9999px rgba(255, 255, 255, 0.46),
+      inset 0 -1px 0 rgba(40, 46, 54, 0.12) !important;
+    border: 0 !important;
+    border-bottom: 1px solid rgba(40, 46, 54, 0.10) !important;
+  }
+
+  @supports not (backdrop-filter: blur(1px)) {
+    :root:has(#panel-sidebar-box[data-floating="true"]) #panel-sidebar-header {
+      background-color: rgba(255, 255, 255, 0.97) !important;
+      box-shadow: inset 0 -1px 0 rgba(40, 46, 54, 0.12) !important;
+    }
+  }
+}
+
+/* Keep the detached header dark in the dark browser theme. */
+@media (-moz-pref("browser.theme.toolbar-theme", 0)) {
+  @-moz-document url("chrome://browser/content/browser.xhtml") {
+    :root:has(#panel-sidebar-box[data-floating="true"]) #panel-sidebar-header {
+      color-scheme: dark !important;
+      color: rgba(255, 255, 255, 0.96) !important;
+      background-color: rgba(24, 26, 29, 0.68) !important;
+      backdrop-filter: blur(24px) saturate(110%) brightness(0.82) !important;
+      -webkit-backdrop-filter: blur(24px) saturate(110%) brightness(0.82) !important;
+      box-shadow:
+        inset 0 0 0 9999px rgba(0, 0, 0, 0.38),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.10) !important;
+      border-bottom-color: rgba(255, 255, 255, 0.10) !important;
+    }
+
+    :root:has(#panel-sidebar-box[data-floating="true"]) #panel-sidebar-header .panel-sidebar-actions,
+    :root:has(#panel-sidebar-box[data-floating="true"]) #panel-sidebar-header .panel-sidebar-actions
+    :is(.toolbarbutton-icon, .toolbarbutton-badge-stack, svg, image) {
+      color: rgba(255, 255, 255, 0.96) !important;
+      fill: currentColor !important;
+      filter: none !important;
+      --toolbarbutton-icon-fill: currentColor !important;
+      --toolbarbutton-icon-fill-attention: currentColor !important;
     }
   }
 }

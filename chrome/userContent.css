@@ -1346,14 +1346,14 @@
       :is(#commonDialogWindow, #commonDialog, #bookmarkpropertiesdialog, #dialogGrid) {
         background: transparent !important;
       }
-      :is(#commonDialog, dialog)::part(dialog-button),
+      :is(#commonDialog, dialog):not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button),
       moz-button::part(button) {
         color: rgb(32, 42, 55) !important;
         background: rgba(255, 255, 255, 0.58) !important;
         border-color: rgba(39, 57, 79, 0.22) !important;
         box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.86), 0 2px 8px rgba(26, 42, 64, 0.10) !important;
       }
-      :is(#commonDialog, dialog)::part(dialog-button):hover,
+      :is(#commonDialog, dialog):not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button):hover,
       moz-button:not([disabled]):hover::part(button) {
         background: rgba(42, 68, 99, 0.10) !important;
       }
@@ -1470,4 +1470,284 @@
 #pictureInPictureToggle.pip-wrapper:is([has-used], [small-video]):focus-visible {
   outline: 2px solid rgba(255, 255, 255, 0.84) !important;
   outline-offset: 1px !important;
+}
+
+/* Common dialog documents may be loaded independently of browser.xhtml. */
+@-moz-document url("chrome://global/content/commonDialog.xhtml"),
+               url("chrome://mozapps/content/handling/permissionDialog.xhtml") {
+  @media -moz-pref("browser.nova.enabled") {
+    @layer liquidmica-light {
+      :root, #commonDialog {
+        --button-border-radius: 8px !important;
+        --button-background-color-primary: rgb(112, 76, 210) !important;
+        --button-background-color-primary-hover: rgb(96, 61, 194) !important;
+        --button-background-color-primary-active: rgb(81, 47, 171) !important;
+        --button-background-color-primary-disabled: rgba(112, 76, 210, 0.55) !important;
+        --button-border-color-primary: rgba(75, 44, 157, 0.55) !important;
+        --button-border-color-primary-hover: rgba(68, 39, 144, 0.65) !important;
+        --button-border-color-primary-active: rgba(56, 30, 126, 0.70) !important;
+        --button-text-color-primary: white !important;
+        --button-text-color-primary-hover: white !important;
+        --button-text-color-primary-active: white !important;
+      }
+      :root:root:root :is(#commonDialog, dialog):not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button) {
+        appearance: none !important;
+        --button-border-radius: 8px !important;
+        --button-background-color-primary: rgb(112, 76, 210) !important;
+        --button-background-color-primary-hover: rgb(96, 61, 194) !important;
+        --button-background-color-primary-active: rgb(81, 47, 171) !important;
+        --button-text-color-primary: white !important;
+        --button-text-color-primary-hover: white !important;
+        --button-text-color-primary-active: white !important;
+        --button-border-color-primary: rgba(75, 44, 157, 0.55) !important;
+        border-radius: 8px !important;
+      }
+      :root:root:root :is(#commonDialog, dialog):not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button):default {
+        color: white !important;
+        background: rgb(112, 76, 210) !important;
+        border-color: rgba(75, 44, 157, 0.55) !important;
+      }
+      :root:root:root :is(#commonDialog, dialog):not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button):default:hover {
+        color: white !important;
+        background: rgb(96, 61, 194) !important;
+        border-color: rgba(68, 39, 144, 0.65) !important;
+      }
+      :root:root:root :is(#commonDialog, dialog):not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button):default:active {
+        background: rgb(81, 47, 171) !important;
+      }
+      :root:root:root :is(#commonDialog, dialog):not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button):default:disabled {
+        color: rgba(255, 255, 255, 0.82) !important;
+        background: rgba(112, 76, 210, 0.55) !important;
+        border-color: rgba(75, 44, 157, 0.25) !important;
+        box-shadow: none !important;
+      }
+      :root:root:root #commonDialog :is(#checkbox, input[type="checkbox"]) {
+        accent-color: rgb(112, 76, 210) !important;
+      }
+      @media (-moz-pref("browser.theme.toolbar-theme", 1)), (prefers-color-scheme: light) {
+        :root:root:root,
+        :root:root:root #commonDialog,
+        :root:root:root :is(#commonDialog, dialog):not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button) {
+          --button-background-color-primary: var(--uc-nova-common-confirm-fill, rgb(232, 222, 249)) !important;
+          --button-background-color-primary-hover: var(--uc-nova-common-confirm-hover, rgb(242, 235, 253)) !important;
+          --button-background-color-primary-active: var(--uc-nova-common-confirm-pressed, rgb(205, 185, 235)) !important;
+          --button-text-color-primary: rgb(43, 23, 72) !important;
+          --button-text-color-primary-hover: rgb(43, 23, 72) !important;
+          --button-text-color-primary-active: rgb(43, 23, 72) !important;
+        }
+        :root:root:root :is(#commonDialog, dialog):not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button):default {
+          color: rgb(43, 23, 72) !important;
+          background: var(--uc-nova-common-confirm-fill, rgb(232, 222, 249)) !important;
+          border-color: rgba(94, 63, 150, 0.35) !important;
+          box-shadow: 0 3px 9px rgba(94, 63, 150, 0.14) !important;
+        }
+        :root:root:root :is(button[default], button.primary, button[type="submit"], button[autofocus]):not([disabled]) {
+          background-color: var(--uc-nova-common-confirm-fill, rgb(232, 222, 249)) !important;
+          background-image: none !important;
+        }
+        :root:root:root :is(button[default], button.primary, button[type="submit"], button[autofocus]):not([disabled]):hover {
+          background-color: var(--uc-nova-common-confirm-hover, rgb(242, 235, 253)) !important;
+        }
+        :root:root:root :is(button[default], button.primary, button[type="submit"], button[autofocus]):not([disabled]):active {
+          background-color: var(--uc-nova-common-confirm-pressed, rgb(205, 185, 235)) !important;
+        }
+        :root:root:root :is(#commonDialog, dialog):not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button):default:hover {
+          color: rgb(43, 23, 72) !important;
+          background: var(--uc-nova-common-confirm-hover, rgb(242, 235, 253)) !important;
+          border-color: rgba(94, 63, 150, 0.45) !important;
+        }
+        :root:root:root :is(#commonDialog, dialog):not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button):default:active {
+          background: var(--uc-nova-common-confirm-pressed, rgb(205, 185, 235)) !important;
+        }
+        :root:root:root :is(#commonDialog, dialog):not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button):default:disabled {
+          color: rgba(43, 23, 72, 0.62) !important;
+          background: rgba(232, 222, 249, 0.55) !important;
+          border-color: rgba(94, 63, 150, 0.20) !important;
+          box-shadow: none !important;
+        }
+        :root:root:root :is(checkbox, input[type="checkbox"]),
+        :root:root:root #commonDialog #checkbox {
+          accent-color: rgb(121, 84, 191) !important;
+        }
+        :root:root:root checkbox[checked] > .checkbox-check {
+          appearance: none !important;
+          -moz-default-appearance: none !important;
+          width: 16px !important;
+          height: 16px !important;
+          border: 1px solid rgb(105, 70, 171) !important;
+          border-radius: 4px !important;
+          background: rgb(121, 84, 191) url("chrome://global/skin/icons/check.svg") center / 12px no-repeat !important;
+          -moz-context-properties: fill, fill-opacity !important;
+          fill: white !important;
+          fill-opacity: 1 !important;
+        }
+        :root:root:root checkbox[checked]:hover > .checkbox-check {
+          background-color: rgb(101, 65, 168) !important;
+        }
+        :root:root:root checkbox[checked][disabled] > .checkbox-check {
+          opacity: 0.55 !important;
+        }
+      }
+    }
+  }
+}
+
+/* Keep the existing Nova default-button rules in commonDialog on the
+   bookmark Save palette, without changing permission or browser panels. */
+@-moz-document url("chrome://global/content/commonDialog.xhtml") {
+  :root {
+    --uc-nova-common-confirm-fill: #be99e6;
+    --uc-nova-common-confirm-hover: #dabcf8;
+    --uc-nova-common-confirm-pressed: #af85dc;
+  }
+}
+
+/* Shared confirmation-button finish. userChrome also imports this sheet so
+   browser popups and separate prompt documents use the same palette. */
+@-moz-document url("chrome://browser/content/browser.xhtml"),
+               url("chrome://global/content/commonDialog.xhtml"),
+               url("chrome://mozapps/content/handling/permissionDialog.xhtml") {
+  :root {
+    --uc-action-scheme: light dark;
+    --uc-confirm-text: light-dark(rgb(29, 24, 39), rgb(249, 246, 255));
+    --uc-confirm-top: light-dark(rgb(255 255 255 / 68%), rgb(225 209 255 / 22%));
+    /* Use the bookmark Save button's lavender as the confirmation accent. */
+    --uc-confirm-fill: light-dark(rgb(190, 153, 230), rgb(82, 62, 113));
+    --uc-confirm-hover: light-dark(rgb(218, 188, 248), rgb(102, 79, 139));
+    --uc-confirm-pressed: light-dark(rgb(175, 133, 220), rgb(66, 48, 97));
+    --uc-secondary-fill: light-dark(rgb(244, 244, 247), rgb(49, 48, 56));
+    --uc-secondary-hover: light-dark(rgb(237, 220, 254), rgb(82, 65, 111));
+    --uc-secondary-pressed: light-dark(rgb(216, 191, 244), rgb(65, 51, 91));
+    --uc-confirm-edge: light-dark(rgb(38 33 49 / 21%), rgb(255 255 255 / 22%));
+    --uc-confirm-hover-edge: var(--uc-confirm-edge);
+    --uc-confirm-focus: light-dark(rgb(62, 54, 74), rgb(219, 211, 231));
+    --uc-confirm-sheen: light-dark(rgb(255 255 255 / 90%), rgb(255 255 255 / 26%));
+    --uc-confirm-lower-rim: light-dark(rgb(52 34 75 / 13%), rgb(9 5 16 / 25%));
+    --uc-confirm-shade: light-dark(rgb(45 36 62 / 22%), rgb(0 0 0 / 42%));
+    --uc-confirm-glass: linear-gradient(180deg, var(--uc-confirm-top), transparent 56%, var(--uc-confirm-lower-rim));
+    --uc-confirm-raised: inset 0 1px 0 var(--uc-confirm-sheen),
+      inset 0 -1px 1px var(--uc-confirm-lower-rim), 0 2px 4px var(--uc-confirm-shade);
+    --uc-confirm-raised-hover: inset 0 1px 0 var(--uc-confirm-sheen),
+      inset 0 -1px 1px var(--uc-confirm-lower-rim), 0 3px 6px var(--uc-confirm-shade);
+    --uc-confirm-inset: inset 0 2px 3px var(--uc-confirm-shade);
+  }
+  @media (-moz-pref("browser.theme.toolbar-theme", 1)) {
+    :root { --uc-action-scheme: light; }
+  }
+  @media (-moz-pref("browser.theme.toolbar-theme", 0)) {
+    :root { --uc-action-scheme: dark; }
+  }
+}
+
+@-moz-document url("chrome://global/content/commonDialog.xhtml"),
+               url("chrome://mozapps/content/handling/permissionDialog.xhtml") {
+  @media (forced-colors: none) {
+    @layer liquidmica-light {
+      :root:root:root :is(dialog#commonDialog, window > dialog):not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button):default:not(:disabled),
+      :root:root:root :is(dialog#commonDialog, window > dialog):not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"])) > button[dlgtype="accept"]:not([disabled], :disabled) {
+        --uc-dialog-action-fill: var(--uc-confirm-fill);
+        --uc-dialog-action-hover: var(--uc-confirm-hover);
+        --uc-dialog-action-pressed: var(--uc-confirm-pressed);
+      }
+      :root:root:root :is(dialog#commonDialog, window > dialog):not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button):not(:disabled),
+      :root:root:root :is(dialog#commonDialog, window > dialog):not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"])) > button[dlgtype]:not([disabled], :disabled) {
+        --button-background-color-primary: var(--uc-confirm-fill) !important;
+        --button-background-color-primary-hover: var(--uc-confirm-hover) !important;
+        --button-background-color-primary-active: var(--uc-confirm-pressed) !important;
+        --button-border-color-primary: var(--uc-confirm-edge) !important;
+        --button-border-color-primary-hover: var(--uc-confirm-edge) !important;
+        --button-border-color-primary-active: var(--uc-confirm-edge) !important;
+        --button-text-color-primary: var(--uc-confirm-text) !important;
+        --button-text-color-primary-hover: var(--uc-confirm-text) !important;
+        --button-text-color-primary-active: var(--uc-confirm-text) !important;
+        color-scheme: var(--uc-action-scheme) !important;
+        color: var(--uc-confirm-text) !important;
+        background-color: var(--uc-dialog-action-fill, var(--uc-secondary-fill)) !important;
+        background-image: var(--uc-confirm-glass) !important;
+        border: 1px solid var(--uc-confirm-edge) !important;
+        outline: none !important;
+        box-shadow: var(--uc-confirm-raised) !important;
+      }
+      :root:root:root :is(dialog#commonDialog, window > dialog):not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button):not(:disabled):hover,
+      :root:root:root :is(dialog#commonDialog, window > dialog):not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"])) > button[dlgtype]:not([disabled], :disabled):hover {
+        color: var(--uc-confirm-text) !important;
+        background-color: var(--uc-dialog-action-hover, var(--uc-secondary-hover)) !important;
+        background-image: var(--uc-confirm-glass) !important;
+        border-color: var(--uc-confirm-edge) !important;
+        box-shadow: var(--uc-confirm-raised-hover) !important;
+      }
+      :root:root:root :is(dialog#commonDialog, window > dialog):not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button):not(:disabled):active,
+      :root:root:root :is(dialog#commonDialog, window > dialog):not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"])) > button[dlgtype]:not([disabled], :disabled):active {
+        color: var(--uc-confirm-text) !important;
+        background-color: var(--uc-dialog-action-pressed, var(--uc-secondary-pressed)) !important;
+        background-image: none !important;
+        border-color: var(--uc-confirm-edge) !important;
+        box-shadow: var(--uc-confirm-inset) !important;
+      }
+      :root:root:root :is(dialog#commonDialog, window > dialog):not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button):not(:disabled):focus-visible,
+      :root:root:root :is(dialog#commonDialog, window > dialog):not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"])) > button[dlgtype]:not([disabled], :disabled):focus-visible {
+        outline: 1px solid var(--uc-confirm-focus) !important;
+        outline-offset: 2px !important;
+      }
+    }
+  }
+}
+
+/* Finish for in-browser confirmation prompts. Keep the XUL button's native
+   [default] color rules and the existing secondary-button decoration. */
+@-moz-document url("chrome://global/content/commonDialog.xhtml") {
+  @media (forced-colors: none) {
+    @layer liquidmica-light {
+      :root[subdialog]:root:root #commonDialog[windowtype="prompt:confirmEx"],
+      :root[subdialog]:root:root #commonDialog[windowtype="prompt:confirmEx"]::part(dialog-button) {
+        color-scheme: var(--uc-action-scheme) !important;
+        --button-border-radius: 8px !important;
+        --button-border: 1px solid var(--uc-confirm-edge) !important;
+        --button-background-color: var(--uc-secondary-fill) !important;
+        --button-background-color-hover: var(--uc-secondary-hover) !important;
+        --button-background-color-active: var(--uc-secondary-pressed) !important;
+        --button-text-color: var(--uc-confirm-text) !important;
+        --button-text-color-hover: var(--uc-confirm-text) !important;
+        --button-text-color-active: var(--uc-confirm-text) !important;
+        --button-border-color-hover: var(--uc-confirm-edge) !important;
+        --button-border-color-active: var(--uc-confirm-edge) !important;
+        /* Match the bookmark Save reference, with dark text in light mode. */
+        --uc-confirmex-accept-text: light-dark(#130d1b, #f9f6ff);
+        --uc-confirmex-accept-edge: light-dark(transparent, rgb(255 255 255 / 16%));
+        --button-background-color-primary: var(--uc-confirm-fill, light-dark(#be99e6, #523e71)) !important;
+        --button-background-color-primary-hover: var(--uc-confirm-hover) !important;
+        --button-background-color-primary-active: var(--uc-confirm-pressed) !important;
+        --button-background-color-primary-disabled: color-mix(in srgb, var(--uc-confirm-fill) 50%, transparent) !important;
+        --button-text-color-primary: var(--uc-confirmex-accept-text) !important;
+        --button-text-color-primary-hover: var(--uc-confirmex-accept-text) !important;
+        --button-text-color-primary-active: var(--uc-confirmex-accept-text) !important;
+        --button-text-color-primary-disabled: var(--button-text-color-disabled) !important;
+        --button-border-color-primary: var(--uc-confirmex-accept-edge) !important;
+        --button-border-color-primary-hover: var(--uc-confirmex-accept-edge) !important;
+        --button-border-color-primary-active: var(--uc-confirmex-accept-edge) !important;
+        --button-border-color-primary-disabled: var(--uc-confirm-edge) !important;
+      }
+
+      :root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]::part(dialog-button) {
+        background-image: var(--uc-confirm-glass) !important;
+        box-shadow: var(--uc-confirm-raised) !important;
+      }
+      :root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]::part(dialog-button):hover {
+        box-shadow: var(--uc-confirm-raised-hover) !important;
+      }
+      :root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]::part(dialog-button):active {
+        background-image: none !important;
+        box-shadow: var(--uc-confirm-inset) !important;
+      }
+      :root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]::part(dialog-button):disabled {
+        background-image: none !important;
+        box-shadow: none !important;
+      }
+      :root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]::part(dialog-button):focus-visible {
+        outline: 1px solid var(--uc-confirm-focus) !important;
+        outline-offset: 2px !important;
+      }
+
+    }
+  }
 }

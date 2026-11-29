@@ -2,6 +2,55 @@
 @import url("userContent.css");
 @import url("menu_icons.css");
 
+/* Short, single divider between the two horizontal split tabs. */
+@-moz-document url("chrome://browser/content/browser.xhtml") {
+  #tabbrowser-tabs[orient="horizontal"] tab-split-view-wrapper
+  > .tabbrowser-tab:last-child > .tab-stack {
+    position: relative !important;
+    border-inline-start: 1px solid transparent !important;
+    border-image: none !important;
+    --uc-split-divider-color: light-dark(rgba(39, 57, 79, 0.25), rgba(255, 255, 255, 0.28));
+  }
+
+  #tabbrowser-tabs[orient="horizontal"] tab-split-view-wrapper
+  > .tabbrowser-tab:last-child::before {
+    content: none !important;
+    display: none !important;
+  }
+
+  #tabbrowser-tabs[orient="horizontal"] tab-split-view-wrapper
+  > .tabbrowser-tab:last-child > .tab-stack::before {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    inset-inline-start: 0 !important;
+    inset-block: 0 !important;
+    margin-block: auto !important;
+    width: 1px !important;
+    height: 14px !important;
+    border: 0 !important;
+    border-radius: 1px !important;
+    background: var(--uc-split-divider-color) !important;
+    box-shadow: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    pointer-events: none !important;
+    z-index: 3 !important;
+  }
+
+  :root:not([lwtheme-brighttext]):not([lwt-default-theme-in-dark-mode="true"])
+  #tabbrowser-tabs[orient="horizontal"] tab-split-view-wrapper
+  > .tabbrowser-tab:last-child > .tab-stack {
+    --uc-split-divider-color: rgba(39, 57, 79, 0.25);
+  }
+
+  :root:is([lwtheme-brighttext], [lwt-default-theme-in-dark-mode="true"])
+  #tabbrowser-tabs[orient="horizontal"] tab-split-view-wrapper
+  > .tabbrowser-tab:last-child > .tab-stack {
+    --uc-split-divider-color: rgba(255, 255, 255, 0.28);
+  }
+}
+
 /* Inlined light-theme rules (formerly CSS/liquidmica_light.css). */
 /* Liquid Mica light palette for browser chrome.
  * The browser can expose theme colors independently for toolbar fields,
@@ -158,10 +207,7 @@
       tab-split-view-wrapper::before {
         border-color: rgba(39, 57, 79, 0.32) !important;
       }
-      #tabbrowser-tabs[orient="horizontal"] tab-split-view-wrapper:not([hasactivetab]) > .tabbrowser-tab:last-child::before,
-      #tabbrowser-tabs[orient="vertical"][expanded] tab-split-view-wrapper > .tabbrowser-tab:last-child::before,
-      #tabbrowser-tabs[orient="vertical"]:not([expanded]) tab-split-view-wrapper:not([hasactivetab]) > .tabbrowser-tab:first-child::after,
-      #vertical-tabs[visible]::after {
+      #tabbrowser-tabs[orient="horizontal"] tab-split-view-wrapper:not([hasactivetab]) > .tabbrowser-tab:last-child::before {
         background: rgba(39, 57, 79, 0.42) !important;
         opacity: 1 !important;
       }
@@ -177,18 +223,17 @@
          of #sidebar-box. Its own button tokens must be overridden here. */
       *|sidebar-main {
         color: var(--uc-light-text) !important;
+        /* The general light hover is too faint over the translucent launcher. */
+        --uc-sidebar-launcher-hover: rgba(48, 55, 66, 0.18) !important;
+        --uc-sidebar-launcher-hover-border: rgba(48, 55, 66, 0.28) !important;
         --button-background-color: transparent !important;
-        --button-background-color-hover: var(--uc-light-hover) !important;
         --button-background-color-active: var(--uc-light-active) !important;
         --button-background-color-selected: var(--uc-light-active) !important;
         --button-background-color-ghost: transparent !important;
-        --button-background-color-ghost-hover: var(--uc-light-hover) !important;
         --button-background-color-ghost-active: var(--uc-light-active) !important;
         --button-background-color-ghost-selected: var(--uc-light-active) !important;
-        --button-border-color-hover: var(--uc-light-border) !important;
         --button-border-color-active: var(--uc-light-strong-border) !important;
         --button-border-color-selected: var(--uc-light-strong-border) !important;
-        --button-border-color-ghost-hover: var(--uc-light-border) !important;
         --button-border-color-ghost-active: var(--uc-light-strong-border) !important;
         --button-border-color-ghost-selected: var(--uc-light-strong-border) !important;
         --button-text-color: var(--uc-light-text) !important;
@@ -263,7 +308,7 @@
         backdrop-filter: blur(8px) saturate(125%) !important;
         -webkit-backdrop-filter: blur(8px) saturate(125%) !important;
       }
-      #urlbar .searchmode-switcher {
+      :is(#urlbar, #searchbar-new, #searchbar) .searchmode-switcher {
         color-scheme: light !important;
         color: var(--uc-light-text) !important;
         background: transparent !important;
@@ -323,7 +368,7 @@
         --uc-context-active: transparent !important;
         --uc-context-border: transparent !important;
       }
-      panel,
+      panel:not(.autoscroller),
       menupopup {
         --panel-background: transparent !important;
         --panel-background-color: transparent !important;
@@ -337,6 +382,26 @@
         border-color: var(--uc-light-border) !important;
         box-shadow: 0 14px 34px rgba(26, 42, 64, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.86) !important;
         backdrop-filter: blur(var(--uc-panel-glass-blur, 28px)) saturate(116%) brightness(104%) !important;
+      }
+      /* The bookmark editor has its own dark arrow-content override. */
+      #editBookmarkPanel {
+        color-scheme: light !important;
+        color: var(--uc-light-text) !important;
+        --uc-aux-panel-text: var(--uc-light-text) !important;
+        --uc-aux-panel-muted-text: var(--uc-light-muted) !important;
+        --uc-aux-field-bg: var(--uc-light-field) !important;
+        --uc-aux-button-bg: rgba(255, 255, 255, 0.54) !important;
+        --uc-aux-panel-border: var(--uc-light-border) !important;
+      }
+      #editBookmarkPanel .panel-arrowcontent {
+        color: var(--uc-light-text) !important;
+        background: rgba(252, 253, 255, 0.84) !important;
+        background-color: rgba(252, 253, 255, 0.84) !important;
+        background-image: none !important;
+        border: 1px solid var(--uc-light-border) !important;
+        box-shadow: 0 14px 34px rgba(26, 42, 64, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.86) !important;
+        backdrop-filter: blur(var(--uc-panel-glass-blur, 28px)) saturate(116%) brightness(104%) !important;
+        -webkit-backdrop-filter: blur(var(--uc-panel-glass-blur, 28px)) saturate(116%) brightness(104%) !important;
       }
       #tab-preview-panel {
         color-scheme: light !important;
@@ -593,6 +658,219 @@
         box-shadow: none !important;
       }
     }
+  }
+}
+
+
+/* Search-engine selector: neutral light hover; keep the nested dropmarker
+   from inheriting the white/dark-theme button highlight. */
+@-moz-document url("chrome://browser/content/browser.xhtml") {
+  @media (-moz-pref("browser.theme.toolbar-theme", 1)), (prefers-color-scheme: light) {
+    @layer liquidmica-light {
+      :is(#urlbar, #searchbar-new, #searchbar) .searchmode-switcher {
+        color-scheme: light !important;
+        color: rgb(32, 42, 55) !important;
+        --button-background-color: transparent !important;
+        --button-background-color-hover: rgba(42, 68, 99, 0.10) !important;
+        --button-background-color-active: rgba(42, 68, 99, 0.16) !important;
+        --button-border-color: rgba(39, 57, 79, 0.20) !important;
+        --button-border: 0 !important;
+        --button-border-color-hover: transparent !important;
+        --button-border-color-active: transparent !important;
+        --button-border-color-selected: transparent !important;
+        --button-border-color-ghost-hover: transparent !important;
+        --button-border-color-ghost-active: transparent !important;
+        --button-border-color-ghost-selected: transparent !important;
+        --button-border-color-muted: transparent !important;
+        --button-border-color-muted-hover: transparent !important;
+        --button-border-color-muted-active: transparent !important;
+        --button-border-color-muted-selected: transparent !important;
+        --toolbarbutton-icon-fill: rgb(32, 42, 55) !important;
+        --toolbarbutton-icon-fill-attention: rgb(32, 42, 55) !important;
+        background-color: transparent !important;
+        border-color: transparent !important;
+        box-shadow: none !important;
+      }
+
+      :is(#urlbar, #searchbar-new, #searchbar) .searchmode-switcher:is(:hover, :focus-visible, :active, [open], [aria-expanded="true"]) {
+        color: rgb(32, 42, 55) !important;
+        background-color: rgba(42, 68, 99, 0.09) !important;
+        border: 1px solid rgba(39, 57, 79, 0.38) !important;
+        box-shadow: 0 2px 7px rgba(26, 42, 64, 0.10) !important;
+      }
+
+      :is(#urlbar, #searchbar-new, #searchbar) .searchmode-switcher::part(button) {
+        color: rgb(32, 42, 55) !important;
+        --toolbarbutton-icon-fill: rgb(32, 42, 55) !important;
+        --toolbarbutton-icon-fill-attention: rgb(32, 42, 55) !important;
+        background: transparent !important;
+        border: 0 !important;
+        box-shadow: none !important;
+      }
+
+      :is(#urlbar, #searchbar-new, #searchbar) .searchmode-switcher .searchmode-switcher-dropmarker {
+        color: rgb(32, 42, 55) !important;
+        fill: currentColor !important;
+        stroke: currentColor !important;
+        --toolbarbutton-icon-fill: rgb(32, 42, 55) !important;
+        --toolbarbutton-icon-fill-attention: rgb(32, 42, 55) !important;
+      }
+
+      /* Keep the selected engine name and exit icon legible on light glass.
+         The native close.svg uses the button's color as its context fill. */
+      :root:not([lwt-toolbar-field-focus="dark"], [lwt-toolbar-field="dark"]:not([lwt-toolbar-field-focus="light"]))
+      #urlbar[searchmode] :is(
+        .searchmode-switcher:is(:hover, :focus-visible, :active) .searchmode-switcher-title,
+        .searchmode-switcher-close:is(:hover, :focus-visible, :active)
+      ) {
+        color: var(--uc-light-text, rgb(32, 42, 55)) !important;
+
+        &.searchmode-switcher-close {
+          fill: currentColor !important;
+          fill-opacity: 1 !important;
+        }
+      }
+    }
+  }
+}
+
+/* Floorp's light chrome may use a dark OS color scheme. Follow the same
+   browser-theme markers as its sidebar, and paint only the outer button. */
+@-moz-document url("chrome://browser/content/browser.xhtml") {
+  @layer liquidmica-light {
+    :root:not([lwtheme-brighttext]):not([lwt-default-theme-in-dark-mode="true"])
+    :is(#urlbar, #searchbar-new, #searchbar) .searchmode-switcher {
+      --button-border: 0 !important;
+      --button-background-color-muted: transparent !important;
+      --button-background-color-muted-hover: transparent !important;
+      --button-background-color-muted-active: transparent !important;
+      --button-background-color-muted-selected: transparent !important;
+      --button-border-color-muted: transparent !important;
+      --button-border-color-muted-hover: transparent !important;
+      --button-border-color-muted-active: transparent !important;
+      --button-border-color-muted-selected: transparent !important;
+      color: rgb(32, 42, 55) !important;
+      background: transparent !important;
+      border: 1px solid transparent !important;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+    :root:not([lwtheme-brighttext]):not([lwt-default-theme-in-dark-mode="true"])
+    :is(#urlbar, #searchbar-new, #searchbar) .searchmode-switcher:is(:hover, :focus-visible, :active, [open], [aria-expanded="true"]) {
+      background: rgba(42, 68, 99, 0.10) !important;
+      border: 1px solid rgba(39, 57, 79, 0.38) !important;
+      box-shadow: none !important;
+    }
+    :root:not([lwtheme-brighttext]):not([lwt-default-theme-in-dark-mode="true"])
+    :is(#urlbar, #searchbar-new, #searchbar) .searchmode-switcher::part(button) {
+      background: transparent !important;
+      border: 0 !important;
+      box-shadow: none !important;
+    }
+    :root:not([lwtheme-brighttext]):not([lwt-default-theme-in-dark-mode="true"])
+    :is(#urlbar, #searchbar-new, #searchbar) .searchmode-switcher-dropmarker {
+      color: rgb(32, 42, 55) !important;
+      fill: currentColor !important;
+    }
+
+    :root:is([lwt-toolbar-field-focus="light"], [lwt-toolbar-field="light"]:not([lwt-toolbar-field-focus="dark"]),
+      [lwt-toolbar="light"]:not([lwt-toolbar-field="dark"], [lwt-toolbar-field-focus="dark"]))
+    #urlbar[searchmode] :is(
+      .searchmode-switcher:is(:hover, :focus-visible, :active) .searchmode-switcher-title,
+      .searchmode-switcher-close:is(:hover, :focus-visible, :active)
+    ) {
+      color: var(--uc-light-text, rgb(32, 42, 55)) !important;
+
+      &.searchmode-switcher-close {
+        fill: currentColor !important;
+        fill-opacity: 1 !important;
+      }
+    }
+  }
+}
+
+/* Light-mode search-engine selector: keep the chevron and hover edge dark. */
+:root:is([lwt-toolbar-field="light"], [lwt-toolbar-field-focus="light"], [lwt-popup="light"])
+#urlbar .searchmode-switcher:is(:hover, :focus-visible) {
+  color: rgb(20, 20, 20) !important;
+  --toolbarbutton-icon-fill: rgb(20, 20, 20) !important;
+  --toolbarbutton-icon-fill-attention: rgb(20, 20, 20) !important;
+  background-color: rgba(255, 255, 255, 0.72) !important;
+  border-color: rgba(0, 0, 0, 0.48) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(0, 0, 0, 0.14),
+    0 3px 9px rgba(0, 0, 0, 0.24) !important;
+}
+
+:root:is([lwt-toolbar-field="light"], [lwt-toolbar-field-focus="light"], [lwt-popup="light"])
+#urlbar .searchmode-switcher:is(:hover, :focus-visible) :is(.toolbarbutton-icon, .searchmode-switcher-button, .searchmode-switcher-arrow) {
+  color: rgb(20, 20, 20) !important;
+  fill: currentColor !important;
+  stroke: currentColor !important;
+  --toolbarbutton-icon-fill: rgb(20, 20, 20) !important;
+  --toolbarbutton-icon-fill-attention: rgb(20, 20, 20) !important;
+}
+
+:root:is([lwt-toolbar-field="light"], [lwt-toolbar-field-focus="light"], [lwt-popup="light"])
+#urlbar .searchmode-switcher:is(:hover, :focus-visible)::part(button) {
+  color: rgb(20, 20, 20) !important;
+  --toolbarbutton-icon-fill: rgb(20, 20, 20) !important;
+  --toolbarbutton-icon-fill-attention: rgb(20, 20, 20) !important;
+}
+
+
+/* Sidebar web-page context menu: the shared dark Mica block above is global,
+   so explicitly restore the light palette when Firefox's browser theme is light. */
+@-moz-document url("chrome://browser/content/browser.xhtml") {
+  @layer liquidmica-light {
+      /* Match Floorp's light-theme marker as well as the built-in theme pref;
+         the side-panel context menu can report a dark popup color-scheme even
+         while the browser chrome itself is using the light palette. */
+      :root:not([lwtheme-brighttext]):not([lwt-default-theme-in-dark-mode="true"])
+      :is(#contentAreaContextMenu, #contentAreaContextMenu menupopup) {
+        color-scheme: light !important;
+        color: rgb(32, 42, 55) !important;
+        --panel-text-color: rgb(32, 42, 55) !important;
+        --panel-color: rgb(32, 42, 55) !important;
+        --uc-context-native-tint: rgba(252, 253, 255, 0.82) !important;
+        --uc-context-native-border: rgba(39, 57, 79, 0.22) !important;
+        background: rgba(252, 253, 255, 0.82) !important;
+        background-color: rgba(252, 253, 255, 0.82) !important;
+        background-image: none !important;
+        border-color: rgba(39, 57, 79, 0.22) !important;
+      }
+
+      :root:not([lwtheme-brighttext]):not([lwt-default-theme-in-dark-mode="true"])
+      :is(#contentAreaContextMenu > .menupopup-arrowscrollbox,
+          #contentAreaContextMenu menupopup > .menupopup-arrowscrollbox) {
+        color-scheme: light !important;
+        color: rgb(32, 42, 55) !important;
+        background: transparent !important;
+        background-color: transparent !important;
+      }
+
+      :root:not([lwtheme-brighttext]):not([lwt-default-theme-in-dark-mode="true"])
+      #contentAreaContextMenu :is(menu, menuitem) {
+        color: rgb(32, 42, 55) !important;
+        text-shadow: none !important;
+      }
+
+      :root:not([lwtheme-brighttext]):not([lwt-default-theme-in-dark-mode="true"])
+      #contentAreaContextMenu :is(menu, menuitem):not([disabled], [aria-disabled="true"]):hover,
+      :root:not([lwtheme-brighttext]):not([lwt-default-theme-in-dark-mode="true"])
+      #contentAreaContextMenu :is(menu, menuitem)[_moz-menuactive="true"] {
+        color: rgb(32, 42, 55) !important;
+        background-color: var(--uc-context-light-hover-fill) !important;
+        background-image: var(--uc-context-light-hover-image) !important;
+        border-color: var(--uc-context-light-hover-edge) !important;
+        text-shadow: none !important;
+      }
+
+      :root:not([lwtheme-brighttext]):not([lwt-default-theme-in-dark-mode="true"])
+      #contentAreaContextMenu menuseparator {
+        border-color: rgba(39, 57, 79, 0.18) !important;
+      }
   }
 }
 
@@ -1027,7 +1305,7 @@
         background-image: none !important;
         text-shadow: none !important;
       }
-      #commonDialog::part(dialog-button) {
+      #commonDialog:not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button) {
         color: rgb(32, 42, 55) !important;
         background: rgba(255, 255, 255, 0.62) !important;
         background-color: rgba(255, 255, 255, 0.62) !important;
@@ -1035,15 +1313,15 @@
         border-radius: 10px !important;
         box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 3px 9px rgba(26, 42, 64, 0.10) !important;
       }
-      #commonDialog::part(dialog-button):hover {
+      #commonDialog:not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button):hover {
         background: rgba(255, 255, 255, 0.82) !important;
         background-color: rgba(255, 255, 255, 0.82) !important;
       }
-      #commonDialog::part(dialog-button):active {
+      #commonDialog:not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button):active {
         background: rgba(42, 68, 99, 0.14) !important;
         background-color: rgba(42, 68, 99, 0.14) !important;
       }
-      #commonDialog::part(dialog-button):disabled {
+      #commonDialog:not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button):disabled {
         color: rgba(32, 42, 55, 0.48) !important;
         background: rgba(39, 57, 79, 0.08) !important;
         background-color: rgba(39, 57, 79, 0.08) !important;
@@ -1087,7 +1365,7 @@
       text-shadow: none !important;
     }
     :root:is([lwt-toolbar="light"], [lwt-toolbar-field="light"], [lwt-toolbar-field-focus="light"], [lwt-popup="light"])
-    #commonDialog::part(dialog-button) {
+    #commonDialog:not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button) {
       color: rgb(32, 42, 55) !important;
       background: rgba(255, 255, 255, 0.62) !important;
       background-color: rgba(255, 255, 255, 0.62) !important;
@@ -1096,18 +1374,18 @@
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 3px 9px rgba(26, 42, 64, 0.10) !important;
     }
     :root:is([lwt-toolbar="light"], [lwt-toolbar-field="light"], [lwt-toolbar-field-focus="light"], [lwt-popup="light"])
-    #commonDialog::part(dialog-button):hover {
+    #commonDialog:not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button):hover {
       background: rgba(255, 255, 255, 0.82) !important;
       background-color: rgba(255, 255, 255, 0.82) !important;
       border-color: rgba(39, 57, 79, 0.32) !important;
     }
     :root:is([lwt-toolbar="light"], [lwt-toolbar-field="light"], [lwt-toolbar-field-focus="light"], [lwt-popup="light"])
-    #commonDialog::part(dialog-button):active {
+    #commonDialog:not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button):active {
       background: rgba(42, 68, 99, 0.14) !important;
       background-color: rgba(42, 68, 99, 0.14) !important;
     }
     :root:is([lwt-toolbar="light"], [lwt-toolbar-field="light"], [lwt-toolbar-field-focus="light"], [lwt-popup="light"])
-    #commonDialog::part(dialog-button):disabled {
+    #commonDialog:not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button):disabled {
       color: rgba(32, 42, 55, 0.42) !important;
       background: rgba(39, 57, 79, 0.06) !important;
       border-color: rgba(39, 57, 79, 0.12) !important;
@@ -1138,7 +1416,7 @@
       text-shadow: none !important;
     }
     :root:is([lwt-toolbar-field="light"], [lwt-toolbar-field-focus="light"], [lwt-popup="light"])
-    #commonDialog::part(dialog-button) {
+    #commonDialog:not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button) {
       color: rgb(32, 42, 55) !important;
       background: rgba(255, 255, 255, 0.56) !important;
       border: 1px solid rgba(39, 57, 79, 0.22) !important;
@@ -1185,7 +1463,7 @@
       #checkboxContainer checkbox {
         accent-color: rgb(38, 88, 146) !important;
       }
-      #commonDialog::part(dialog-button) {
+      #commonDialog:not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button) {
         color: rgb(32, 42, 55) !important;
         background: rgba(255, 255, 255, 0.56) !important;
         background-color: rgba(255, 255, 255, 0.56) !important;
@@ -1193,14 +1471,14 @@
         border-radius: 10px !important;
         box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.90), 0 3px 9px rgba(26, 42, 64, 0.10) !important;
       }
-      #commonDialog::part(dialog-button):hover {
+      #commonDialog:not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button):hover {
         background: rgba(42, 68, 99, 0.10) !important;
         border-color: rgba(39, 57, 79, 0.30) !important;
       }
-      #commonDialog::part(dialog-button):active {
+      #commonDialog:not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button):active {
         background: rgba(38, 96, 164, 0.16) !important;
       }
-      #commonDialog::part(dialog-button):disabled {
+      #commonDialog:not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button):disabled {
         color: rgba(32, 42, 55, 0.42) !important;
         background: rgba(39, 57, 79, 0.06) !important;
         border-color: rgba(39, 57, 79, 0.12) !important;
@@ -1230,8 +1508,11 @@
         --button-hover-bgcolor: transparent !important;
         --button-active-bgcolor: transparent !important;
       }
-      #appMenu-popup :is(.subviewbutton, #panelMenu_bookmarksMenu, #PanelUI-historyItems,
-        #PanelUI-recentlyClosedTabs, #PanelUI-recentlyClosedWindows):not([disabled], [aria-disabled="true"]):hover {
+      /* A list wrapper is also hovered when its children are under the pointer. */
+      #appMenu-popup :is(.subviewbutton,
+        :is(#panelMenu_bookmarksMenu, #PanelUI-historyItems,
+          #PanelUI-recentlyClosedTabs, #PanelUI-recentlyClosedWindows) > toolbarbutton
+      ):not([disabled], [aria-disabled="true"]):hover {
         appearance: none !important;
         -moz-appearance: none !important;
         color: var(--uc-light-text, rgb(32, 42, 55)) !important;
@@ -1312,8 +1593,10 @@
     }
 
     :root:is([lwt-toolbar-field="light"], [lwt-toolbar-field-focus="light"], [lwt-popup="light"])
-    #appMenu-popup :is(.subviewbutton, #panelMenu_bookmarksMenu, #PanelUI-historyItems,
-      #PanelUI-recentlyClosedTabs, #PanelUI-recentlyClosedWindows):not([disabled], [aria-disabled="true"]):hover {
+    #appMenu-popup :is(.subviewbutton,
+      :is(#panelMenu_bookmarksMenu, #PanelUI-historyItems,
+        #PanelUI-recentlyClosedTabs, #PanelUI-recentlyClosedWindows) > toolbarbutton
+    ):not([disabled], [aria-disabled="true"]):hover {
       appearance: none !important;
       -moz-appearance: none !important;
       --uc-appmenu-hover: transparent !important;
@@ -2266,6 +2549,382 @@ tab-split-view-wrapper[dragtarget] {
   --urlbar-box-background-color-hover: var(--uc-glass-hover, rgba(255, 255, 255, 0.11)) !important;
   --urlbar-box-background-color-active: var(--uc-glass-active, rgba(255, 255, 255, 0.18)) !important;
   --urlbar-box-text-color-hover: rgba(255, 255, 255, 0.98) !important;
+}
+
+/* Nova paints an additional pill-shaped outline around the input when the
+   result panel is open. Keep the outer panel and its border unchanged. */
+@-moz-document url("chrome://browser/content/browser.xhtml") {
+  @media -moz-pref("browser.nova.enabled") {
+    #urlbar {
+      --urlbar-input-container-outline-open: none !important;
+      --urlbar-input-container-outline-open-focused: none !important;
+      /* Let the open surface grow slightly, like the original theme. */
+      --urlbar-background-overhang-open: 4px !important;
+      --urlbarview-joint-background-outset-inline: calc(var(--urlbar-background-overhang-open) + var(--urlbarview-margin-inline, 0px)) !important;
+      --urlbarview-joint-background-outset-block: calc(var(--urlbar-background-overhang-open) + var(--urlbarview-margin-block, 0px)) !important;
+      --urlbarview-border-radius: 10px !important;
+      --urlbar-background-border-radius: 10px !important;
+    }
+    /* Keep Nova's field and results radius separate from the icon surfaces.
+       The bookmark star paints on its .urlbar-page-action wrapper. */
+    #urlbar > .urlbar-input-container {
+      --urlbar-inner-border-radius: 6px !important;
+    }
+    #urlbar > .urlbar-input-container :is(
+      .identity-box-button,
+      #trust-icon-container,
+      #tracking-protection-icon-container,
+      #urlbar-revert-button-container,
+      #notification-popup-box,
+      .urlbar-icon-wrapper,
+      .urlbar-page-action,
+      .urlbar-go-button
+    ) {
+      border-radius: var(--urlbar-inner-border-radius) !important;
+    }
+    #urlbar > .urlbarView {
+      padding-block-end: 8px !important;
+    }
+    /* The result row extends beyond the visible inner button. Its hover must
+       not paint the inner surface until the pointer reaches that surface. */
+    @layer liquidmica-light {
+      /* Nova also highlights the full selectable row. Keep that layer clear;
+         the existing inner card remains the sole hover/selection surface. */
+      #urlbar .urlbarView-row:is(:hover, [selected], [aria-selected="true"], [menu-trigger]) {
+        background: transparent !important;
+        border-color: transparent !important;
+        box-shadow: none !important;
+      }
+      #urlbar .urlbarView-row:not([selected], [aria-selected="true"]):hover
+      > .urlbarView-row-inner:not(:hover) {
+        background: transparent !important;
+        border-color: transparent !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+      }
+      :root:is([lwt-popup="light"], [lwt-toolbar="light"], [lwt-toolbar-field="light"],
+        :not([lwtheme-brighttext]):not([lwt-default-theme-in-dark-mode="true"]))
+      #urlbar .urlbarView-row:hover > .urlbarView-row-inner:hover,
+      :root:is([lwt-popup="light"], [lwt-toolbar="light"], [lwt-toolbar-field="light"],
+        :not([lwtheme-brighttext]):not([lwt-default-theme-in-dark-mode="true"]))
+      #urlbar .urlbarView-row:is([selected], [aria-selected="true"]) > .urlbarView-row-inner {
+        background: rgba(255, 255, 255, 0.88) !important;
+        border-color: rgba(39, 57, 79, 0.16) !important;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.88), 0 3px 9px rgba(26, 42, 64, 0.10) !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+      }
+    }
+  }
+}
+
+/* Nova chrome: neutral monochrome icons without changing the accent palette. */
+@-moz-document url("chrome://browser/content/browser.xhtml") {
+  @media (-moz-pref("browser.nova.enabled")) and (forced-colors: none) {
+    :root {
+      --uc-nova-icon-dark: rgb(48, 50, 56);
+      --uc-nova-icon-light: rgb(245, 246, 248);
+      --uc-nova-icon-fill: light-dark(var(--uc-nova-icon-dark), var(--uc-nova-icon-light));
+      --uc-nova-icon-inverse: light-dark(var(--uc-nova-icon-light), var(--uc-nova-icon-dark));
+      --toolbarbutton-icon-fill: var(--uc-nova-icon-fill) !important;
+      --toolbarbutton-icon-fill-hover: var(--uc-nova-icon-fill) !important;
+      --toolbarbutton-icon-fill-active: var(--uc-nova-icon-fill) !important;
+      --toolbarbutton-icon-fill-attention: var(--uc-nova-icon-fill) !important;
+      /* The translation locale badge uses the attention fill as its background. */
+      --toolbarbutton-icon-fill-attention-text: var(--uc-nova-icon-inverse) !important;
+    }
+
+    @media (-moz-pref("browser.theme.toolbar-theme", 1)) {
+      :root {
+        --uc-nova-icon-fill: var(--uc-nova-icon-dark);
+        --uc-nova-icon-inverse: var(--uc-nova-icon-light);
+      }
+    }
+    @media (-moz-pref("browser.theme.toolbar-theme", 0)) {
+      :root {
+        --uc-nova-icon-fill: var(--uc-nova-icon-light);
+        --uc-nova-icon-inverse: var(--uc-nova-icon-dark);
+      }
+    }
+
+    /* These SVGs take their fill from field text rather than the toolbar token.
+       Only replace the icon fill, not the address text or action surfaces. */
+    #urlbar :is(.urlbar-icon, .searchmode-switcher-dropmarker, .searchmode-switcher-close) {
+      fill: var(--uc-nova-icon-fill) !important;
+    }
+
+    /* Caption buttons use the native toolbar hover tokens. Override them
+       locally so the Close button retains its Windows red treatment. */
+    @media (-moz-platform: windows) {
+      .titlebar-button:is(.titlebar-min, .titlebar-max, .titlebar-restore) {
+        --toolbarbutton-background-color-hover:
+          color-mix(in srgb, var(--uc-nova-icon-fill) 15%, transparent) !important;
+        --toolbarbutton-background-color-active:
+          color-mix(in srgb, var(--uc-nova-icon-fill) 23%, transparent) !important;
+      }
+    }
+  }
+}
+
+/* Restore the more compact pre-Nova corners on common text/action buttons.
+   Keep circular icon buttons and the URL bar's own shape independent. */
+@-moz-document url("chrome://browser/content/browser.xhtml"),
+               url("chrome://global/content/commonDialog.xhtml"),
+               url("chrome://mozapps/content/handling/permissionDialog.xhtml") {
+  @media -moz-pref("browser.nova.enabled") {
+    @layer liquidmica-light {
+      moz-button:not([type~="icon"]):not([type~="toolbar"]):not(.searchmode-switcher) {
+        --button-border-radius: 8px !important;
+      }
+
+      moz-button:not([type~="icon"]):not([type~="toolbar"]):not([type~="split"]):not(.searchmode-switcher)::part(button) {
+        border-radius: 8px !important;
+      }
+
+      dialog:not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button),
+      :root:root:root #commonDialog:not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button),
+      :root:root:root window > dialog:not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button) {
+        appearance: none !important;
+        --button-border-radius: 8px !important;
+        /* Firefox's XUL [default] button reads these tokens in its own UA
+           stylesheet; define them on the exposed part, not just its parent. */
+        --button-background-color-primary: rgb(112, 76, 210) !important;
+        --button-background-color-primary-hover: rgb(96, 61, 194) !important;
+        --button-background-color-primary-active: rgb(81, 47, 171) !important;
+        --button-text-color-primary: white !important;
+        --button-text-color-primary-hover: white !important;
+        --button-text-color-primary-active: white !important;
+        --button-border-color-primary: rgba(75, 44, 157, 0.55) !important;
+        border-radius: 8px !important;
+      }
+
+      :root:root:root #commonDialog {
+        --button-border-radius: 8px !important;
+      }
+
+      #feature-callout .action-buttons :is(.primary, .secondary) {
+        border-radius: 8px !important;
+      }
+
+      /* Nova primary actions use violet, including separately rendered
+         common-dialog buttons; secondary and disabled actions stay distinct. */
+      :root:root:root moz-button[type~="primary"]:not([disabled])::part(button),
+      :root:root:root #notification-popup .popup-notification-primary-button:not([disabled])::part(button),
+      :root:root:root #feature-callout .action-buttons .primary:not(:disabled),
+      :root:root:root :is(#commonDialog, dialog):not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button):default {
+        color: white !important;
+        background: rgb(112, 76, 210) !important;
+        border-color: rgba(75, 44, 157, 0.55) !important;
+      }
+      :root:root:root moz-button[type~="primary"]:not([disabled]):hover::part(button),
+      :root:root:root #notification-popup .popup-notification-primary-button:not([disabled]):hover::part(button),
+      :root:root:root #feature-callout .action-buttons .primary:not(:disabled):hover,
+      :root:root:root :is(#commonDialog, dialog):not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button):default:hover {
+        color: white !important;
+        background: rgb(96, 61, 194) !important;
+        border-color: rgba(68, 39, 144, 0.65) !important;
+      }
+      :root:root:root moz-button[type~="primary"]:not([disabled]):active::part(button),
+      :root:root:root #notification-popup .popup-notification-primary-button:not([disabled]):active::part(button),
+      :root:root:root #feature-callout .action-buttons .primary:not(:disabled):active,
+      :root:root:root :is(#commonDialog, dialog):not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button):default:active {
+        background: rgb(81, 47, 171) !important;
+      }
+      :root:root:root :is(#commonDialog, dialog):not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button):default:disabled {
+        color: rgba(255, 255, 255, 0.82) !important;
+        background: rgba(112, 76, 210, 0.55) !important;
+        border-color: rgba(75, 44, 157, 0.25) !important;
+        box-shadow: none !important;
+      }
+      :root:root:root #commonDialog :is(#checkbox, input[type="checkbox"]) {
+        accent-color: rgb(112, 76, 210) !important;
+      }
+    }
+  }
+}
+
+/* Nova light palette: light lavender actions with dark, readable text. */
+@-moz-document url("chrome://browser/content/browser.xhtml"),
+               url("chrome://global/content/commonDialog.xhtml"),
+               url("chrome://mozapps/content/handling/permissionDialog.xhtml") {
+  @media -moz-pref("browser.nova.enabled") {
+    @media (-moz-pref("browser.theme.toolbar-theme", 1)), (prefers-color-scheme: light) {
+      @layer liquidmica-light {
+        :root:root:root,
+        :root:root:root #commonDialog {
+          --button-background-color-primary: var(--uc-nova-common-confirm-fill, rgb(232, 222, 249)) !important;
+          --button-background-color-primary-hover: var(--uc-nova-common-confirm-hover, rgb(242, 235, 253)) !important;
+          --button-background-color-primary-active: var(--uc-nova-common-confirm-pressed, rgb(205, 185, 235)) !important;
+          --button-text-color-primary: rgb(43, 23, 72) !important;
+          --button-text-color-primary-hover: rgb(43, 23, 72) !important;
+          --button-text-color-primary-active: rgb(43, 23, 72) !important;
+        }
+        :root:root:root #commonDialog:not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button) {
+          --button-background-color-primary: var(--uc-nova-common-confirm-fill, rgb(232, 222, 249)) !important;
+          --button-background-color-primary-hover: var(--uc-nova-common-confirm-hover, rgb(242, 235, 253)) !important;
+          --button-background-color-primary-active: var(--uc-nova-common-confirm-pressed, rgb(205, 185, 235)) !important;
+        }
+        :root:root:root :is(button[default], button.primary, button[type="submit"], button[autofocus]):not([disabled]) {
+          background-color: var(--uc-nova-common-confirm-fill, rgb(232, 222, 249)) !important;
+          background-image: none !important;
+        }
+        :root:root:root :is(button[default], button.primary, button[type="submit"], button[autofocus]):not([disabled]):hover {
+          background-color: var(--uc-nova-common-confirm-hover, rgb(242, 235, 253)) !important;
+        }
+        :root:root:root :is(button[default], button.primary, button[type="submit"], button[autofocus]):not([disabled]):active {
+          background-color: var(--uc-nova-common-confirm-pressed, rgb(205, 185, 235)) !important;
+        }
+        :root:root:root moz-button[type~="primary"]:not([disabled])::part(button),
+        :root:root:root #notification-popup .popup-notification-primary-button:not([disabled])::part(button),
+        :root:root:root #feature-callout .action-buttons .primary:not(:disabled),
+        :root:root:root :is(#commonDialog, dialog):not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button):default {
+          --button-background-color-primary: var(--uc-nova-common-confirm-fill, rgb(232, 222, 249)) !important;
+          --button-background-color-primary-hover: var(--uc-nova-common-confirm-hover, rgb(242, 235, 253)) !important;
+          --button-background-color-primary-active: var(--uc-nova-common-confirm-pressed, rgb(205, 185, 235)) !important;
+          --button-text-color-primary: rgb(43, 23, 72) !important;
+          --button-text-color-primary-hover: rgb(43, 23, 72) !important;
+          --button-text-color-primary-active: rgb(43, 23, 72) !important;
+          color: rgb(43, 23, 72) !important;
+          background: var(--uc-nova-common-confirm-fill, rgb(232, 222, 249)) !important;
+          border-color: rgba(94, 63, 150, 0.35) !important;
+          box-shadow: 0 3px 9px rgba(94, 63, 150, 0.14) !important;
+        }
+        :root:root:root moz-button[type~="primary"]:not([disabled]):hover::part(button),
+        :root:root:root #notification-popup .popup-notification-primary-button:not([disabled]):hover::part(button),
+        :root:root:root #feature-callout .action-buttons .primary:not(:disabled):hover,
+        :root:root:root :is(#commonDialog, dialog):not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button):default:hover {
+          color: rgb(43, 23, 72) !important;
+          background: var(--uc-nova-common-confirm-hover, rgb(242, 235, 253)) !important;
+          border-color: rgba(94, 63, 150, 0.45) !important;
+        }
+        :root:root:root moz-button[type~="primary"]:not([disabled]):active::part(button),
+        :root:root:root #notification-popup .popup-notification-primary-button:not([disabled]):active::part(button),
+        :root:root:root #feature-callout .action-buttons .primary:not(:disabled):active,
+        :root:root:root :is(#commonDialog, dialog):not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button):default:active {
+          background: var(--uc-nova-common-confirm-pressed, rgb(205, 185, 235)) !important;
+        }
+        :root:root:root :is(#commonDialog, dialog):not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button):default:disabled {
+          color: rgba(43, 23, 72, 0.62) !important;
+          background: rgba(232, 222, 249, 0.55) !important;
+          border-color: rgba(94, 63, 150, 0.20) !important;
+          box-shadow: none !important;
+        }
+        :root:root:root :is(checkbox, input[type="checkbox"]),
+        :root:root:root #commonDialog #checkbox {
+          accent-color: rgb(121, 84, 191) !important;
+        }
+        :root:root:root checkbox[checked] > .checkbox-check {
+          appearance: none !important;
+          -moz-default-appearance: none !important;
+          width: 16px !important;
+          height: 16px !important;
+          border: 1px solid rgb(105, 70, 171) !important;
+          border-radius: 4px !important;
+          background: rgb(121, 84, 191) url("chrome://global/skin/icons/check.svg") center / 12px no-repeat !important;
+          -moz-context-properties: fill, fill-opacity !important;
+          fill: white !important;
+          fill-opacity: 1 !important;
+        }
+        :root:root:root checkbox[checked]:hover > .checkbox-check {
+          background-color: rgb(101, 65, 168) !important;
+        }
+        :root:root:root checkbox[checked][disabled] > .checkbox-check {
+          opacity: 0.55 !important;
+        }
+      }
+    }
+  }
+}
+
+/* Nova popup actions: one raised surface on the actual painted button.
+   This also replaces the older sky-blue auxiliary palette in Nova only. */
+@-moz-document url("chrome://browser/content/browser.xhtml") {
+  @media -moz-pref("browser.nova.enabled") and (forced-colors: none) {
+    @layer liquidmica-light {
+      :root {
+        --uc-nova-action-text: light-dark(rgb(32, 42, 55), rgb(246, 246, 249));
+        --uc-nova-action-fill: light-dark(rgb(246 247 249 / 88%), rgb(50 52 59 / 92%));
+        --uc-nova-action-hover: light-dark(rgb(232 235 240 / 96%), rgb(65 67 75 / 96%));
+        --uc-nova-action-active: light-dark(rgb(219 224 232 / 96%), rgb(41 43 49 / 96%));
+        --uc-nova-action-edge: light-dark(rgb(49 57 69 / 24%), rgb(255 255 255 / 19%));
+        --uc-nova-action-hover-edge: light-dark(rgb(49 57 69 / 44%), rgb(255 255 255 / 31%));
+        --uc-nova-action-sheen: light-dark(rgb(255 255 255 / 63%), rgb(255 255 255 / 15%));
+        --uc-nova-action-shadow: light-dark(rgb(31 33 40 / 14%), rgb(0 0 0 / 37%));
+      }
+
+      :is(
+        panel moz-button[type="primary"],
+        #notification-popup .popup-notification-primary-button,
+        #feature-callout .action-buttons .primary,
+        :is(#editBookmarkPanel, #full-page-translations-panel, #select-translations-panel)
+          :is(.footer-button, .panel-button):is([default="true"], .primary),
+        #full-page-translations-panel-translate
+      ) {
+        --uc-nova-action-text: var(--uc-confirm-text);
+        --uc-nova-action-fill: var(--uc-confirm-fill);
+        --uc-nova-action-hover: var(--uc-confirm-hover);
+        --uc-nova-action-active: var(--uc-confirm-pressed);
+        --uc-nova-action-edge: var(--uc-confirm-edge);
+        --uc-nova-action-hover-edge: var(--uc-confirm-hover-edge);
+        --uc-nova-action-top: var(--uc-confirm-top);
+        --uc-nova-action-raised: var(--uc-confirm-raised);
+        --uc-nova-action-raised-hover: var(--uc-confirm-raised-hover);
+        --uc-nova-action-inset: var(--uc-confirm-inset);
+      }
+
+      :root:root:root :is(
+        panel moz-button:is([type="primary"], [type="default"], :not([type])),
+        #notification-popup :is(.popup-notification-primary-button, .popup-notification-secondary-button)
+      ):not([disabled], [aria-disabled="true"])::part(button),
+      :root:root:root #notification-popup .popup-notification-secondary-button:not([disabled], [aria-disabled="true"])::part(chevron-button),
+      :root:root:root :is(
+        #feature-callout .action-buttons :is(.primary, .secondary),
+        :is(#editBookmarkPanel, #full-page-translations-panel, #select-translations-panel) :is(.footer-button, .panel-button),
+        #full-page-translations-panel #full-page-translations-panel-translate
+      ):not([disabled], [aria-disabled="true"]):where(:not(#editBookmarkPanelDoneButton, #editBookmarkPanelRemoveButton)) {
+        color: var(--uc-nova-action-text) !important;
+        background-color: var(--uc-nova-action-fill) !important;
+        background-image: linear-gradient(180deg, var(--uc-nova-action-top, var(--uc-nova-action-sheen)), transparent) !important;
+        border-color: var(--uc-nova-action-edge) !important;
+        box-shadow: var(--uc-nova-action-raised, inset 0 1px 0 var(--uc-nova-action-sheen),
+          0 2px 5px var(--uc-nova-action-shadow)) !important;
+      }
+
+      :root:root:root :is(
+        panel moz-button:is([type="primary"], [type="default"], :not([type])),
+        #notification-popup :is(.popup-notification-primary-button, .popup-notification-secondary-button)
+      ):not([disabled], [aria-disabled="true"])::part(button):is(:hover, :focus-visible),
+      :root:root:root #notification-popup .popup-notification-secondary-button:not([disabled], [aria-disabled="true"])::part(chevron-button):is(:hover, :focus-visible),
+      :root:root:root :is(
+        #feature-callout .action-buttons :is(.primary, .secondary),
+        :is(#editBookmarkPanel, #full-page-translations-panel, #select-translations-panel) :is(.footer-button, .panel-button),
+        #full-page-translations-panel #full-page-translations-panel-translate
+      ):not([disabled], [aria-disabled="true"]):where(:not(#editBookmarkPanelDoneButton, #editBookmarkPanelRemoveButton)):is(:hover, :focus-visible) {
+        color: var(--uc-nova-action-text) !important;
+        background-color: var(--uc-nova-action-hover) !important;
+        border-color: var(--uc-nova-action-hover-edge) !important;
+        box-shadow: var(--uc-nova-action-raised-hover, inset 0 1px 0 var(--uc-nova-action-sheen),
+          0 3px 7px var(--uc-nova-action-shadow)) !important;
+      }
+
+      :root:root:root :is(
+        panel moz-button:is([type="primary"], [type="default"], :not([type])),
+        #notification-popup :is(.popup-notification-primary-button, .popup-notification-secondary-button)
+      ):not([disabled], [aria-disabled="true"])::part(button):active,
+      :root:root:root #notification-popup .popup-notification-secondary-button:not([disabled], [aria-disabled="true"])::part(chevron-button):active,
+      :root:root:root :is(
+        #feature-callout .action-buttons :is(.primary, .secondary),
+        :is(#editBookmarkPanel, #full-page-translations-panel, #select-translations-panel) :is(.footer-button, .panel-button),
+        #full-page-translations-panel #full-page-translations-panel-translate
+      ):not([disabled], [aria-disabled="true"]):where(:not(#editBookmarkPanelDoneButton, #editBookmarkPanelRemoveButton)):active {
+        background-color: var(--uc-nova-action-active) !important;
+        background-image: none !important;
+        border-color: var(--uc-nova-action-hover-edge) !important;
+        box-shadow: var(--uc-nova-action-inset, inset 0 1px 3px var(--uc-nova-action-shadow)) !important;
+      }
+    }
+  }
 }
 
 /* Search-mode switcher button */
@@ -3355,6 +4014,9 @@ tab-split-view-wrapper[dragtarget] {
 :root {
     --uc-context-item-radius: 8px;
     --uc-context-item-min-height: 30px;
+    --uc-context-light-hover-fill: rgb(255 255 255 / 58%);
+    --uc-context-light-hover-image: linear-gradient(180deg, rgb(255 255 255 / 78%), rgb(255 255 255 / 32%));
+    --uc-context-light-hover-edge: rgb(39 57 79 / 18%);
 
     --uc-context-hover:
         rgba(255, 255, 255, 0.095);
@@ -4882,6 +5544,21 @@ panelmultiview {
 /* =====================================================================
    NATIVE MICA PANELS
    ===================================================================== */
+
+/* Keep the Firefox popup at its final size and opacity while it opens/closes.
+   The native Acrylic shell and the panel's inner view transitions stay intact. */
+@-moz-document url("chrome://browser/content/browser.xhtml") {
+  @media (-moz-platform: windows) {
+    :is(panel[type="arrow"], .animatable-menupopup,
+      #customizationui-widget-panel[viewId="allTabsMenu-allTabsView"]) {
+      --panel-motion-duration-enter: 0ms !important;
+      --panel-motion-duration-exit: 0ms !important;
+      --panel-motion-duration-fade: 0ms !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+}
 
 :is(
     #appMenu-popup,
@@ -7627,7 +8304,7 @@ menuseparator {
     }
 
     /* Secondary actions use a neutral glass surface, never a black fill. */
-    #commonDialog::part(dialog-button) {
+    #commonDialog:not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button) {
         appearance: none !important;
 
         min-width: 58px !important;
@@ -7657,7 +8334,7 @@ menuseparator {
 
 
 
-    #commonDialog::part(dialog-button):hover {
+    #commonDialog:not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button):hover {
         background-color: rgb(255 255 255 / 16%) !important;
         border-color: rgb(255 255 255 / 38%) !important;
 
@@ -7666,7 +8343,7 @@ menuseparator {
             inset 0 1px 0 rgb(255 255 255 / 17%) !important;
     }
 
-    #commonDialog::part(dialog-button):active {
+    #commonDialog:not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button):active {
         background-color: rgb(255 255 255 / 21%) !important;
         border-color: rgb(255 255 255 / 28%) !important;
 
@@ -7677,7 +8354,7 @@ menuseparator {
             inset 0 1px 3px rgb(0 0 0 / 10%) !important;
     }
 
-    #commonDialog::part(dialog-button):default {
+    #commonDialog:not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button):default {
         color: white !important;
         background-color: rgb(0 96 223) !important;
         background-image: linear-gradient(180deg, rgb(26 119 240), rgb(0 96 223)) !important;
@@ -7685,19 +8362,19 @@ menuseparator {
         box-shadow: 0 5px 14px rgb(0 65 155 / 32%), inset 0 1px 0 rgb(255 255 255 / 20%) !important;
     }
 
-    #commonDialog::part(dialog-button):default:hover {
+    #commonDialog:not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button):default:hover {
         background-color: rgb(2 80 187) !important;
         background-image: linear-gradient(180deg, rgb(35 125 236), rgb(2 80 187)) !important;
         border-color: rgb(115 174 242 / 94%) !important;
     }
 
-    #commonDialog::part(dialog-button):default:active {
+    #commonDialog:not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button):default:active {
         background-color: rgb(5 64 150) !important;
         background-image: linear-gradient(180deg, rgb(5 64 150), rgb(4 58 136)) !important;
         border-color: rgb(53 112 191 / 90%) !important;
     }
 
-    #commonDialog::part(dialog-button):default:disabled {
+    #commonDialog:not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button):default:disabled {
         color: rgb(255 255 255 / 86%) !important;
         background-color: rgb(48 92 145 / 62%) !important;
         background-image: none !important;
@@ -7751,7 +8428,7 @@ menuseparator {
         accent-color: rgb(0 221 235) !important;
     }
 
-    window > dialog::part(dialog-button) {
+    window > dialog:not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button) {
         appearance: none !important;
         min-width: 58px !important;
         min-height: 34px !important;
@@ -7776,7 +8453,7 @@ menuseparator {
             transform 80ms ease !important;
     }
 
-    window > dialog::part(dialog-button):hover {
+    window > dialog:not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button):hover {
         background-color: rgb(0 0 0 / 68%) !important;
         border-color: rgb(255 255 255 / 45%) !important;
         box-shadow:
@@ -7784,7 +8461,7 @@ menuseparator {
             inset 0 1px 0 rgb(255 255 255 / 14%) !important;
     }
 
-    window > dialog::part(dialog-button):active {
+    window > dialog:not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button):active {
         background-color: rgb(0 0 0 / 78%) !important;
         border-color: rgb(255 255 255 / 26%) !important;
         transform: translateY(1px) scale(0.98) !important;
@@ -7845,13 +8522,7 @@ menuseparator {
   #selection-shortcut-action-panel,
   #chat-shortcuts-options-panel,
   panel[id^="_testpilot-containers"][id$="-panel"],
-  #notification-popup:has(> #password-notification:not([hidden])),
-  #notification-popup:has(> #addon-webext-permissions-notification:not([hidden])),
-  #notification-popup:has(> #web-notifications-notification:not([hidden])),
-  #notification-popup:has(> #geolocation-notification:not([hidden])),
-  #notification-popup:has(> #loopback-network-notification:not([hidden])),
-  #notification-popup:has(> #local-network-notification:not([hidden])),
-  #notification-popup:has(> #drmContentPlaying-notification:not([hidden]))
+  #notification-popup
 ) {
   appearance: auto !important;
   -moz-default-appearance: menupopup !important;
@@ -7913,13 +8584,7 @@ menuseparator {
   #selection-shortcut-action-panel,
   #chat-shortcuts-options-panel,
   panel[id^="_testpilot-containers"][id$="-panel"],
-  #notification-popup:has(> #password-notification:not([hidden])),
-  #notification-popup:has(> #addon-webext-permissions-notification:not([hidden])),
-  #notification-popup:has(> #web-notifications-notification:not([hidden])),
-  #notification-popup:has(> #geolocation-notification:not([hidden])),
-  #notification-popup:has(> #loopback-network-notification:not([hidden])),
-  #notification-popup:has(> #local-network-notification:not([hidden])),
-  #notification-popup:has(> #drmContentPlaying-notification:not([hidden]))
+  #notification-popup
 )::part(content) {
   background: transparent !important;
   background-color: transparent !important;
@@ -7942,14 +8607,7 @@ menuseparator {
   #permission-popup,
   #selection-shortcut-action-panel,
   #chat-shortcuts-options-panel,
-  panel[id^="_testpilot-containers"][id$="-panel"],
-  #notification-popup:has(> #password-notification:not([hidden])),
-  #notification-popup:has(> #addon-webext-permissions-notification:not([hidden])),
-  #notification-popup:has(> #web-notifications-notification:not([hidden])),
-  #notification-popup:has(> #geolocation-notification:not([hidden])),
-  #notification-popup:has(> #loopback-network-notification:not([hidden])),
-  #notification-popup:has(> #local-network-notification:not([hidden])),
-  #notification-popup:has(> #drmContentPlaying-notification:not([hidden]))
+  panel[id^="_testpilot-containers"][id$="-panel"]
 ) .panel-arrowcontent {
   background: var(--uc-panel-glass, rgba(8, 10, 13, 0.58)) !important;
   background-color: var(--uc-panel-glass, rgba(8, 10, 13, 0.58)) !important;
@@ -8156,6 +8814,79 @@ menuseparator {
   margin: 2px !important;
   outline: none !important;
   box-shadow: none !important;
+}
+
+/* The selection action changes from "icon ghost" to "icon" while open.
+   Override both native state palettes and the part that draws the surface. */
+@media (forced-colors: none) {
+  @layer liquidmica-light {
+    #selection-shortcut-action-panel #ai-action-button {
+      --uc-selection-ai-color: rgb(48, 50, 56);
+      --uc-selection-ai-hover: var(--uc-context-light-hover-fill);
+      --uc-selection-ai-active: rgb(211 215 220 / 62%);
+      --uc-selection-ai-hover-image: var(--uc-context-light-hover-image);
+      --uc-selection-ai-hover-edge: var(--uc-context-light-hover-edge);
+      --uc-selection-ai-rim: rgb(255 255 255 / 94%);
+      --uc-selection-ai-shadow: 0 4px 14px rgb(26 42 64 / 13%);
+      --uc-selection-ai-hover-filter: blur(10px) saturate(132%) brightness(108%);
+      --button-icon-fill: var(--uc-selection-ai-color) !important;
+      --button-icon-stroke: var(--uc-selection-ai-color) !important;
+      --button-text-color: var(--uc-selection-ai-color) !important;
+      --button-text-color-hover: var(--uc-selection-ai-color) !important;
+      --button-text-color-ghost: var(--uc-selection-ai-color) !important;
+      --button-text-color-ghost-hover: var(--uc-selection-ai-color) !important;
+      --button-background-color: transparent !important;
+      --button-background-color-selected: transparent !important;
+      --button-background-color-hover: var(--uc-selection-ai-hover) !important;
+      --button-background-color-active: var(--uc-selection-ai-active) !important;
+      --button-background-color-ghost: transparent !important;
+      --button-background-color-ghost-selected: transparent !important;
+      --button-background-color-ghost-hover: var(--uc-selection-ai-hover) !important;
+      --button-background-color-ghost-active: var(--uc-selection-ai-active) !important;
+      --button-border-radius: var(--uc-context-item-radius, 8px) !important;
+    }
+    /* Use the browser chrome's theme markers, not the popup's own
+       color-scheme: an auxiliary panel can report dark in a light window. */
+    :root:is([lwt-toolbar="dark"], [lwt-default-theme-in-dark-mode="true"],
+      [lwtheme-brighttext]:not([lwt-popup="light"], [lwt-toolbar-field="light"], [lwt-toolbar-field-focus="light"])):not([lwt-toolbar="light"])
+    #selection-shortcut-action-panel #ai-action-button {
+      --uc-selection-ai-color: rgb(245, 246, 248);
+      --uc-selection-ai-hover: rgb(255 255 255 / 18%);
+      --uc-selection-ai-active: rgb(255 255 255 / 24%);
+      --uc-selection-ai-hover-image: linear-gradient(180deg, rgb(255 255 255 / 12%), transparent);
+      --uc-selection-ai-hover-edge: rgb(255 255 255 / 26%);
+      --uc-selection-ai-rim: rgb(255 255 255 / 26%);
+      --uc-selection-ai-shadow: 0 3px 8px rgb(0 0 0 / 25%);
+      --uc-selection-ai-hover-filter: blur(10px) saturate(132%);
+    }
+    #selection-shortcut-action-panel #ai-action-button::part(button) {
+      --button-icon-fill: var(--uc-selection-ai-color) !important;
+      --button-icon-stroke: var(--uc-selection-ai-color) !important;
+      color: var(--uc-selection-ai-color) !important;
+      fill: var(--uc-selection-ai-color) !important;
+      background: transparent !important;
+      border: 1px solid transparent !important;
+      border-radius: var(--uc-context-item-radius, 8px) !important;
+      box-shadow: none !important;
+    }
+    #selection-shortcut-action-panel #ai-action-button::part(button)::after {
+      fill: var(--uc-selection-ai-color) !important;
+    }
+    #selection-shortcut-action-panel #ai-action-button:not([disabled]):is(:hover, :focus-visible)::part(button) {
+      background-color: var(--uc-selection-ai-hover) !important;
+      background-image: var(--uc-selection-ai-hover-image) !important;
+      border-color: var(--uc-selection-ai-hover-edge) !important;
+      box-shadow:
+        inset 0 1px 0 var(--uc-selection-ai-rim),
+        var(--uc-selection-ai-shadow) !important;
+      backdrop-filter: var(--uc-selection-ai-hover-filter) !important;
+    }
+    #selection-shortcut-action-panel #ai-action-button:not([disabled]):active::part(button) {
+      background: var(--uc-selection-ai-active) !important;
+      border-color: var(--uc-selection-ai-hover-edge) !important;
+      box-shadow: inset 0 1px 2px rgb(0 0 0 / 12%) !important;
+    }
+  }
 }
 
 #chat-shortcuts-options-panel #ask-chat-shortcuts {
@@ -8388,6 +9119,38 @@ menuseparator {
   -moz-context-properties: fill, stroke !important;
   fill: currentColor !important;
   stroke: currentColor !important;
+}
+
+/* The save-password prompt inherits the shared dark panel scheme. Switch only
+   this prompt and its fields to the light palette when the browser is in light mode. */
+@-moz-document url("chrome://browser/content/browser.xhtml") {
+  @media (-moz-pref("browser.theme.toolbar-theme", 1)), (prefers-color-scheme: light) {
+    #notification-popup:has(> #password-notification:not([hidden])) {
+      color-scheme: light !important;
+      --uc-aux-panel-text: rgb(32, 42, 55) !important;
+      --uc-aux-panel-muted-text: rgb(82, 94, 110) !important;
+      --uc-aux-panel-border: rgba(39, 57, 79, 0.22) !important;
+      --uc-aux-field-bg: rgba(255, 255, 255, 0.78) !important;
+      --panel-text-color: rgb(32, 42, 55) !important;
+      --text-color: rgb(32, 42, 55) !important;
+    }
+
+    #password-notification {
+      color-scheme: light !important;
+      --input-text-background-color: rgba(255, 255, 255, 0.78) !important;
+      --input-text-color: rgb(32, 42, 55) !important;
+      --input-text-border: 1px solid rgba(39, 57, 79, 0.22) !important;
+    }
+
+    #password-notification input:not([type="checkbox"]):not([type="radio"]),
+    #password-notification textarea {
+      color: rgb(32, 42, 55) !important;
+      background-color: rgba(255, 255, 255, 0.78) !important;
+      background-image: none !important;
+      border-color: rgba(39, 57, 79, 0.22) !important;
+      box-shadow: inset 0 1px 2px rgba(39, 57, 79, 0.06) !important;
+    }
+  }
 }
 
 /* -------------------------------------------------------------------------- */
@@ -9775,6 +10538,22 @@ tab-split-view-wrapper
         0 !important;
 }
 
+/* Lepton can draw this outside separator either on the last split tab or on
+   the following tab. Keep internal split separators and other tabs intact. */
+#tabbrowser-tabs[orient="horizontal"]
+tab-split-view-wrapper
+> .tabbrowser-tab:last-child > .tab-stack::after,
+#tabbrowser-tabs[orient="horizontal"]
+tab-split-view-wrapper + .tabbrowser-tab > .tab-stack::before,
+#tabbrowser-tabs[orient="horizontal"]
+tab-split-view-wrapper + tab-split-view-wrapper > .tabbrowser-tab:first-child > .tab-stack::before {
+    content: none !important;
+    display: none !important;
+    border: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+}
+
 /* 비활성 분할 그룹에는 글자 높이의 반투명 구분선만 표시 */
 #tabbrowser-tabs[orient="horizontal"]
 tab-split-view-wrapper:not([hasactivetab])
@@ -9855,6 +10634,14 @@ tab-split-view-wrapper:not([hasactivetab])
     --tabstrip-inner-border:
         1x solid rgba(255, 255, 255, 0.22) !important;
 
+    --uc-sidebar-launcher-hover: rgba(255, 255, 255, 0.20);
+    --uc-sidebar-launcher-hover-border: rgba(255, 255, 255, 0.30);
+
+    /* moz-button's inner surface uses different tokens for regular and ghost
+       icons. Share the launcher hover so it stays visible in either state. */
+    --toolbarbutton-background-color-hover:
+        var(--uc-sidebar-launcher-hover) !important;
+
     --button-border:
         1px solid transparent !important;
 
@@ -9866,7 +10653,7 @@ tab-split-view-wrapper:not([hasactivetab])
         transparent !important;
 
     --button-background-color-hover:
-        rgba(255, 255, 255, 0.12) !important;
+        var(--uc-sidebar-launcher-hover) !important;
 
     --button-background-color-active:
         rgba(255, 255, 255, 0.19) !important;
@@ -9875,7 +10662,7 @@ tab-split-view-wrapper:not([hasactivetab])
         rgba(255, 255, 255, 0.16) !important;
 
     --button-border-color-hover:
-        rgba(255, 255, 255, 0.20) !important;
+        var(--uc-sidebar-launcher-hover-border) !important;
 
     --button-border-color-active:
         rgba(255, 255, 255, 0.30) !important;
@@ -9888,7 +10675,7 @@ tab-split-view-wrapper:not([hasactivetab])
         transparent !important;
 
     --button-background-color-ghost-hover:
-        rgba(255, 255, 255, 0.12) !important;
+        var(--uc-sidebar-launcher-hover) !important;
 
     --button-background-color-ghost-active:
         rgba(255, 255, 255, 0.19) !important;
@@ -9900,7 +10687,7 @@ tab-split-view-wrapper:not([hasactivetab])
         transparent !important;
 
     --button-border-color-ghost-hover:
-        rgba(255, 255, 255, 0.20) !important;
+        var(--uc-sidebar-launcher-hover-border) !important;
 
     --button-border-color-ghost-active:
         rgba(255, 255, 255, 0.30) !important;
@@ -10966,37 +11753,43 @@ tab-split-view-wrapper
         0 !important;
 }
 
-/* Firefox hides its native splitter border while the sidebar is expanded.
-   Draw one flat, translucent separator at the actual end of the tab area. */
+/* Keep the native vertical-tabs boundary; do not synthesize a short divider
+   across the sidebar header, which appears as a stray half-width line. */
 #vertical-tabs[visible] {
-    position:
-        relative !important;
+    position: relative !important;
 }
 
 #vertical-tabs[visible]::after {
-    content:
-        "" !important;
+    content: none !important;
+    display: none !important;
+    background: none !important;
+    border: 0 !important;
+}
 
-    position:
-        absolute !important;
+@-moz-document url("chrome://browser/content/browser.xhtml") {
+    /* The native inactive divider is the first stack's border, not a pseudo-element.
+       Keep its width so the grid does not move when selection changes. */
+    #tabbrowser-tabs[orient="vertical"] tab-split-view-wrapper:not([hasactivetab])
+    > .tabbrowser-tab:first-child > .tab-stack {
+        border-block-end-color: transparent !important;
+    }
 
-    inset-inline:
-        var(--tab-inner-inline-margin, 8px) !important;
+    /* The browser clips at the outer tab, not at the stack or card. Leave room
+       for the custom 2px-offset shadow without disabling tab-content clipping. */
+    #tabbrowser-tabs[orient="vertical"]:not([movingtab]) tab-split-view-wrapper
+    > .tabbrowser-tab:not([dragtarget]) {
+        overflow-clip-margin: max(10px, var(--tab-margin-overflow-clip, 0px)) !important;
+    }
 
-    inset-block-end:
-        0 !important;
-
-    height:
-        1px !important;
-
-    background-color:
-        rgba(255, 255, 255, 0.24) !important;
-
-    pointer-events:
-        none !important;
-
-    z-index:
-        10 !important;
+    /* Keep only the individual cards in normal use. Preserve drag and
+       high-contrast group feedback. */
+    @media (forced-colors: none) {
+        #tabbrowser-tabs[orient="vertical"]:not([movingtab])
+        tab-split-view-wrapper:not([dragtarget], [multiselected]) {
+            background: transparent !important;
+            outline-color: transparent !important;
+        }
+    }
 }
 
 /* Firefox's native sidebar surfaces live inside #browser. Clear that
@@ -12522,6 +13315,86 @@ tab-split-view-wrapper
 
     align-self:
         center !important;
+}
+
+/* PopupNotifications (including Relay and future prompts) share one native
+   backdrop.  The content and legacy arrow wrapper must not paint another card. */
+#notification-popup :is(popupnotification, .panel-arrowcontent, .popup-notification-body-container,
+  .popup-notification-content, .popup-notification-checkbox-container, .popup-notification-footer-container) {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+@-moz-document url("chrome://browser/content/browser.xhtml") {
+  @layer liquidmica-light {
+    :root:is([lwt-popup="light"], [lwt-toolbar="light"],
+      :not([lwtheme-brighttext]):not([lwt-default-theme-in-dark-mode="true"])) #notification-popup {
+      appearance: auto !important;
+      -moz-default-appearance: menupopup !important;
+      color-scheme: light !important;
+      color: rgb(32, 42, 55) !important;
+      --uc-aux-panel-text: rgb(32, 42, 55) !important;
+      --uc-aux-panel-muted-text: rgb(82, 94, 110) !important;
+      --panel-text-color: rgb(32, 42, 55) !important;
+      --panel-color: rgb(32, 42, 55) !important;
+      --panel-background: transparent !important;
+      --panel-background-color: transparent !important;
+      --arrowpanel-background: transparent !important;
+      --panel-border-color: transparent !important;
+      --panel-box-shadow: none !important;
+      --panel-box-shadow-margin: 0px !important;
+      --panel-border-radius: 0px !important;
+      background: rgba(252, 253, 255, 0.78) !important;
+      border: 0 !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+    :root:is([lwt-popup="light"], [lwt-toolbar="light"],
+      :not([lwtheme-brighttext]):not([lwt-default-theme-in-dark-mode="true"])) #notification-popup::part(content),
+    :root:is([lwt-popup="light"], [lwt-toolbar="light"],
+      :not([lwtheme-brighttext]):not([lwt-default-theme-in-dark-mode="true"])) #notification-popup :is(popupnotification, .panel-arrowcontent, .popup-notification-body-container, .popup-notification-content, .popup-notification-checkbox-container, .popup-notification-footer-container) {
+      background: transparent !important;
+      border: 0 !important;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+    /* The secondary action can be a split moz-button.  Both its main label
+       and chevron have separate shadow parts but share these color tokens. */
+    :root:is([lwt-popup="light"], [lwt-toolbar="light"],
+      :not([lwtheme-brighttext]):not([lwt-default-theme-in-dark-mode="true"]))
+    #notification-popup .popup-notification-secondary-button {
+      --button-text-color: rgb(32, 42, 55) !important;
+      --button-text-color-hover: rgb(32, 42, 55) !important;
+      --button-text-color-active: rgb(32, 42, 55) !important;
+      --button-text-color-selected: rgb(32, 42, 55) !important;
+    }
+    :root:is([lwt-popup="light"], [lwt-toolbar="light"],
+      :not([lwtheme-brighttext]):not([lwt-default-theme-in-dark-mode="true"]))
+    #notification-popup .popup-notification-secondary-button::part(button),
+    :root:is([lwt-popup="light"], [lwt-toolbar="light"],
+      :not([lwtheme-brighttext]):not([lwt-default-theme-in-dark-mode="true"]))
+    #notification-popup .popup-notification-secondary-button::part(chevron-button) {
+      color: rgb(32, 42, 55) !important;
+    }
+    :root:is([lwt-popup="light"], [lwt-toolbar="light"],
+      :not([lwtheme-brighttext]):not([lwt-default-theme-in-dark-mode="true"]))
+    #notification-popup .popup-notification-secondary-button::part(button):hover,
+    :root:is([lwt-popup="light"], [lwt-toolbar="light"],
+      :not([lwtheme-brighttext]):not([lwt-default-theme-in-dark-mode="true"]))
+    #notification-popup .popup-notification-secondary-button::part(chevron-button):hover {
+      color: rgb(32, 42, 55) !important;
+      background-color: rgba(222, 231, 241, 0.88) !important;
+      border-color: rgba(39, 57, 79, 0.28) !important;
+    }
+  }
 }
 
 /* Web-notification, add-on permission, geolocation and DRM prompts share the same native Mica outer surface;
@@ -14650,6 +15523,73 @@ button:is([disabled], [aria-disabled="true"]):is(:hover, :active) {
         rgba(255, 255, 255, 0.15) !important;
 }
 
+/* The callout's inner card owns the glass; its popup shell must stay clear. */
+#feature-callout {
+    --panel-background: transparent !important;
+    --panel-background-color: transparent !important;
+    --panel-border-color: transparent !important;
+    --panel-box-shadow: none !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+@-moz-document url("chrome://browser/content/browser.xhtml") {
+  @layer liquidmica-light {
+    :root:is([lwt-popup="light"], [lwt-toolbar="light"],
+      :not([lwtheme-brighttext]):not([lwt-default-theme-in-dark-mode="true"])) #feature-callout {
+      color-scheme: light !important;
+      color: rgb(32, 42, 55) !important;
+      --fc-background: rgba(248, 251, 255, 0.84) !important;
+      --fc-color: rgb(32, 42, 55) !important;
+      --fc-border: rgba(39, 57, 79, 0.24) !important;
+      --fc-button-background: rgba(255, 255, 255, 0.54) !important;
+      --fc-button-background-hover: rgba(222, 231, 241, 0.88) !important;
+      --fc-button-background-active: rgba(203, 216, 231, 0.88) !important;
+      --fc-button-color: rgb(32, 42, 55) !important;
+      --fc-button-color-hover: rgb(32, 42, 55) !important;
+      --fc-button-color-active: rgb(32, 42, 55) !important;
+      --fc-button-border: rgba(39, 57, 79, 0.20) !important;
+      --fc-button-border-hover: rgba(39, 57, 79, 0.28) !important;
+      --fc-button-border-active: rgba(39, 57, 79, 0.32) !important;
+      --fc-primary-button-background: rgb(107, 207, 249) !important;
+      --fc-primary-button-background-hover: rgb(132, 218, 251) !important;
+      --fc-primary-button-background-active: rgb(87, 188, 233) !important;
+      --fc-primary-button-color: rgb(10, 48, 67) !important;
+      --fc-primary-button-color-hover: rgb(10, 48, 67) !important;
+      --fc-primary-button-color-active: rgb(10, 48, 67) !important;
+      --panel-background: transparent !important;
+      --panel-background-color: transparent !important;
+      background: transparent !important;
+      border: 0 !important;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+    :root:is([lwt-popup="light"], [lwt-toolbar="light"],
+      :not([lwtheme-brighttext]):not([lwt-default-theme-in-dark-mode="true"])) #feature-callout::part(content) {
+      background: transparent !important;
+      border: 0 !important;
+      box-shadow: none !important;
+    }
+    :root:is([lwt-popup="light"], [lwt-toolbar="light"],
+      :not([lwtheme-brighttext]):not([lwt-default-theme-in-dark-mode="true"])) #feature-callout .screen[pos="callout"] .section-main .main-content {
+      color: rgb(32, 42, 55) !important;
+      background: rgba(248, 251, 255, 0.84) !important;
+      border-color: rgba(39, 57, 79, 0.24) !important;
+      backdrop-filter: blur(28px) saturate(116%) brightness(104%) !important;
+      -webkit-backdrop-filter: blur(28px) saturate(116%) brightness(104%) !important;
+    }
+    :root:is([lwt-popup="light"], [lwt-toolbar="light"],
+      :not([lwtheme-brighttext]):not([lwt-default-theme-in-dark-mode="true"])) #feature-callout .background-arrow {
+      background: rgba(248, 251, 255, 0.84) !important;
+      border-color: rgba(39, 57, 79, 0.24) !important;
+    }
+  }
+}
+
 /* 탭 그룹 안내 Feature Callout도 같은 유리 표면과 버튼 계열을 사용한다. */
 #feature-callout {
     color-scheme:
@@ -15208,6 +16148,41 @@ tab-split-view-wrapper[hasactivetab]:hover {
       --button-text-color-primary-hover: rgb(10, 48, 67) !important;
       --button-text-color-primary-active: rgb(10, 48, 67) !important;
     }
+    /* Nova: override the actual XUL default-button tokens in this same light
+       dialog scope. Firefox's shared hover rule reads the -hover token. */
+    @media -moz-pref("browser.nova.enabled") {
+      :root, #commonDialog {
+        --button-background-color-primary: var(--uc-nova-common-confirm-fill, rgb(232, 222, 249)) !important;
+        --button-background-color-primary-hover: var(--uc-nova-common-confirm-hover, rgb(242, 235, 253)) !important;
+        --button-background-color-primary-active: var(--uc-nova-common-confirm-pressed, rgb(205, 185, 235)) !important;
+        --button-background-color-primary-disabled: rgba(232, 222, 249, 0.55) !important;
+        --button-border-color-primary: rgba(75, 44, 157, 0.55) !important;
+        --button-border-color-primary-hover: rgba(68, 39, 144, 0.65) !important;
+        --button-border-color-primary-active: rgba(56, 30, 126, 0.70) !important;
+        --button-text-color-primary: white !important;
+        --button-text-color-primary-hover: white !important;
+        --button-text-color-primary-active: white !important;
+      }
+      :root #commonDialog:not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button):default {
+        color: white !important;
+        background: var(--uc-nova-common-confirm-fill, rgb(232, 222, 249)) !important;
+        border-color: rgba(75, 44, 157, 0.55) !important;
+        box-shadow: 0 4px 12px rgba(75, 44, 157, 0.20) !important;
+      }
+      :root #commonDialog:not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button):default:hover {
+        background: var(--uc-nova-common-confirm-hover, rgb(242, 235, 253)) !important;
+        border-color: rgba(68, 39, 144, 0.65) !important;
+      }
+      :root #commonDialog:not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button):default:active {
+        background: var(--uc-nova-common-confirm-pressed, rgb(205, 185, 235)) !important;
+      }
+      :root #commonDialog:not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button):default:disabled {
+        color: rgba(255, 255, 255, 0.82) !important;
+        background: rgba(232, 222, 249, 0.55) !important;
+        border-color: rgba(75, 44, 157, 0.25) !important;
+        box-shadow: none !important;
+      }
+    }
     #infoTitle, #infoBody, #checkboxContainer, #checkbox {
       color: rgb(32, 42, 55) !important;
     }
@@ -15218,7 +16193,7 @@ tab-split-view-wrapper[hasactivetab]:hover {
       color: rgb(32, 42, 55) !important;
       text-shadow: none !important;
     }
-    #commonDialog::part(dialog-button) {
+    #commonDialog:not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button) {
       color: rgb(32, 42, 55) !important;
       background: rgba(255, 255, 255, 0.58) !important;
       background-color: rgba(255, 255, 255, 0.58) !important;
@@ -15226,15 +16201,15 @@ tab-split-view-wrapper[hasactivetab]:hover {
       border-radius: 10px !important;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.90), 0 3px 9px rgba(26, 42, 64, 0.10) !important;
     }
-    #commonDialog::part(dialog-button):hover {
+    #commonDialog:not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button):hover {
       background: rgba(255, 255, 255, 0.78) !important;
       background-color: rgba(255, 255, 255, 0.78) !important;
     }
-    #commonDialog::part(dialog-button):active {
+    #commonDialog:not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button):active {
       background: rgba(42, 68, 99, 0.14) !important;
       background-color: rgba(42, 68, 99, 0.14) !important;
     }
-    #commonDialog::part(dialog-button):disabled {
+    #commonDialog:not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button):disabled {
       color: rgba(32, 42, 55, 0.48) !important;
       background: rgba(39, 57, 79, 0.08) !important;
       background-color: rgba(39, 57, 79, 0.08) !important;
@@ -15243,23 +16218,23 @@ tab-split-view-wrapper[hasactivetab]:hover {
     }
     /* The accept action is the primary action (e.g. "Close tabs"). Keep it
        clearly visible on the light glass surface, even while temporarily disabled. */
-    #commonDialog::part(dialog-button):default {
+    #commonDialog:not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button):default {
       color: rgb(10, 48, 67) !important;
       background: linear-gradient(180deg, rgba(142, 225, 255, 0.98), rgba(91, 199, 244, 0.96)) !important;
       background-color: rgb(107, 207, 249) !important;
       border-color: rgba(255, 255, 255, 0.84) !important;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.90), 0 4px 12px rgba(42, 144, 190, 0.22) !important;
     }
-    #commonDialog::part(dialog-button):default:hover {
+    #commonDialog:not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button):default:hover {
       background: linear-gradient(180deg, rgba(169, 234, 255, 0.99), rgba(113, 210, 250, 0.98)) !important;
       background-color: rgb(132, 218, 251) !important;
       border-color: rgba(255, 255, 255, 0.98) !important;
     }
-    #commonDialog::part(dialog-button):default:active {
+    #commonDialog:not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button):default:active {
       background: linear-gradient(180deg, rgba(104, 198, 238, 0.98), rgba(75, 181, 226, 0.98)) !important;
       background-color: rgb(87, 188, 233) !important;
     }
-    #commonDialog::part(dialog-button):default:disabled {
+    #commonDialog:not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button):default:disabled {
       color: rgba(10, 48, 67, 0.76) !important;
       background: linear-gradient(180deg, rgba(166, 224, 245, 0.80), rgba(126, 202, 231, 0.78)) !important;
       background-color: rgba(126, 202, 231, 0.78) !important;
@@ -15285,16 +16260,16 @@ tab-split-view-wrapper[hasactivetab]:hover {
     background-image: linear-gradient(135deg, rgba(102, 163, 231, 0.13), rgba(255, 255, 255, 0.025) 74%) !important;
     box-shadow: 0 0 0 2px rgba(112, 170, 231, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.075) !important;
   }
-  #commonDialog::part(dialog-button):not(:default) {
+  #commonDialog:not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button):not(:default) {
     border-color: rgba(255, 255, 255, 0.18) !important;
     background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.015)) !important;
   }
-  #commonDialog::part(dialog-button):is(:focus, :focus-visible) {
+  #commonDialog:not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button):is(:focus, :focus-visible) {
     outline: none !important;
     border-color: rgba(139, 187, 241, 0.48) !important;
     box-shadow: 0 0 0 2px rgba(124, 176, 235, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.20) !important;
   }
-  #commonDialog::part(dialog-button):default:is(:focus, :focus-visible) {
+  #commonDialog:not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button):default:is(:focus, :focus-visible) {
     border-color: rgba(167, 207, 250, 0.72) !important;
     box-shadow: 0 0 0 2px rgba(124, 176, 235, 0.20), 0 5px 14px rgba(0, 65, 155, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.24) !important;
   }
@@ -15310,15 +16285,15 @@ tab-split-view-wrapper[hasactivetab]:hover {
       background-image: linear-gradient(135deg, rgba(118, 177, 235, 0.16), rgba(255, 255, 255, 0.40) 74%) !important;
       box-shadow: 0 0 0 2px rgba(72, 139, 207, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
     }
-    #commonDialog::part(dialog-button):not(:default) {
+    #commonDialog:not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button):not(:default) {
       border-color: rgba(39, 57, 79, 0.16) !important;
       background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.52), rgba(235, 242, 250, 0.22)) !important;
     }
-    #commonDialog::part(dialog-button):is(:focus, :focus-visible) {
+    #commonDialog:not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button):is(:focus, :focus-visible) {
       border-color: rgba(75, 132, 195, 0.40) !important;
       box-shadow: 0 0 0 2px rgba(72, 139, 207, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.88) !important;
     }
-    #commonDialog::part(dialog-button):default:is(:focus, :focus-visible) {
+    #commonDialog:not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button):default:is(:focus, :focus-visible) {
       border-color: rgba(255, 255, 255, 0.92) !important;
       box-shadow: 0 0 0 2px rgba(72, 139, 207, 0.14), 0 4px 12px rgba(42, 144, 190, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.92) !important;
     }
@@ -15578,6 +16553,42 @@ tab-split-view-wrapper[hasactivetab]:hover {
         .titlebar-button, #TabsToolbar-customization-target) {
         color: rgb(32, 42, 55) !important;
         fill: currentColor !important;
+      }
+    }
+  }
+}
+
+/* Nova's large panel-item radius makes menu command highlights pill-shaped.
+   Restore the existing Liquid Glass corners without changing their surfaces. */
+@-moz-document url("chrome://browser/content/browser.xhtml") {
+  @media -moz-pref("browser.nova.enabled") {
+    @layer liquidmica-light {
+      /* Developer Tools and other toolbar subviews use a temporary widget
+         panel; the view itself can also be hosted elsewhere. */
+      :is(#customizationui-widget-panel, #PanelUI-developer-tools) {
+        --panel-menuitem-border-radius: var(--uc-context-item-radius, 8px) !important;
+      }
+      :is(#customizationui-widget-panel, #PanelUI-developer-tools) toolbarbutton.subviewbutton {
+        border-radius: var(--uc-context-item-radius, 8px) !important;
+      }
+
+      :is(#customizationui-widget-panel[viewId="allTabsMenu-allTabsView"], #allTabsMenu-allTabsView) {
+        --panel-menuitem-border-radius: var(--uc-context-item-radius, 8px) !important;
+      }
+
+      :is(#customizationui-widget-panel[viewId="allTabsMenu-allTabsView"], #allTabsMenu-allTabsView)
+      :is(.subviewbutton, .all-tabs-item):not(.all-tabs-button, .all-tabs-secondary-button),
+      :is(#customizationui-widget-panel[viewId="allTabsMenu-allTabsView"], #allTabsMenu-allTabsView)
+      panel-item::part(button) {
+        border-radius: var(--uc-context-item-radius, 8px) !important;
+      }
+
+      :is(#contentAreaContextMenu, #toolbar-context-menu, #tabContextMenu, #placesContext,
+        #urlbarView-context-menu, #unified-extensions-context-menu, #customizationPanelItemContextMenu),
+      :is(#contentAreaContextMenu, #toolbar-context-menu, #tabContextMenu, #placesContext,
+        #urlbarView-context-menu, #unified-extensions-context-menu, #customizationPanelItemContextMenu) menupopup {
+        --menuitem-border-radius: var(--uc-context-item-radius, 8px) !important;
+        --panel-menuitem-border-radius: var(--uc-context-item-radius, 8px) !important;
       }
     }
   }
@@ -15999,57 +17010,101 @@ tab-split-view-wrapper[hasactivetab]:hover {
 @-moz-document url("chrome://global/content/pictureinpicture/player.xhtml") {
   :root:not(:has(body:fullscreen)) {
     background-color: transparent !important;
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
   }
 
   body:not(:fullscreen) {
+    background: transparent !important;
+    border: 0 !important;
     border-radius: 12px !important;
+    outline: 0 !important;
     overflow: hidden !important;
+    box-shadow: none !important;
   }
 
-  #controls .control-button {
-    border-radius: 9px !important;
-    transition:
-      opacity 160ms linear,
-      fill-opacity 160ms linear,
-      background-color 140ms ease,
-      border-radius 140ms ease,
-      box-shadow 140ms ease !important;
+  .player-holder,
+  #browser {
+    background: transparent !important;
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
   }
 
-  #controls :is(#close, #unpip) {
-    background-color: rgba(248, 249, 250, 0.62) !important;
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28) !important;
-    backdrop-filter: blur(10px) saturate(115%) !important;
-  }
+  @media (forced-colors: none) {
+    :root {
+      --close-btn-fill-color: rgb(249, 250, 253) !important;
+      --uc-pip-button-radius: 10px;
+      --uc-pip-button-hover: rgb(145 151 163 / 48%);
+      --uc-pip-button-pressed: rgb(111 118 132 / 58%);
+      --uc-pip-button-hover-edge: rgb(255 255 255 / 37%);
+    }
 
-  #controls .control-button:enabled:is(:hover, :focus-visible) {
-    background-color: rgba(248, 249, 250, 0.25) !important;
-    border-radius: 11px !important;
-    box-shadow:
-      inset 0 0 0 1px rgba(255, 255, 255, 0.36),
-      inset 0 1px 0 rgba(255, 255, 255, 0.62),
-      0 4px 12px rgba(0, 0, 0, 0.22) !important;
-    backdrop-filter: blur(14px) saturate(120%) !important;
-  }
+    /* Resting controls show only their icon or label. Keep the native SVG
+       and use the same corner radius when the hover surface appears. */
+    #controls :is(.control-button, #playbackRateSettings .playback-rate-preset) {
+      border-radius: var(--uc-pip-button-radius) !important;
+      background-color: transparent !important;
+      box-shadow: var(--uc-pip-button-rest-shadow, none) !important;
+    }
+    /* Keep native control visibility. The top buttons show the same glass
+       surface that the bottom controls use on hover, with or without hover. */
+    #controls .control-button:is(#unpip, #close),
+    #controls .control-button:enabled:hover {
+      backdrop-filter: blur(8px) saturate(110%) !important;
+    }
 
-  #controls :is(#close, #unpip):enabled:is(:hover, :focus-visible) {
-    background-color: rgba(248, 249, 250, 0.82) !important;
-  }
+    #controls .control-button:is(#unpip, #close),
+    #controls :is(.control-button, #playbackRateSettings .playback-rate-preset):enabled:hover {
+      background-color: var(--uc-pip-button-hover) !important;
+      box-shadow: inset 0 0 0 1px var(--uc-pip-button-hover-edge),
+        inset 0 2px 1px -1px rgb(255 255 255 / 44%),
+        inset 0 -1px 1px rgb(0 0 0 / 20%),
+        0 2px 6px rgb(0 0 0 / 23%) !important;
+    }
+    #controls :is(.control-button, #playbackRateSettings .playback-rate-preset):enabled:hover:active {
+      background-color: var(--uc-pip-button-pressed) !important;
+      box-shadow: inset 0 0 0 1px var(--uc-pip-button-hover-edge),
+        inset 0 2px 4px rgb(0 0 0 / 27%) !important;
+    }
+    #controls :is(.control-button, #playbackRateSettings .playback-rate-preset):focus-visible {
+      outline-color: rgb(255 255 255 / 90%) !important;
+    }
 
-  #controls .control-button:enabled:active {
-    background-color: rgba(255, 255, 255, 0.18) !important;
-    border-radius: 10px !important;
-    box-shadow:
-      inset 0 0 0 1px rgba(255, 255, 255, 0.38),
-      inset 0 2px 5px rgba(0, 0, 0, 0.22) !important;
-  }
-
-  #controls :is(#close, #unpip):enabled:active {
-    background-color: rgba(248, 249, 250, 0.68) !important;
-  }
-
-  #controls .control-button:focus-visible {
-    outline-color: rgba(255, 255, 255, 0.9) !important;
+    /* The speed card is rendered over the video in this window, not in a
+       native popup. Blur the visible video through the one tinted surface. */
+    #playbackRateSettings {
+      --settings-panel-background-color: rgb(24 27 34 / 76%) !important;
+      --settings-panel-text-color: rgb(248, 250, 253) !important;
+    }
+    #playbackRateSettings > .panel-controls-box {
+      background: linear-gradient(155deg, rgb(255 255 255 / 10%), transparent 62%),
+        var(--settings-panel-background-color) !important;
+      border: 1px solid rgb(255 255 255 / 25%) !important;
+      border-radius: 14px !important;
+      box-shadow: inset 0 1px 0 rgb(255 255 255 / 24%),
+        0 8px 24px rgb(0 0 0 / 42%) !important;
+      backdrop-filter: blur(22px) saturate(126%) !important;
+    }
+    #controls #playbackRateSettings .playback-rate-preset {
+      color: rgb(248, 250, 253) !important;
+    }
+    #controls #playbackRateSettings .playback-rate-preset[aria-pressed="true"] {
+      --uc-pip-button-rest-shadow: inset 0 0 0 1px rgb(172 227 244 / 65%),
+        inset 0 2px 1px -1px rgb(239 252 255 / 65%),
+        inset 0 -2px 2px rgb(9 22 32 / 50%),
+        0 3px 7px rgb(0 0 0 / 40%);
+      --uc-pip-button-hover: rgb(66 111 133 / 84%);
+      --uc-pip-button-pressed: rgb(42 76 95 / 86%);
+      --uc-pip-button-hover-edge: rgb(190 235 250 / 76%);
+      background-color: rgb(52 88 109 / 74%) !important;
+      background-image: linear-gradient(162deg, rgb(220 248 255 / 36%),
+        rgb(153 213 236 / 12%) 45%, rgb(12 28 40 / 34%)) !important;
+    }
+    #controls #playbackRateSettings .playback-rate-preset[aria-pressed="true"]:enabled:hover:active {
+      background-image: linear-gradient(180deg, rgb(13 32 44 / 28%), transparent 76%) !important;
+    }
   }
 
   #controls .control-item:is(:hover, :focus-visible)::after {
@@ -16063,4 +17118,280 @@ tab-split-view-wrapper[hasactivetab]:hover {
     backdrop-filter: blur(16px) saturate(115%) !important;
   }
 }
+
+/* Firefox's native HTML form-validation bubble is a browser-chrome panel.
+   Preserve its native popup appearance and tint only the panel surface, like
+   the working password/autocomplete popup; keep the shadow part clear. */
+#invalid-form-popup {
+  appearance: auto !important;
+  -moz-default-appearance: menupopup !important;
+  color-scheme: dark !important;
+  color: rgba(255, 255, 255, 0.96) !important;
+  --panel-background: transparent !important;
+  --panel-background-color: transparent !important;
+  --panel-border-color: transparent !important;
+  --panel-box-shadow: none !important;
+  --panel-box-shadow-margin: 0px !important;
+  --panel-border-radius: 0px !important;
+  background: var(--uc-context-native-tint, rgba(8, 10, 13, 0.46)) !important;
+  background-color: var(--uc-context-native-tint, rgba(8, 10, 13, 0.46)) !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+#invalid-form-popup::part(content) {
+  color: inherit !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+#invalid-form-popup description {
+  color: inherit !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+@media (-moz-pref("browser.theme.toolbar-theme", 1)), (prefers-color-scheme: light) {
+  #invalid-form-popup {
+    color-scheme: light !important;
+    color: rgb(35, 42, 51) !important;
+  }
+
+  #invalid-form-popup description {
+    color: rgb(35, 42, 51) !important;
+  }
+}
+
+/* Native datalist / form-history suggestions are hosted by this chrome
+   popup. Give the popup itself the glass surface; its list and rows stay clear. */
+#PopupAutoComplete {
+  appearance: auto !important;
+  -moz-default-appearance: menupopup !important;
+  --panel-background: transparent !important;
+  --panel-background-color: transparent !important;
+  --panel-border-color: transparent !important;
+  --panel-box-shadow: none !important;
+  --panel-box-shadow-margin: 0px !important;
+  --panel-border-radius: 0px !important;
+  background: var(--uc-context-native-tint, rgba(8, 10, 13, 0.46)) !important;
+  background-color: var(--uc-context-native-tint, rgba(8, 10, 13, 0.46)) !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+#PopupAutoComplete::part(content) {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+@media (-moz-pref("browser.theme.toolbar-theme", 1)), (prefers-color-scheme: light) {
+  #PopupAutoComplete {
+    color-scheme: light !important;
+  }
+}
+
+/* The external-application permission prompt has a different document
+   structure from commonDialog.xhtml (description/change-app, not infoBody).
+   Give it the same light Mica text and button treatment as the close-tabs
+   confirmation while leaving the parent dialogBox responsible for the glass. */
+@-moz-document url("chrome://mozapps/content/handling/permissionDialog.xhtml") {
+  @media (-moz-pref("browser.theme.toolbar-theme", 1)), (prefers-color-scheme: light) {
+    :root,
+    window,
+    window > dialog,
+    window > dialog::part(content-box) {
+      color-scheme: light !important;
+      color: rgb(32, 42, 55) !important;
+      background: transparent !important;
+      background-color: transparent !important;
+      background-image: none !important;
+      text-shadow: none !important;
+    }
+    #description-box,
+    #description,
+    #description-extra,
+    #rememberContainer,
+    #rememberContainer > .toggle-container-with-text,
+    #remember-label {
+      color: rgb(32, 42, 55) !important;
+      background: transparent !important;
+      background-color: transparent !important;
+      background-image: none !important;
+      text-shadow: none !important;
+    }
+    #description {
+      font-weight: 650 !important;
+    }
+    #change-app {
+      color: rgb(25, 91, 153) !important;
+      text-decoration-color: currentColor !important;
+    }
+    #remember {
+      accent-color: rgb(38, 88, 146) !important;
+    }
+    window > dialog:not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button) {
+      appearance: none !important;
+      color: rgb(32, 42, 55) !important;
+      background: rgba(255, 255, 255, 0.62) !important;
+      background-color: rgba(255, 255, 255, 0.62) !important;
+      border: 1px solid rgba(39, 57, 79, 0.24) !important;
+      border-radius: 10px !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 3px 9px rgba(26, 42, 64, 0.10) !important;
+    }
+    window > dialog:not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button):hover {
+      color: rgb(32, 42, 55) !important;
+      background: rgba(255, 255, 255, 0.82) !important;
+      background-color: rgba(255, 255, 255, 0.82) !important;
+      border-color: rgba(39, 57, 79, 0.32) !important;
+    }
+    window > dialog:not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button):active {
+      background: rgba(42, 68, 99, 0.14) !important;
+      background-color: rgba(42, 68, 99, 0.14) !important;
+    }
+    window > dialog:not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button):default {
+      color: rgb(10, 48, 67) !important;
+      background: linear-gradient(180deg, rgba(142, 225, 255, 0.98), rgba(91, 199, 244, 0.96)) !important;
+      background-color: rgb(107, 207, 249) !important;
+      border-color: rgba(255, 255, 255, 0.84) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.90), 0 4px 12px rgba(42, 144, 190, 0.22) !important;
+    }
+    window > dialog:not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button):default:hover {
+      background: linear-gradient(180deg, rgba(169, 234, 255, 0.99), rgba(113, 210, 250, 0.98)) !important;
+      background-color: rgb(132, 218, 251) !important;
+    }
+    window > dialog:not(:where(:root[subdialog] #commonDialog[windowtype="prompt:confirmEx"]))::part(dialog-button):default:active {
+      background: linear-gradient(180deg, rgba(104, 198, 238, 0.98), rgba(75, 181, 226, 0.98)) !important;
+      background-color: rgb(87, 188, 233) !important;
+    }
+  }
+}
+
+/* Final light-theme override for the bookmark star's editor popup. Keep this
+   after the dark base surface so Floorp's popup tint cannot win. */
+@-moz-document url("chrome://browser/content/browser.xhtml") {
+  @media (-moz-pref("browser.theme.toolbar-theme", 1)), (prefers-color-scheme: light) {
+    #editBookmarkPanel {
+      color-scheme: light !important;
+      color: rgb(32, 42, 55) !important;
+      --uc-context-native-tint: rgba(252, 253, 255, 0.96) !important;
+      --uc-panel-glass: rgba(252, 253, 255, 0.96) !important;
+      --uc-aux-panel-text: rgb(32, 42, 55) !important;
+      --uc-aux-panel-muted-text: rgb(82, 94, 110) !important;
+      --uc-aux-field-bg: rgba(255, 255, 255, 0.76) !important;
+      --uc-aux-button-bg: rgba(255, 255, 255, 0.76) !important;
+    }
+    #editBookmarkPanel .panel-arrowcontent {
+      color: rgb(32, 42, 55) !important;
+      background: rgba(252, 253, 255, 0.96) !important;
+      background-color: rgba(252, 253, 255, 0.96) !important;
+      background-image: none !important;
+      border-color: rgba(39, 57, 79, 0.22) !important;
+      box-shadow: 0 14px 34px rgba(26, 42, 64, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.92) !important;
+      backdrop-filter: blur(28px) saturate(116%) brightness(112%) !important;
+      -webkit-backdrop-filter: blur(28px) saturate(116%) brightness(112%) !important;
+    }
+  }
+  :root:is([lwt-toolbar="light"], [lwt-popup="light"], [lwt-toolbar-field="light"])
+  #editBookmarkPanel .panel-arrowcontent {
+    color-scheme: light !important;
+    color: rgb(32, 42, 55) !important;
+    background: rgba(252, 253, 255, 0.96) !important;
+    background-color: rgba(252, 253, 255, 0.96) !important;
+  }
+
+  /* Nova resolves each moz-button state from button tokens in the shadow
+     tree. Set them explicitly as well as painting the exposed button part. */
+  @media (forced-colors: none) {
+    @layer liquidmica-light {
+      #editBookmarkPanel #editBookmarkPanelDoneButton {
+        --uc-bookmark-action-fill: var(--uc-confirm-fill, light-dark(#be99e6, #523e71));
+        --uc-bookmark-action-hover: var(--uc-confirm-hover, light-dark(#dabcf8, #664f8b));
+        --uc-bookmark-action-pressed: var(--uc-confirm-pressed, light-dark(#af85dc, #423061));
+      }
+      #editBookmarkPanel #editBookmarkPanelRemoveButton {
+        --uc-bookmark-action-fill: var(--uc-secondary-fill, light-dark(#f4f4f7, #313038));
+        --uc-bookmark-action-hover: var(--uc-secondary-hover, light-dark(#eddcfe, #52416f));
+        --uc-bookmark-action-pressed: var(--uc-secondary-pressed, light-dark(#d8bff4, #41335b));
+      }
+      #editBookmarkPanel :is(#editBookmarkPanelDoneButton, #editBookmarkPanelRemoveButton):not([disabled], [aria-disabled="true"]),
+      #editBookmarkPanel moz-button:is(#editBookmarkPanelDoneButton, #editBookmarkPanelRemoveButton):not([disabled], [aria-disabled="true"])::part(button) {
+        --uc-bookmark-text: var(--uc-confirm-text, light-dark(#1d1827, #f9f6ff));
+        --uc-bookmark-edge: var(--uc-confirm-edge, light-dark(rgb(38 33 49 / 21%), rgb(255 255 255 / 22%)));
+        --button-background-color: var(--uc-bookmark-action-fill) !important;
+        --button-background-color-hover: var(--uc-bookmark-action-hover) !important;
+        --button-background-color-active: var(--uc-bookmark-action-pressed) !important;
+        --button-background-color-primary: var(--uc-bookmark-action-fill) !important;
+        --button-background-color-primary-hover: var(--uc-bookmark-action-hover) !important;
+        --button-background-color-primary-active: var(--uc-bookmark-action-pressed) !important;
+        --button-text-color: var(--uc-bookmark-text) !important;
+        --button-text-color-hover: var(--uc-bookmark-text) !important;
+        --button-text-color-active: var(--uc-bookmark-text) !important;
+        --button-text-color-primary: var(--uc-bookmark-text) !important;
+        --button-text-color-primary-hover: var(--uc-bookmark-text) !important;
+        --button-text-color-primary-active: var(--uc-bookmark-text) !important;
+        --button-border-color-hover: var(--uc-bookmark-edge) !important;
+        --button-border-color-active: var(--uc-bookmark-edge) !important;
+        --button-border-color-primary: var(--uc-bookmark-edge) !important;
+        --button-border-color-primary-hover: var(--uc-bookmark-edge) !important;
+        --button-border-color-primary-active: var(--uc-bookmark-edge) !important;
+        --focus-outline: 1px solid var(--uc-confirm-focus, light-dark(#3e364a, #dbd3e7)) !important;
+        --focus-outline-offset: 2px !important;
+        color-scheme: var(--uc-action-scheme, light dark) !important;
+      }
+      #editBookmarkPanel button:is(#editBookmarkPanelDoneButton, #editBookmarkPanelRemoveButton):not([disabled]),
+      #editBookmarkPanel moz-button:is(#editBookmarkPanelDoneButton, #editBookmarkPanelRemoveButton):not([disabled], [aria-disabled="true"])::part(button) {
+        color: var(--uc-bookmark-text) !important;
+        background-color: var(--uc-bookmark-action-fill) !important;
+        background-image: var(--uc-confirm-glass, linear-gradient(180deg, rgb(255 255 255 / 40%), transparent 56%, rgb(0 0 0 / 12%))) !important;
+        border: 1px solid var(--uc-bookmark-edge) !important;
+        box-shadow: var(--uc-confirm-raised, inset 0 1px 0 rgb(255 255 255 / 55%), 0 2px 4px rgb(0 0 0 / 24%)) !important;
+      }
+      #editBookmarkPanel moz-button:is(#editBookmarkPanelDoneButton, #editBookmarkPanelRemoveButton):not([disabled], [aria-disabled="true"])::part(moz-button-label) {
+        color: var(--uc-bookmark-text) !important;
+      }
+      #editBookmarkPanel button:is(#editBookmarkPanelDoneButton, #editBookmarkPanelRemoveButton):not([disabled]):hover,
+      #editBookmarkPanel moz-button:is(#editBookmarkPanelDoneButton, #editBookmarkPanelRemoveButton):not([disabled], [aria-disabled="true"]):hover::part(button) {
+        color: var(--uc-bookmark-text) !important;
+        background-color: var(--uc-bookmark-action-hover) !important;
+        border-color: var(--uc-bookmark-edge) !important;
+        box-shadow: var(--uc-confirm-raised-hover, inset 0 1px 0 rgb(255 255 255 / 55%), 0 3px 6px rgb(0 0 0 / 24%)) !important;
+      }
+      #editBookmarkPanel button:is(#editBookmarkPanelDoneButton, #editBookmarkPanelRemoveButton):not([disabled]):active,
+      #editBookmarkPanel moz-button:is(#editBookmarkPanelDoneButton, #editBookmarkPanelRemoveButton):not([disabled], [aria-disabled="true"]):active::part(button) {
+        color: var(--uc-bookmark-text) !important;
+        background-color: var(--uc-bookmark-action-pressed) !important;
+        background-image: none !important;
+        border-color: var(--uc-bookmark-edge) !important;
+        box-shadow: var(--uc-confirm-inset, inset 0 2px 3px rgb(0 0 0 / 24%)) !important;
+      }
+      #editBookmarkPanel button:is(#editBookmarkPanelDoneButton, #editBookmarkPanelRemoveButton):not([disabled]):focus-visible {
+        outline: var(--focus-outline) !important;
+        outline-offset: var(--focus-outline-offset) !important;
+      }
+    }
+  }
+}
+
 
