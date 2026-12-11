@@ -46,6 +46,7 @@ MacOS의 리퀴드 글래스 느낌을 Windows의 Mica와 혼합한 FireFox user
 3. `widget.windows.mica`를 찾아 더블 클릭으로 `true`로 만듭니다.
 4. `widget.windows.mica.popups`를 찾아 `1` 혹은 `2`로 기본 설정되어 있는지 확인합니다. `0`으로 되어있을 경우 더블 클릭으로 불린 값을 해당 값으로 조정합니다.
 5. `widget.windows.mica.toplevel-backdrop`을 찾아 더블 클릭으로 불린 값을 `2`로 조정합니다.
+5. `svg.context-properties.content.enabled`를 찾아 더블 클릭으로 `true`로 만듭니다.
 ### 설치 및 적용방법 
 1. 페이지 상단에 `Code` → `Download ZIP`을 눌러 압축파일로 저장합니다.
 2. FireFox 주소에 `about:profiles`를 입력합니다.
