@@ -10,8 +10,14 @@
    Liquid/Mica 쪽의 background/background-image 초기화에 지워지지
    않도록 높은 specificity + !important로 작성했습니다.
 
-   about:config 권장:
+   아이콘: Keyline Icons (MIT, https://keylineicons.com) 둥근 stroke 스타일.
+     파일 위치: menu-icons/*.svg (라이선스: menu-icons/LICENSE.txt)
+     SVG의 선/점 색은 context-fill 이므로 아래 fill 값을 따라갑니다.
+
+   about:config 필수:
      svg.context-properties.content.enabled = true
+     (꺼져 있으면 chrome:// 밖의 SVG에 context-fill이 전달되지 않아
+      아이콘이 보이지 않을 수 있습니다.)
    ===================================================================== */
 
 :root {
@@ -63,87 +69,87 @@
 /* 메인 메뉴 */
 #appMenu-new-tab-button2 {
     list-style-image:
-        url("chrome://browser/skin/new-tab.svg") !important;
+        url("menu-icons/plus.svg") !important;
 }
 
 #appMenu-new-window-button2,
 #appMenuRecentlyClosedWindows {
     list-style-image:
-        url("chrome://browser/skin/window.svg") !important;
+        url("menu-icons/app-window.svg") !important;
 }
 
 #appMenu-new-private-window-button2 {
     list-style-image:
-        url("chrome://browser/skin/privateBrowsing.svg") !important;
+        url("menu-icons/hat-glasses.svg") !important;
 }
 
 #appMenu-bookmarks-button,
 #panelMenuBookmarkThisPage {
     list-style-image:
-        url("chrome://browser/skin/bookmark-hollow.svg") !important;
+        url("menu-icons/star.svg") !important;
 }
 
 #appMenu-history-button,
 #appMenuRecentlyClosedTabs {
     list-style-image:
-        url("chrome://browser/skin/history.svg") !important;
+        url("menu-icons/history.svg") !important;
 }
 
 #appMenu-downloads-button {
     list-style-image:
-        url("chrome://browser/skin/downloads/downloads.svg") !important;
+        url("menu-icons/download.svg") !important;
 }
 
 #appMenu-passwords-button {
     list-style-image:
-        url("chrome://browser/skin/login.svg") !important;
+        url("menu-icons/key-round.svg") !important;
 }
 
 #appMenu-extensions-themes-button {
     list-style-image:
-        url("chrome://mozapps/skin/extensions/extension.svg") !important;
+        url("menu-icons/puzzle.svg") !important;
 }
 
 #appMenu-print-button2 {
     list-style-image:
-        url("chrome://global/skin/icons/print.svg") !important;
+        url("menu-icons/printer.svg") !important;
 }
 
 #appMenu-save-file-button2 {
     list-style-image:
-        url("chrome://browser/skin/downloads/downloads.svg") !important;
+        url("menu-icons/download.svg") !important;
 }
 
 #appMenu-find-button2,
 #panelMenu_searchBookmarks,
 #appMenuSearchHistory {
     list-style-image:
-        url("chrome://global/skin/icons/search-glass.svg") !important;
+        url("menu-icons/search.svg") !important;
 }
 
 #appMenu-translate-button {
     list-style-image:
-        url("chrome://browser/skin/translations.svg") !important;
+        url("menu-icons/language.svg") !important;
 }
 
 #appMenu-more-button2 {
     list-style-image:
-        url("chrome://global/skin/icons/more.svg") !important;
+        url("menu-icons/more-horizontal.svg") !important;
 }
 
 #appMenu-help-button2 {
     list-style-image:
-        url("chrome://global/skin/icons/help.svg") !important;
+        url("menu-icons/circle-question.svg") !important;
 }
 
 #appMenu-settings-button {
     list-style-image:
-        url("chrome://global/skin/icons/settings.svg") !important;
+        url("menu-icons/settings.svg") !important;
 }
 
 #appMenu-quit-button2 {
     list-style-image:
-        url("chrome://browser/skin/sync-off.svg") !important;
+        url("menu-icons/power.svg") !important;
 }
 
 
@@ -222,23 +228,23 @@ menu
 
 #mainPopupSet #contentAreaContextMenu #context-savepage {
     background-image:
-        url("chrome://browser/skin/downloads/downloads.svg") !important;
+        url("menu-icons/download.svg") !important;
 }
 
 #mainPopupSet #contentAreaContextMenu #context-selectall {
     background-image:
-        url("chrome://global/skin/reader/align-left-20.svg") !important;
+        url("menu-icons/text-select.svg") !important;
 }
 
 #mainPopupSet #contentAreaContextMenu #context-take-screenshot {
     background-image:
-        url("chrome://browser/skin/screenshot.svg") !important;
+        url("menu-icons/crop.svg") !important;
 }
 
 #mainPopupSet #contentAreaContextMenu #context-ask-chat,
 #mainPopupSet #contentAreaContextMenu #context_askChat {
     background-image:
-        url("chrome://global/skin/icons/highlights.svg") !important;
+        url("menu-icons/sparkles.svg") !important;
 }
 
 #mainPopupSet #contentAreaContextMenu
@@ -248,17 +254,17 @@ menu
     #context-viewpartialsource-selection
 ) {
     background-image:
-        url("chrome://devtools/skin/images/tool-styleeditor.svg") !important;
+        url("menu-icons/code-xml.svg") !important;
 }
 
 #mainPopupSet #contentAreaContextMenu #context-inspect-a11y {
     background-image:
-        url("chrome://devtools/skin/images/tool-accessibility.svg") !important;
+        url("menu-icons/accessibility.svg") !important;
 }
 
 #mainPopupSet #contentAreaContextMenu #context-inspect {
     background-image:
-        url("resource://devtools-shared-images/command-pick.svg") !important;
+        url("menu-icons/mouse-pointer.svg") !important;
 }
 
 #mainPopupSet #contentAreaContextMenu
@@ -268,12 +274,12 @@ menu
     #context-visual-search
 ) {
     background-image:
-        url("chrome://global/skin/icons/search-glass.svg") !important;
+        url("menu-icons/search.svg") !important;
 }
 
 #mainPopupSet #contentAreaContextMenu #context-translate-selection {
     background-image:
-        url("chrome://browser/skin/translations.svg") !important;
+        url("menu-icons/language.svg") !important;
 }
 
 #mainPopupSet #contentAreaContextMenu
@@ -282,7 +288,7 @@ menu
     #context-sendlinktodevice
 ) {
     background-image:
-        url("chrome://browser/skin/synced-tabs.svg") !important;
+        url("menu-icons/laptop-smartphone.svg") !important;
 }
 
 
@@ -296,42 +302,42 @@ menu
     #context-openlinkincontainertab
 ) {
     background-image:
-        url("chrome://global/skin/icons/open-in-new.svg") !important;
+        url("menu-icons/square-arrow-out-up-right.svg") !important;
 }
 
 #mainPopupSet #contentAreaContextMenu #context-openlinkinsplitview {
     background-image:
-        url("chrome://browser/skin/split-view-left-16.svg") !important;
+        url("menu-icons/columns-2.svg") !important;
 }
 
 #mainPopupSet #contentAreaContextMenu #context-openlinkinusercontext-menu {
     background-image:
-        url("chrome://browser/skin/topsites.svg") !important;
+        url("menu-icons/container.svg") !important;
 }
 
 #mainPopupSet #contentAreaContextMenu #context-openlink {
     background-image:
-        url("chrome://browser/skin/window.svg") !important;
+        url("menu-icons/app-window.svg") !important;
 }
 
 #mainPopupSet #contentAreaContextMenu #context-openlinkprivate {
     background-image:
-        url("chrome://browser/skin/privateBrowsing.svg") !important;
+        url("menu-icons/hat-glasses.svg") !important;
 }
 
 #mainPopupSet #contentAreaContextMenu #context-previewlink {
     background-image:
-        url("chrome://global/skin/icons/eye.svg") !important;
+        url("menu-icons/eye.svg") !important;
 }
 
 #mainPopupSet #contentAreaContextMenu #context-bookmarklink {
     background-image:
-        url("chrome://browser/skin/bookmark-hollow.svg") !important;
+        url("menu-icons/star.svg") !important;
 }
 
 #mainPopupSet #contentAreaContextMenu #context-savelink {
     background-image:
-        url("chrome://browser/skin/downloads/downloads.svg") !important;
+        url("menu-icons/download.svg") !important;
 }
 
 #mainPopupSet #contentAreaContextMenu
@@ -340,7 +346,7 @@ menu
     #context-stripOnShareLink
 ) {
     background-image:
-        url("chrome://global/skin/icons/link.svg") !important;
+        url("menu-icons/link.svg") !important;
 }
 
 
@@ -350,37 +356,37 @@ menu
 
 #mainPopupSet #contentAreaContextMenu #context-viewimage {
     background-image:
-        url("chrome://global/skin/icons/open-in-new.svg") !important;
+        url("menu-icons/square-arrow-out-up-right.svg") !important;
 }
 
 #mainPopupSet #contentAreaContextMenu #context-saveimage {
     background-image:
-        url("chrome://browser/skin/downloads/downloads.svg") !important;
+        url("menu-icons/download.svg") !important;
 }
 
 #mainPopupSet #contentAreaContextMenu #context-copyimage-contents {
     background-image:
-        url("chrome://global/skin/icons/edit-copy.svg") !important;
+        url("menu-icons/copy.svg") !important;
 }
 
 #mainPopupSet #contentAreaContextMenu #context-copyimage {
     background-image:
-        url("chrome://global/skin/icons/link.svg") !important;
+        url("menu-icons/link.svg") !important;
 }
 
 #mainPopupSet #contentAreaContextMenu #context-sendimage {
     background-image:
-        url("chrome://browser/skin/mail.svg") !important;
+        url("menu-icons/mail.svg") !important;
 }
 
 #mainPopupSet #contentAreaContextMenu #context-viewimageinfo {
     background-image:
-        url("chrome://global/skin/icons/info.svg") !important;
+        url("menu-icons/info.svg") !important;
 }
 
 #mainPopupSet #contentAreaContextMenu #context-setDesktopBackground {
     background-image:
-        url("chrome://browser/skin/canvas.svg") !important;
+        url("menu-icons/image.svg") !important;
 }
 
 
@@ -391,19 +397,19 @@ menu
 #mainPopupSet #contentAreaContextMenu
 menuitem[data-l10n-id="text-action-undo"] {
     background-image:
-        url("chrome://global/skin/icons/undo.svg") !important;
+        url("menu-icons/undo.svg") !important;
 }
 
 #mainPopupSet #contentAreaContextMenu
 menuitem[data-l10n-id="text-action-cut"] {
     background-image:
-        url("chrome://browser/skin/edit-cut.svg") !important;
+        url("menu-icons/scissors.svg") !important;
 }
 
 #mainPopupSet #contentAreaContextMenu
 menuitem[data-l10n-id="text-action-copy"] {
     background-image:
-        url("chrome://global/skin/icons/edit-copy.svg") !important;
+        url("menu-icons/copy.svg") !important;
 }
 
 #mainPopupSet #contentAreaContextMenu
@@ -412,13 +418,13 @@ menuitem[data-l10n-id="text-action-copy"] {
     menuitem[data-l10n-id="text-action-paste-no-formatting"]
 ) {
     background-image:
-        url("chrome://browser/skin/edit-paste.svg") !important;
+        url("menu-icons/clipboard-paste.svg") !important;
 }
 
 #mainPopupSet #contentAreaContextMenu
 menuitem[data-l10n-id="text-action-delete"] {
     background-image:
-        url("chrome://global/skin/icons/delete.svg") !important;
+        url("menu-icons/bin.svg") !important;
 }
 
 
@@ -428,37 +434,37 @@ menuitem[data-l10n-id="text-action-delete"] {
 
 #mainPopupSet #contentAreaContextMenu #context-media-play {
     background-image:
-        url("chrome://global/skin/media/play-fill.svg") !important;
+        url("menu-icons/play.svg") !important;
 }
 
 #mainPopupSet #contentAreaContextMenu #context-media-pause {
     background-image:
-        url("chrome://global/skin/media/pause-fill.svg") !important;
+        url("menu-icons/pause.svg") !important;
 }
 
 #mainPopupSet #contentAreaContextMenu #context-media-mute {
     background-image:
-        url("chrome://global/skin/media/audio-muted.svg") !important;
+        url("menu-icons/volume-x.svg") !important;
 }
 
 #mainPopupSet #contentAreaContextMenu #context-media-unmute {
     background-image:
-        url("chrome://global/skin/media/audio.svg") !important;
+        url("menu-icons/volume.svg") !important;
 }
 
 #mainPopupSet #contentAreaContextMenu #context-reloadframe {
     background-image:
-        url("chrome://global/skin/icons/reload.svg") !important;
+        url("menu-icons/rotate-cw.svg") !important;
 }
 
 #mainPopupSet #contentAreaContextMenu #context-bookmarkframe {
     background-image:
-        url("chrome://browser/skin/bookmark-hollow.svg") !important;
+        url("menu-icons/star.svg") !important;
 }
 
 #mainPopupSet #contentAreaContextMenu #context-openframeintab {
     background-image:
-        url("chrome://global/skin/icons/open-in-new.svg") !important;
+        url("menu-icons/square-arrow-out-up-right.svg") !important;
 }
 
 
@@ -469,31 +475,31 @@ menuitem[data-l10n-id="text-action-delete"] {
 #mainPopupSet #contentAreaContextMenu
 menuitem.sendtab-target[clientType="desktop"] {
     background-image:
-        url("chrome://browser/skin/device-desktop.svg") !important;
+        url("menu-icons/monitor.svg") !important;
 }
 
 #mainPopupSet #contentAreaContextMenu
 menuitem.sendtab-target[clientType="phone"] {
     background-image:
-        url("chrome://browser/skin/device-phone.svg") !important;
+        url("menu-icons/smartphone.svg") !important;
 }
 
 #mainPopupSet #contentAreaContextMenu
 menuitem.sendtab-target[clientType="tablet"] {
     background-image:
-        url("chrome://browser/skin/device-tablet.svg") !important;
+        url("menu-icons/tablet.svg") !important;
 }
 
 #mainPopupSet #contentAreaContextMenu
 menuitem.sendtab-target[clientType="tv"] {
     background-image:
-        url("chrome://browser/skin/device-tv.svg") !important;
+        url("menu-icons/tv.svg") !important;
 }
 
 #mainPopupSet #contentAreaContextMenu
 menuitem.sendtab-target[clientType="vr"] {
     background-image:
-        url("chrome://browser/skin/device-vr.svg") !important;
+        url("menu-icons/rectangle-goggles.svg") !important;
 }
 
 
@@ -504,3 +510,276 @@ menuitem.sendtab-target[clientType="vr"] {
    위의 더 높은 specificity background-image가 유지됩니다.
    여기서는 hover 배경 자체를 건드리지 않습니다.
    ===================================================================== */
+
+
+/* =====================================================================
+   10. TOOLBAR BUTTONS — Keyline Icons
+   ---------------------------------------------------------------------
+   Firefox 기본 toolbarbutton-icons.css의 list-style-image를 대체합니다.
+   툴바 아이콘 색은 Firefox의 fill(--toolbarbutton-icon-fill)을 그대로
+   따르고, SVG는 stroke="context-fill"로 그 색을 받습니다.
+   ===================================================================== */
+
+#back-button                    { list-style-image: url("menu-icons/arrow-left.svg") !important; }
+#forward-button                 { list-style-image: url("menu-icons/arrow-right.svg") !important; }
+#reload-button                  { list-style-image: url("menu-icons/rotate-cw.svg") !important; }
+#stop-button                    { list-style-image: url("menu-icons/x.svg") !important; }
+#home-button                    { list-style-image: url("menu-icons/house.svg") !important; }
+:is(#bookmarks-toolbar-button,
+    #bookmarks-toolbar-placeholder,
+    #bookmarks-menu-button)     { list-style-image: url("menu-icons/square-star.svg") !important; }
+#history-panelmenu              { list-style-image: url("menu-icons/history.svg") !important; }
+#downloads-button               { list-style-image: url("menu-icons/download.svg") !important; }
+#open-file-button               { list-style-image: url("menu-icons/folder-open.svg") !important; }
+#screenshot-button              { list-style-image: url("menu-icons/crop.svg") !important; }
+#save-page-button               { list-style-image: url("menu-icons/save.svg") !important; }
+#sync-button                    { list-style-image: url("menu-icons/laptop-smartphone.svg") !important; }
+#new-window-button              { list-style-image: url("menu-icons/app-window.svg") !important; }
+:is(#new-tab-button,
+    #zoom-in-button)            { list-style-image: url("menu-icons/plus.svg") !important; }
+#zoom-out-button                { list-style-image: url("menu-icons/minus.svg") !important; }
+#privatebrowsing-button         { list-style-image: url("menu-icons/hat-glasses.svg") !important; }
+#find-button                    { list-style-image: url("menu-icons/search.svg") !important; }
+#print-button                   { list-style-image: url("menu-icons/printer.svg") !important; }
+#fullscreen-button              { list-style-image: url("menu-icons/fullscreen.svg") !important; }
+#developer-button               { list-style-image: url("menu-icons/wrench.svg") !important; }
+#preferences-button             { list-style-image: url("menu-icons/settings.svg") !important; }
+#cut-button                     { list-style-image: url("menu-icons/scissors.svg") !important; }
+#copy-button                    { list-style-image: url("menu-icons/copy.svg") !important; }
+#paste-button                   { list-style-image: url("menu-icons/clipboard-paste.svg") !important; }
+:is(#PlacesChevron,
+    #nav-bar-overflow-button)   { list-style-image: url("menu-icons/chevrons-right.svg") !important; }
+#unified-extensions-button      { list-style-image: url("menu-icons/puzzle.svg") !important; }
+:is(#reset-pbm-toolbar-button,
+    #fire-button,
+    #panic-button)              { list-style-image: url("menu-icons/flame.svg") !important; }
+#email-link-button              { list-style-image: url("menu-icons/mail.svg") !important; }
+#logins-button                  { list-style-image: url("menu-icons/key-round.svg") !important; }
+#share-tab-button               { list-style-image: url("menu-icons/share.svg") !important; }
+#library-button                 { list-style-image: url("menu-icons/library-big.svg") !important; }
+
+/* 업데이트 알림 점이 그려진 menu-badged.svg 상태는 Firefox 원본을 유지 */
+#PanelUI-menu-button:not([badge-status^="update"]) {
+    list-style-image: url("menu-icons/menu.svg") !important;
+}
+
+/* 사이드바 토글: 접힘 = panel, 펼침 hover = close, 접힘 hover = open */
+#sidebar-button                       { list-style-image: url("menu-icons/panel-left.svg") !important; }
+#sidebar-button:not([expanded]):hover { list-style-image: url("menu-icons/panel-left-open.svg") !important; }
+#sidebar-button[expanded]:hover       { list-style-image: url("menu-icons/panel-left-close.svg") !important; }
+#sidebar-button[sidebar-positionend]                       { list-style-image: url("menu-icons/panel-right.svg") !important; }
+#sidebar-button[sidebar-positionend]:not([expanded]):hover { list-style-image: url("menu-icons/panel-right-open.svg") !important; }
+#sidebar-button[sidebar-positionend][expanded]:hover       { list-style-image: url("menu-icons/panel-right-close.svg") !important; }
+
+
+/* =====================================================================
+   11. FIREFOX SIDEBAR (sidebar-main) — Keyline Icons
+   ---------------------------------------------------------------------
+   도구 버튼은 moz-button Shadow DOM 안의 <img src="chrome://...">라서
+   src를 바꿀 수 없습니다. 원본 이미지는 object-position으로 밀어내고
+   같은 자리에 배경으로 새 아이콘을 그립니다. moz-button의 img에는
+   이미 -moz-context-properties와 fill(--button-icon-fill)이 있어
+   배경 SVG도 같은 색을 받습니다. 확장 프로그램 아이콘은 그대로입니다.
+   ===================================================================== */
+
+@-moz-document url("chrome://browser/content/browser.xhtml") {
+    img:is(
+        [src="chrome://browser/skin/history.svg"],
+        [src="chrome://browser/skin/synced-tabs.svg"],
+        [src="chrome://browser/skin/bookmark-hollow.svg"],
+        [src="chrome://global/skin/icons/highlights.svg"],
+        [src="chrome://browser/skin/reader-mode.svg"],
+        [src="chrome://browser/skin/login.svg"],
+        [src="chrome://browser/skin/lightning-bolt.svg"],
+        [src="chrome://browser/skin/open-tabs.svg"],
+        [src="chrome://browser/skin/topsites.svg"],
+        [src="chrome://global/skin/icons/settings.svg"]
+    ) {
+        object-position: -9999px 0 !important;
+        background-position: center !important;
+        background-repeat: no-repeat !important;
+        background-size: 16px 16px !important;
+        -moz-context-properties: fill, fill-opacity, stroke !important;
+    }
+
+    img[src="chrome://browser/skin/history.svg"]        { background-image: url("menu-icons/history.svg") !important; }
+    img[src="chrome://browser/skin/synced-tabs.svg"]    { background-image: url("menu-icons/laptop-smartphone.svg") !important; }
+    img[src="chrome://browser/skin/bookmark-hollow.svg"]{ background-image: url("menu-icons/star.svg") !important; }
+    img[src="chrome://global/skin/icons/highlights.svg"]{ background-image: url("menu-icons/sparkles.svg") !important; }
+    img[src="chrome://browser/skin/reader-mode.svg"]    { background-image: url("menu-icons/book-open.svg") !important; }
+    img[src="chrome://browser/skin/login.svg"]          { background-image: url("menu-icons/key-round.svg") !important; }
+    img[src="chrome://browser/skin/lightning-bolt.svg"] { background-image: url("menu-icons/zap.svg") !important; }
+    img[src="chrome://browser/skin/open-tabs.svg"]      { background-image: url("menu-icons/layers.svg") !important; }
+    img[src="chrome://browser/skin/topsites.svg"]       { background-image: url("menu-icons/grid-2x2.svg") !important; }
+    img[src="chrome://global/skin/icons/settings.svg"]  { background-image: url("menu-icons/settings.svg") !important; }
+}
+
+
+/* =====================================================================
+   12. FLOORP PANEL SIDEBAR — Keyline Icons
+   ---------------------------------------------------------------------
+   Floorp 원본(panel-sidebar/components/style.css)의 아이콘 규칙을
+   대체합니다. 내장 패널(북마크/기록/다운로드/메모/라이브러리)은
+   <img src>라서 sidebar-main과 같은 배경 방식을 씁니다.
+   웹 패널 파비콘은 건드리지 않습니다. Firefox에는 해당 요소가 없어
+   아무 영향이 없습니다.
+   ===================================================================== */
+
+#panel-sidebar-add               { list-style-image: url("menu-icons/plus.svg") !important; }
+#panel-sidebar-back              { list-style-image: url("menu-icons/arrow-left.svg") !important; }
+#panel-sidebar-forward           { list-style-image: url("menu-icons/arrow-right.svg") !important; }
+#panel-sidebar-reload            { list-style-image: url("menu-icons/rotate-cw.svg") !important; }
+#panel-sidebar-go-index          { list-style-image: url("menu-icons/house.svg") !important; }
+#panel-sidebar-float             { list-style-image: url("menu-icons/picture-in-picture.svg") !important; }
+#panel-sidebar-open-in-main-window { list-style-image: url("menu-icons/square-arrow-out-up-right.svg") !important; }
+#panel-sidebar-close             { list-style-image: url("menu-icons/x.svg") !important; }
+#panel-sidebar-addons-icon       { list-style-image: url("menu-icons/puzzle.svg") !important; }
+#panel-sidebar-passwords-icon    { list-style-image: url("menu-icons/key-round.svg") !important; }
+#panel-sidebar-preferences-icon  { list-style-image: url("menu-icons/settings.svg") !important; }
+
+#panel-sidebar-select-box .panel-sidebar-panel.static:is(
+    [aria-label="floorp//bmt"],
+    [aria-label="floorp//bookmarks"],
+    [aria-label="floorp//history"],
+    [aria-label="floorp//downloads"],
+    [aria-label="floorp//notes"]
+) > img {
+    object-position: -9999px 0 !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    background-size: 16px 16px !important;
+    -moz-context-properties: fill, fill-opacity !important;
+    fill: currentColor !important;
+}
+
+#panel-sidebar-select-box .panel-sidebar-panel.static[aria-label="floorp//bmt"] > img       { background-image: url("menu-icons/library-big.svg") !important; }
+#panel-sidebar-select-box .panel-sidebar-panel.static[aria-label="floorp//bookmarks"] > img { background-image: url("menu-icons/star.svg") !important; }
+#panel-sidebar-select-box .panel-sidebar-panel.static[aria-label="floorp//history"] > img   { background-image: url("menu-icons/history.svg") !important; }
+#panel-sidebar-select-box .panel-sidebar-panel.static[aria-label="floorp//downloads"] > img { background-image: url("menu-icons/download.svg") !important; }
+#panel-sidebar-select-box .panel-sidebar-panel.static[aria-label="floorp//notes"] > img     { background-image: url("menu-icons/notebook-pen.svg") !important; }
+
+
+/* =====================================================================
+   13. 빈 자리 채우기 — 앱 메뉴 / 미디어·기타 컨텍스트 항목 (Keyline)
+   ===================================================================== */
+
+/* 앱 메뉴 */
+#appMenu-tab-groups-button          { list-style-image: url("menu-icons/layers-2.svg") !important; }
+#appMenu-report-broken-site-button  { list-style-image: url("menu-icons/bug.svg") !important; }
+#appMenu-new-ai-window-button       { list-style-image: url("menu-icons/sparkles.svg") !important; }
+#appMenu-new-classic-window-button  { list-style-image: url("menu-icons/app-window.svg") !important; }
+#appMenu-chats-history-button       { list-style-image: url("menu-icons/message-lines.svg") !important; }
+#appMenu-unified-extensions-button  { list-style-image: url("menu-icons/puzzle.svg") !important; }
+#appMenu-referrals-button           { list-style-image: url("menu-icons/gift.svg") !important; }
+#appMenu-zoomReduce-button2         { list-style-image: url("menu-icons/minus.svg") !important; }
+#appMenu-zoomEnlarge-button2        { list-style-image: url("menu-icons/plus.svg") !important; }
+#appMenu-fullscreen-button2         { list-style-image: url("menu-icons/fullscreen.svg") !important; }
+
+/* "확대/축소" 라벨: 다른 행과 같은 아이콘 칸을 만든다 */
+#appMenu-popup #appMenu-zoom-controls > label.toolbarbutton-text {
+    padding-inline-start: 24px !important;
+    background: url("menu-icons/search-plus.svg") left center / 16px 16px no-repeat !important;
+    -moz-context-properties: fill, fill-opacity !important;
+    fill: var(--uc-popup-menu-icon-color) !important;
+    fill-opacity: 1 !important;
+}
+#appMenu-popup #appMenu-zoom-controls > label.toolbarbutton-text:-moz-locale-dir(rtl) {
+    background-position: right center !important;
+}
+
+/* 체크박스 항목(반복, 화면 속 화면, 비밀번호 보기)은 체크되지 않았을 때만
+   아이콘 칸을 만든다. 체크되면 Firefox 기본 체크 표시를 그대로 쓴다. */
+#mainPopupSet #contentAreaContextMenu
+:is(#context-media-loop, #context-video-pictureinpicture, #context-reveal-password):not([checked="true"]) {
+    padding-inline-start: 30px !important;
+    padding-inline-end: 8px !important;
+    background-position: 8px center !important;
+    background-repeat: no-repeat !important;
+    background-size: 16px 16px !important;
+    -moz-context-properties: fill, fill-opacity !important;
+    fill: var(--uc-popup-menu-icon-color) !important;
+    fill-opacity: 1 !important;
+}
+#mainPopupSet #contentAreaContextMenu #context-media-loop:not([checked="true"])             { background-image: url("menu-icons/repeat.svg") !important; }
+#mainPopupSet #contentAreaContextMenu #context-video-pictureinpicture:not([checked="true"]) { background-image: url("menu-icons/picture-in-picture.svg") !important; }
+#mainPopupSet #contentAreaContextMenu #context-reveal-password:not([checked="true"])        { background-image: url("menu-icons/eye.svg") !important; }
+
+/* 미디어 */
+#mainPopupSet #contentAreaContextMenu #context-media-playbackrate   { background-image: url("menu-icons/gauge.svg") !important; }
+#mainPopupSet #contentAreaContextMenu #context-video-fullscreen     { background-image: url("menu-icons/fullscreen.svg") !important; }
+#mainPopupSet #contentAreaContextMenu #context-leave-dom-fullscreen { background-image: url("menu-icons/fullscreen-exit.svg") !important; }
+#mainPopupSet #contentAreaContextMenu :is(#context-media-showcontrols, #context-media-hidecontrols) { background-image: url("menu-icons/sliders-horizontal.svg") !important; }
+#mainPopupSet #contentAreaContextMenu #context-viewvideo             { background-image: url("menu-icons/square-arrow-out-up-right.svg") !important; }
+#mainPopupSet #contentAreaContextMenu #context-video-saveimage       { background-image: url("menu-icons/image-arrow-down.svg") !important; }
+#mainPopupSet #contentAreaContextMenu :is(#context-savevideo, #context-saveaudio, #context-saveframe) { background-image: url("menu-icons/download.svg") !important; }
+#mainPopupSet #contentAreaContextMenu :is(#context-copyvideourl, #context-copyaudiourl) { background-image: url("menu-icons/link.svg") !important; }
+#mainPopupSet #contentAreaContextMenu :is(#context-sendvideo, #context-sendaudio, #context-copyemail) { background-image: url("menu-icons/mail.svg") !important; }
+#mainPopupSet #contentAreaContextMenu #context-media-eme-learnmore    { background-image: url("menu-icons/circle-question.svg") !important; }
+
+/* 미니 창 / AI */
+#mainPopupSet #contentAreaContextMenu :is(#context-use-mini-window, #context-openlinkminiwindow) { background-image: url("menu-icons/arrow-down-left-dashed-panel.svg") !important; }
+#mainPopupSet #contentAreaContextMenu :is(#context-openlinksmartwindow, #context-create-aitab) { background-image: url("menu-icons/sparkles.svg") !important; }
+
+/* 링크 / 페이지 / 이미지 */
+#mainPopupSet #contentAreaContextMenu #context-openlinkincurrent     { background-image: url("menu-icons/square-arrow-right.svg") !important; }
+#mainPopupSet #contentAreaContextMenu #context-copyphone             { background-image: url("menu-icons/phone.svg") !important; }
+#mainPopupSet #contentAreaContextMenu #context-reloadimage           { background-image: url("menu-icons/rotate-cw.svg") !important; }
+#mainPopupSet #contentAreaContextMenu #context-imagetext             { background-image: url("menu-icons/scan-text.svg") !important; }
+#mainPopupSet #contentAreaContextMenu #context-viewimagedesc         { background-image: url("menu-icons/file-text.svg") !important; }
+#mainPopupSet #contentAreaContextMenu #context-look-up               { background-image: url("menu-icons/book-open-text.svg") !important; }
+#mainPopupSet #contentAreaContextMenu #context-translate-page         { background-image: url("menu-icons/language.svg") !important; }
+#mainPopupSet #contentAreaContextMenu #context-add-engine            { background-image: url("menu-icons/search-plus.svg") !important; }
+#mainPopupSet #contentAreaContextMenu :is(#context-print-selection, #context-printframe) { background-image: url("menu-icons/printer.svg") !important; }
+#mainPopupSet #contentAreaContextMenu :is(#context-copy-link-to-highlight, #context-copy-clean-link-to-highlight) { background-image: url("menu-icons/link.svg") !important; }
+#mainPopupSet #contentAreaContextMenu :is(#context-turn-on-highlight-menu, #context-remove-highlight, #context-pdfjs-highlight-selection) { background-image: url("menu-icons/highlighter.svg") !important; }
+#mainPopupSet #contentAreaContextMenu #context-pdfjs-comment-selection { background-image: url("menu-icons/message-pen.svg") !important; }
+#mainPopupSet #contentAreaContextMenu :is(#context-bidi-text-direction-toggle, #context-bidi-page-direction-toggle) { background-image: url("menu-icons/arrow-left-right.svg") !important; }
+
+/* 프레임 */
+#mainPopupSet #contentAreaContextMenu #context-showonlythisframe { background-image: url("menu-icons/frame.svg") !important; }
+#mainPopupSet #contentAreaContextMenu #context-openframe         { background-image: url("menu-icons/app-window.svg") !important; }
+#mainPopupSet #contentAreaContextMenu #context-viewframeinfo     { background-image: url("menu-icons/info.svg") !important; }
+
+/* 편집(입력칸·PDF) — id로 붙는 경우 */
+#mainPopupSet #contentAreaContextMenu :is(#context-undo, #context-pdfjs-undo)   { background-image: url("menu-icons/undo.svg") !important; }
+#mainPopupSet #contentAreaContextMenu :is(#context-redo, #context-pdfjs-redo)   { background-image: url("menu-icons/redo.svg") !important; }
+#mainPopupSet #contentAreaContextMenu :is(#context-cut, #context-pdfjs-cut)     { background-image: url("menu-icons/scissors.svg") !important; }
+#mainPopupSet #contentAreaContextMenu :is(#context-copy, #context-pdfjs-copy)   { background-image: url("menu-icons/copy.svg") !important; }
+#mainPopupSet #contentAreaContextMenu :is(#context-paste, #context-paste-no-formatting, #context-pdfjs-paste) { background-image: url("menu-icons/clipboard-paste.svg") !important; }
+#mainPopupSet #contentAreaContextMenu :is(#context-delete, #context-pdfjs-delete) { background-image: url("menu-icons/bin.svg") !important; }
+#mainPopupSet #contentAreaContextMenu #context-pdfjs-select-all { background-image: url("menu-icons/text-select.svg") !important; }
+
+
+/* =====================================================================
+   14. 컨텍스트 메뉴 상단 아이콘 줄 보호
+   ---------------------------------------------------------------------
+   뒤로/앞으로/새로고침/북마크 줄(#context-navigation)은 Firefox가
+   list-style-image로 아이콘을 그린다. Floorp에서는 위의 배경 아이콘
+   규칙이 이 줄의 북마크 버튼에 걸려 바둑판처럼 반복됐으므로, 이 줄에는
+   배경 이미지를 넣지 않는다.
+   ===================================================================== */
+#mainPopupSet #contentAreaContextMenu #context-navigation > :is(menuitem, menu) {
+    background-image: none !important;
+}
+
+
+/* =====================================================================
+   15. FLOORP 앱 메뉴 빈 자리 — Keyline
+   ---------------------------------------------------------------------
+   Floorp가 추가하는 메뉴 항목(웹 앱, 스타일, Floorp Hub, 다시 시작)과
+   Firefox의 새 프로필 만들기. Firefox에는 Floorp 항목이 없어 영향 없음.
+   ===================================================================== */
+#appMenu-create-profile-button                { list-style-image: url("menu-icons/user-plus.svg") !important; }
+#appMenu-ssb-button                           { list-style-image: url("menu-icons/globe.svg") !important; }
+#appMenu-install-or-open-ssb-current-page-button { list-style-image: url("menu-icons/app-window-plus.svg") !important; }
+#appMenu-usercss-button                       { list-style-image: url("menu-icons/palette.svg") !important; }
+#appMenu-usercss-rebuild-button               { list-style-image: url("menu-icons/rotate-cw.svg") !important; }
+#appMenu-usercss-create-button                { list-style-image: url("menu-icons/plus.svg") !important; }
+#appMenu-usercss-open-folder-button           { list-style-image: url("menu-icons/folder-open.svg") !important; }
+:is(#appMenu-usercss-edit-chrome-button,
+    #appMenu-usercss-edit-content-button)     { list-style-image: url("menu-icons/pen-line.svg") !important; }
+#appMenu-floorp-hub-button                    { list-style-image: url("menu-icons/layout-dashboard.svg") !important; }
+:is(#appMenu-restart-button,
+    #appMenu-restart-normal-button)           { list-style-image: url("menu-icons/refresh-ccw.svg") !important; }
+#appMenu-restart-cache-clear-button           { list-style-image: url("menu-icons/broom.svg") !important; }
+#appMenu-restart-safe-mode-button             { list-style-image: url("menu-icons/shield.svg") !important; }

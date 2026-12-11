@@ -35,23 +35,6 @@
     --fp-mica-header-overlay:
         rgba(0, 0, 0, 0.30);
 
-    --fp-glass-hover:
-        rgba(255, 255, 255, 0.095);
-
-    --fp-glass-selected:
-        rgba(255, 255, 255, 0.155);
-
-    --fp-glass-selected-hover:
-        rgba(255, 255, 255, 0.19);
-
-    --fp-glass-active:
-        rgba(255, 255, 255, 0.23);
-
-    --fp-glass-border:
-        rgba(255, 255, 255, 0.12);
-
-    --fp-glass-radius:
-        10px;
 }
 
 
@@ -195,268 +178,60 @@
 
 
 /* =====================================================================
-   5. ALL LEFT SIDEBAR BUTTONS — LIQUID GLASS BASE
-   ---------------------------------------------------------------------
-   Covers:
-     - web / extension panel buttons
-     - workspace buttons
-     - add button
-     - addons / passwords / settings buttons
+   FLOORP SIDEBAR BUTTONS
+   Use the Firefox launcher's shared paint without changing the Mica rail.
    ===================================================================== */
+
+:is(#panel-sidebar-select-box .panel-sidebar-panel, #panel-sidebar-header .panel-sidebar-actions) {
+    appearance: none !important;
+    box-sizing: border-box !important;
+    background: transparent !important;
+    border: 1px solid transparent !important;
+    border-radius: var(--uc-button-radius, 10px) !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
 
 #panel-sidebar-select-box .panel-sidebar-panel {
-    position:
-        relative !important;
-
-    isolation:
-        isolate !important;
-
-    box-sizing:
-        border-box !important;
-
-    background:
-        transparent !important;
-
-    background-color:
-        transparent !important;
-
-    background-image:
-        none !important;
-
-    border:
-        1px solid transparent !important;
-
-    border-radius:
-        var(--fp-glass-radius) !important;
-
-    outline:
-        none !important;
-
-    box-shadow:
-        none !important;
-
-    overflow:
-        hidden !important;
-
-    transition:
-        background-color 100ms ease,
-        border-color 100ms ease,
-        box-shadow 100ms ease,
-        transform 100ms ease
-        !important;
+    position: relative !important;
+    isolation: isolate !important;
+    overflow: hidden !important;
 }
 
-
-/* =====================================================================
-   6. ALL NON-SELECTED BUTTON HOVER
-   ---------------------------------------------------------------------
-   Important correction:
-   Do NOT require data-checked="false".
-   Floorp bottom buttons and workspace controls may have NO data-checked.
-   ===================================================================== */
-
-#panel-sidebar-select-box
-.panel-sidebar-panel:not([data-checked="true"]):hover,
-
-#panel-sidebar-select-box
-.panel-sidebar-button-wrapper:hover
-> .panel-sidebar-panel:not([data-checked="true"]) {
-    background-color:
-        var(--fp-glass-hover) !important;
-
-    background-image:
-        linear-gradient(
-            145deg,
-            rgba(255, 255, 255, 0.065),
-            rgba(255, 255, 255, 0.012) 48%,
-            rgba(0, 0, 0, 0.018)
-        ) !important;
-
-    border-color:
-        rgba(255, 255, 255, 0.085) !important;
-
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.115),
-        inset 0 -1px 0 rgba(0, 0, 0, 0.10),
-        0 3px 9px rgba(0, 0, 0, 0.20)
-        !important;
+#panel-sidebar-select-box .panel-sidebar-panel
+> :is(img, image, svg, .toolbarbutton-icon, .toolbarbutton-badge-stack) {
+    position: relative !important;
+    z-index: 1 !important;
+    background: transparent !important;
+    box-shadow: none !important;
 }
 
-
-/* =====================================================================
-   7. SELECTED APP — STRONG LIQUID GLASS
-   Floorp sets data-checked="true" on the selected panel/workspace.
-   ===================================================================== */
-
-#panel-sidebar-select-box
-.panel-sidebar-panel[data-checked="true"] {
-    background-color:
-        var(--fp-glass-selected) !important;
-
-    background-image:
-        linear-gradient(
-            145deg,
-            rgba(255, 255, 255, 0.15) 0%,
-            rgba(255, 255, 255, 0.050) 40%,
-            rgba(255, 255, 255, 0.012) 66%,
-            rgba(0, 0, 0, 0.055) 100%
-        ) !important;
-
-    border:
-        1px solid rgba(255, 255, 255, 0.17) !important;
-
-    border-radius:
-        var(--fp-glass-radius) !important;
-
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.20),
-        inset 0 -1px 0 rgba(0, 0, 0, 0.18),
-        0 3px 10px rgba(0, 0, 0, 0.26)
-        !important;
+#panel-sidebar-select-box .panel-sidebar-panel[data-checked="true"] {
+    background-color: var(--uc-sidebar-launcher-selected, rgb(255 255 255 / 17%)) !important;
+    border-color: var(--uc-sidebar-launcher-selected-border, rgb(255 255 255 / 26%)) !important;
 }
 
-
-/* Gloss layer */
-#panel-sidebar-select-box
-.panel-sidebar-panel[data-checked="true"]::before {
-    content:
-        "" !important;
-
-    position:
-        absolute !important;
-
-    inset:
-        0 !important;
-
-    z-index:
-        0 !important;
-
-    pointer-events:
-        none !important;
-
-    border-radius:
-        inherit !important;
-
-    background:
-        linear-gradient(
-            180deg,
-            rgba(255, 255, 255, 0.115),
-            rgba(255, 255, 255, 0.020) 46%,
-            transparent 72%
-        ) !important;
+/* Selection is persistent; a press always takes precedence over hover. */
+:is(#panel-sidebar-select-box .panel-sidebar-panel, #panel-sidebar-header .panel-sidebar-actions):not([disabled], [aria-disabled="true"]):hover:not(:active) {
+    background-color: var(--uc-glass-hover, rgb(255 255 255 / 10%)) !important;
+    border-color: var(--uc-sidebar-launcher-interaction-edge, rgb(255 255 255 / 10%)) !important;
+    box-shadow: var(--uc-sidebar-launcher-interaction-shadow, none) !important;
 }
 
-
-/* Keep panel favicon above the gloss layer. */
-#panel-sidebar-select-box
-.panel-sidebar-panel
-> :is(
-    img,
-    image,
-    svg,
-    .toolbarbutton-icon,
-    .toolbarbutton-badge-stack
-) {
-    position:
-        relative !important;
-
-    z-index:
-        1 !important;
-
-    background:
-        transparent !important;
-
-    box-shadow:
-        none !important;
+#panel-sidebar-select-box .panel-sidebar-panel[data-checked="true"]:not([disabled], [aria-disabled="true"]):hover:not(:active) {
+    background-color: var(--uc-sidebar-launcher-open-hover, var(--uc-glass-hover)) !important;
+    border-color: var(--uc-sidebar-launcher-open-hover-edge, var(--uc-sidebar-launcher-interaction-edge)) !important;
 }
 
-
-#panel-sidebar-select-box
-.panel-sidebar-panel[data-checked="true"]:hover {
-    background-color:
-        var(--fp-glass-selected-hover) !important;
-
-    border-color:
-        rgba(255, 255, 255, 0.20) !important;
+:is(#panel-sidebar-select-box .panel-sidebar-panel, #panel-sidebar-header .panel-sidebar-actions):not([disabled], [aria-disabled="true"]):active {
+    background-color: var(--uc-glass-active, rgb(255 255 255 / 17%)) !important;
+    border-color: var(--uc-sidebar-launcher-interaction-edge, rgb(255 255 255 / 10%)) !important;
+    box-shadow: var(--uc-sidebar-launcher-interaction-shadow, none) !important;
 }
 
-
-/* Click feedback for every panel button. */
-#panel-sidebar-select-box
-.panel-sidebar-panel:active {
-    background-color:
-        var(--fp-glass-active) !important;
-
-    transform:
-        scale(0.95) !important;
-}
-
-
-/* =====================================================================
-   8. PANEL HEADER ACTION BUTTONS — LIQUID GLASS
-   ===================================================================== */
-
-#panel-sidebar-header .panel-sidebar-actions {
-    appearance:
-        none !important;
-
-    background:
-        transparent !important;
-
-    background-color:
-        transparent !important;
-
-    background-image:
-        none !important;
-
-    border:
-        1px solid transparent !important;
-
-    border-radius:
-        8px !important;
-
-    box-shadow:
-        none !important;
-
-    outline:
-        none !important;
-
-    transition:
-        background-color 100ms ease,
-        border-color 100ms ease,
-        box-shadow 100ms ease,
-        transform 100ms ease
-        !important;
-}
-
-
-#panel-sidebar-header .panel-sidebar-actions:hover {
-    background-color:
-        var(--fp-glass-hover) !important;
-
-    background-image:
-        linear-gradient(
-            145deg,
-            rgba(255, 255, 255, 0.065),
-            rgba(255, 255, 255, 0.010)
-        ) !important;
-
-    border-color:
-        rgba(255, 255, 255, 0.085) !important;
-
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.115),
-        0 3px 8px rgba(0, 0, 0, 0.18)
-        !important;
-}
-
-
-#panel-sidebar-header .panel-sidebar-actions:active {
-    background-color:
-        var(--fp-glass-active) !important;
-
-    transform:
-        scale(0.95) !important;
+:is(#panel-sidebar-select-box .panel-sidebar-panel, #panel-sidebar-header .panel-sidebar-actions):focus-visible {
+    outline: var(--focus-outline, 1px solid AccentColor) !important;
+    outline-offset: -2px !important;
 }
 
 
@@ -663,6 +438,40 @@
    FIREFOX SIDEBAR — LEFT
    ========================================================= */
 
+/* Floorp's horizontal tab strip is compact. Keep the group label and tab
+   segments on the same thin baseline at the bottom of that strip. */
+#tabbrowser-tabs[orient="horizontal"] {
+    --tab-group-line-thickness: 1px !important;
+    --tab-group-line-toolbar-border-distance: 0px !important;
+}
+
+/* When dragging one tab, the native line otherwise travels with the dragged
+   tab. Keep the remaining segments on their rows and hide the dragged one.
+   A whole-group drag still uses Firefox's native group treatment. */
+#tabbrowser-tabs#tabbrowser-tabs[orient="horizontal"][movingtab]:not([movingtab-group])
+tab-group:not([movingtabgroup]) .tab-group-line {
+    display: none !important;
+}
+#tabbrowser-tabs#tabbrowser-tabs[orient="horizontal"][movingtab]:not([movingtab-group])
+tab-group:not([movingtabgroup]) > :is(.tabbrowser-tab, tab-split-view-wrapper):not([dragtarget])::after {
+    content: "" !important;
+    position: absolute !important;
+    inset-inline: 0 !important;
+    inset-block-end: var(--uc-group-horizontal-line-end, var(--tab-group-line-toolbar-border-distance, 0px)) !important;
+    block-size: var(--tab-group-line-thickness, 1px) !important;
+    background-color: var(--tab-group-line-color) !important;
+    pointer-events: none !important;
+}
+#tabbrowser-tabs#tabbrowser-tabs[orient="horizontal"][movingtab]:not([movingtab-group])
+tab-group:not([movingtabgroup]) > tab-split-view-wrapper {
+    --uc-group-horizontal-line-end: calc(var(--tab-group-line-toolbar-border-distance, 0px) - var(--uc-tab-gap, 5px));
+}
+#tabbrowser-tabs#tabbrowser-tabs[orient="horizontal"][movingtab]:not([movingtab-group])
+tab-group:not([movingtabgroup]) > :is(.tabbrowser-tab, tab-split-view-wrapper)[dragtarget]::after {
+    content: none !important;
+    display: none !important;
+}
+
 #browser:not(:has(> #sidebar-box[sidebar-positionend]))
 > #sidebar-container {
     order: -80 !important;
@@ -736,6 +545,37 @@
 /* =========================================================
    FLOORP SPLITTER
    ========================================================= */
+
+/* Floorp's web-panel favicon lookup can fail even when the page loads.
+   Use Firefox's bundled ChatGPT mark for ChatGPT web panels; no external
+   favicon service or additional network request is needed. */
+#panel-sidebar-select-box .panel-sidebar-panel.web:is(
+    [aria-label="https://chatgpt.com"],
+    [aria-label^="https://chatgpt.com/"],
+    [aria-label^="https://chatgpt.com?"],
+    [aria-label^="https://chatgpt.com#"],
+    [aria-label="http://chatgpt.com"],
+    [aria-label^="http://chatgpt.com/"],
+    [aria-label="https://chat.openai.com"],
+    [aria-label^="https://chat.openai.com/"]
+) {
+    /* A failed <img> can still paint its broken-image frame over a CSS mask.
+       Keep its space but paint the replacement on a separate element. */
+    & > img { visibility: hidden !important; }
+
+    &::before {
+        content: "" !important;
+        position: absolute !important;
+        left: 50% !important;
+        top: 50% !important;
+        width: 16px !important;
+        height: 16px !important;
+        transform: translate(-50%, -50%) !important;
+        background: currentColor !important;
+        mask: url("chrome://browser/content/genai/assets/brands/chatgpt.svg") center / contain no-repeat !important;
+        pointer-events: none !important;
+    }
+}
 
 #browser > #panel-sidebar-splitter {
     flex: 0 0 4px !important;
@@ -1690,6 +1530,19 @@
    FLOORP XUL MENUS — LIQUID GLASS ROWS
    ========================================================= */
 
+/* The CSS loader supplies an inline fill from the toolbar, which can be
+   white even on a light menu. Use the menu row's foreground instead.
+   Disabled stylesheets have an empty src; leave their slot untouched. */
+@-moz-document url("chrome://browser/content/browser.xhtml") {
+  @media (forced-colors: none) {
+    #usercssloader-css-items .usercssloader-item.enabled > .usercssloader-checkbox[src="chrome://global/skin/icons/check.svg"] {
+      color: inherit !important;
+      -moz-context-properties: fill, fill-opacity !important;
+      fill: currentColor !important;
+    }
+  }
+}
+
 /* Floorp 기본 hover가 위에 한 번 더 생기는 것 방지 */
 menupopup:not(.in-menulist) {
     --button-background-color-hover: transparent !important;
@@ -1808,35 +1661,119 @@ menupopup:not(.in-menulist)
    must sample and blur its own backdrop.
    ========================================================= */
 
-:root[zenmode] #navigator-toolbox {
-    background:
-        rgba(8, 10, 13, 0.43) !important;
+:root {
+  /* Keep the top toolbox's native Mica as the visual reference. */
+  --fp-zen-surface: rgba(8, 10, 13, .43);
+  --fp-zen-glass-blur: var(--uc-panel-glass-blur, 28px);
+  --fp-zen-tone-saturate: 1.22;
+  --fp-zen-tone-brightness: .80;
+  --fp-zen-filter: blur(var(--fp-zen-glass-blur)) saturate(var(--fp-zen-tone-saturate)) brightness(var(--fp-zen-tone-brightness));
+  --fp-zen-sidebar-tint: var(--fp-zen-surface);
+  --fp-zen-sidebar-brightness: var(--fp-zen-tone-brightness);
+  --fp-zen-sidebar-filter: blur(var(--fp-zen-glass-blur)) saturate(var(--fp-zen-tone-saturate)) brightness(var(--fp-zen-sidebar-brightness));
+  --fp-zen-sidebar-reference-tint: rgb(23 26 30 / 68%);
+  --fp-zen-sidebar-reference-brightness: .42;
+  /* The -moz-element sample path filters the tint together with the page,
+     so pre-divide by the brightness to land on the same final tone. */
+  --fp-zen-sidebar-sample-tint: var(--fp-zen-sidebar-tint);
+  --fp-zen-light-surface: var(--uc-light-prompt-fill, rgba(248, 251, 255, .74));
+  --fp-zen-light-shadow: 0 8px 24px rgba(26, 42, 64, .14), inset 0 -1px 0 rgba(255, 255, 255, .80);
+}
+:root[zenmode] {
+  /* Side docks cover a much larger area of the live page than the toolbox.
+     Compress bright page colors so the same neutral tone reads consistently. */
+  --fp-zen-sidebar-tint: var(--fp-zen-sidebar-reference-tint);
+  --fp-zen-sidebar-brightness: var(--fp-zen-sidebar-reference-brightness);
+}
 
-    background-color:
-        rgba(8, 10, 13, 0.43) !important;
+/* Firefox's tools live in sidebar-main's shadow tree. Keep the tab strip
+   itself, but hide the entire tools row and its splitter only in Floorp Zen. */
+:root[zenmode]:has(#panel-sidebar-select-box) #sidebar-container > *|sidebar-main:has(#vertical-tabs[visible]) {
+  --fp-zen-hide-firefox-tools: 1;
+}
+@-moz-document url("chrome://browser/content/browser.xhtml") {
+  @container style(--fp-zen-hide-firefox-tools: 1) {
+    .buttons-wrapper,
+    #sidebar-tools-and-extensions-splitter {
+      display: none !important;
+    }
+  }
+}
+/* The Firefox sidebar is blocked in Floorp Zen, so its toolbar toggle
+   button has nothing to do there. Hide it only while Zen is active. */
+:root[zenmode] #sidebar-button {
+  display: none !important;
+}
+@supports (color: rgb(from red r g b / alpha)) {
+  :root {
+    --fp-zen-sidebar-sample-tint: rgb(from var(--fp-zen-sidebar-tint)
+      calc(r / var(--fp-zen-sidebar-brightness))
+      calc(g / var(--fp-zen-sidebar-brightness))
+      calc(b / var(--fp-zen-sidebar-brightness)) / alpha);
+  }
+}
 
-    background-image:
-        none !important;
+/* Toolbar markers take precedence over the OS preference. Keep the dark
+   recipe as the default when the toolbar has no light signal. */
+@media (-moz-pref("browser.theme.toolbar-theme", 1)),
+       (prefers-color-scheme: light) and (not (-moz-pref("browser.theme.toolbar-theme", 0))) {
+  :root:not([lwt-toolbar="dark"], [lwt-default-theme-in-dark-mode="true"]:not([lwt-toolbar="light"])) {
+    --fp-zen-surface: var(--fp-zen-light-surface);
+    --fp-zen-glass-blur: 24px;
+    --fp-zen-tone-saturate: 1.20;
+    --fp-zen-tone-brightness: 1.08;
+    --fp-zen-sidebar-reference-tint: var(--fp-zen-surface);
+    --fp-zen-sidebar-reference-brightness: var(--fp-zen-tone-brightness);
+    --fp-zen-shadow: var(--fp-zen-light-shadow);
+    --fp-zen-edge: rgba(39, 57, 79, .20);
+    --fp-zen-selected-tab-alpha: 52%;
+    --fp-zen-unselected-tab-hover: rgb(255 255 255 / calc(var(--fp-zen-selected-tab-alpha) - 10%));
+    &[zenmode] #navigator-toolbox :is(#titlebar, #TabsToolbar, #nav-bar, #PersonalToolbar) { background: transparent !important; }
+  }
+}
+:root:is([lwt-toolbar="light"], [lwt-popup="light"]:not([lwt-toolbar="dark"], [lwt-default-theme-in-dark-mode="true"])) {
+  --fp-zen-surface: var(--fp-zen-light-surface);
+  --fp-zen-glass-blur: 24px;
+  --fp-zen-tone-saturate: 1.20;
+  --fp-zen-tone-brightness: 1.08;
+  --fp-zen-sidebar-reference-tint: var(--fp-zen-surface);
+  --fp-zen-sidebar-reference-brightness: var(--fp-zen-tone-brightness);
+  --fp-zen-shadow: var(--fp-zen-light-shadow);
+  --fp-zen-edge: rgba(39, 57, 79, .20);
+  --fp-zen-selected-tab-alpha: 52%;
+  --fp-zen-unselected-tab-hover: rgb(255 255 255 / calc(var(--fp-zen-selected-tab-alpha) - 10%));
+  &[zenmode] #navigator-toolbox :is(#titlebar, #TabsToolbar, #nav-bar, #PersonalToolbar) { background: transparent !important; }
+}
 
-    border-block-end:
-        1px solid rgba(255, 255, 255, 0.10) !important;
+/* Floorp sets both a system caption color and a theme image on reveal,
+   including a separate inactive-window rule. Replace both in one paint. */
+:root[zenmode] #navigator-toolbox,
+:root[zenmode]:-moz-window-inactive #navigator-toolbox {
+  background: var(--fp-zen-surface) !important;
+  border-block-end: 1px solid var(--fp-zen-edge, rgba(255, 255, 255, .10)) !important;
+  box-shadow: var(--fp-zen-shadow, 0 8px 24px rgba(0, 0, 0, .24), inset 0 -1px 0 rgba(0, 0, 0, .18)) !important;
+  backdrop-filter: var(--fp-zen-filter) !important;
+}
 
-    box-shadow:
-        0 8px 24px rgba(0, 0, 0, 0.24),
-        inset 0 -1px 0 rgba(0, 0, 0, 0.18)
-        !important;
+/* Split panels normally drop the final inline margin, which leaves the
+   right edge flush in the full-window Zen overlay. Keep both edges equal. */
+:root[zenmode] #tabbrowser-tabpanels[splitview] > .split-view-panel {
+  margin-inline-end: 3px !important;
+}
 
-    backdrop-filter:
-        blur(var(--uc-panel-glass-blur, 28px))
-        saturate(122%)
-        brightness(80%)
-        !important;
-
-    -webkit-backdrop-filter:
-        blur(var(--uc-panel-glass-blur, 28px))
-        saturate(122%)
-        brightness(80%)
-        !important;
+/* The tab box and tab panels both had dark backdrop passes. Paint the split
+   frame once in both modes, using the Zen toolbar's light/dark Mica recipe. */
+:root #tabbrowser-tabbox:has(#tabbrowser-tabpanels[splitview]) {
+  background: var(--fp-zen-surface) !important;
+  box-shadow: none !important;
+  backdrop-filter: var(--fp-zen-filter) !important;
+  -webkit-backdrop-filter: var(--fp-zen-filter) !important;
+}
+:root #tabbrowser-tabpanels[splitview] {
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 
 /* The individual bars provide only their subtle tonal separation.  They must
@@ -1851,18 +1788,903 @@ menupopup:not(.in-menulist)
         none !important;
 }
 
-/* During reveal the URL bar is promoted to Firefox's top layer.  Keep its
-   surrounding surfaces translucent so the toolbox backdrop remains visible. */
-:root[zenmode][zenmode-reveal-top]
-#urlbar-container,
+/* The Zen leave timer tracks open popups, not a field that is still being
+   edited after suggestions close. Keep the top bar up only for these inputs. */
+:root[zenmode]:has(
+  #urlbar-input:focus,
+  #searchbar-new input:focus,
+  #searchbar-new[focused]:focus-within,
+  #searchbar .searchbar-textbox:focus-within
+) {
+  & #navigator-toolbox {
+    transform: none !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
 
-:root[zenmode][zenmode-reveal-top]
-#urlbar-input-container {
-    background-color:
-        transparent !important;
+  & #urlbar {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    transition-delay: 0s !important;
+  }
 
-    background-image:
-        none !important;
+  & :is(#urlbar-container, #urlbar-input-container) {
+    background-color: transparent !important;
+    background-image: none !important;
+  }
+}
+
+/* The URL bar can render above the toolbox during a normal edge reveal. */
+:root[zenmode][zenmode-reveal-top] :is(#urlbar-container, #urlbar-input-container) {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* Firefox's overlay also serves its built-in vertical-tab hiding modes.
+   The Firefox panel and splitter stay flex siblings for native resizing;
+   the page has its own full-width layer and does not reflow on reveal. */
+/* Switch the filter as a whole. Transitioning the filter itself creates a
+   backdrop pass even while Gecko reports blur(0px) during the delay. */
+@property --fp-zen-rendered-glass {
+  syntax: "*";
+  inherits: false;
+  initial-value: none;
+}
+
+/* The browser keeps the panel at its final width on first open. Only the
+   visible part of the card and the adjacent dock's position interpolate. */
+@property --fp-zen-panel-reveal {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@keyframes fp-zen-panel-reveal {
+  from { clip-path: var(--fp-zen-panel-entry-clip); }
+  to { clip-path: inset(-8px); }
+}
+
+@supports (left: anchor(right)) {
+@media (-moz-pref("floorp.zenmode.enabled")),
+       ((-moz-pref("sidebar.revamp")) and (-moz-pref("sidebar.verticalTabs")) and
+        ((-moz-pref("sidebar.visibility", "expand-on-hover")) or (-moz-pref("sidebar.visibility", "hide-sidebar")))) {
+  :root:not([inDOMFullscreen]):where([zenmode], :not(:has(#panel-sidebar-select-box, #panel-sidebar-box))) #browser {
+    --fp-zen-side-duration: 320ms;
+    /* Cross the hidden part early, then ease through the visible part.
+       Reverse that emphasis on close so the card doesn't seem to vanish. */
+    --fp-zen-side-open-ease: linear(0, .44 5%, .78 10%, .9 18%, .95 43%, .985 75%, 1);
+    --fp-zen-side-close-ease: cubic-bezier(.59, 0, .88, .28);
+    --fp-zen-firefox-open-ease: var(--fp-zen-side-open-ease);
+    --fp-zen-firefox-ease: var(--fp-zen-side-close-ease);
+    --fp-zen-floorp-ease: var(--fp-zen-side-close-ease);
+    --fp-zen-hover-grace: 320ms;
+    --fp-zen-firefox-dismiss-delay: var(--fp-zen-hover-grace);
+    --fp-zen-floorp-dismiss-delay: var(--fp-zen-hover-grace);
+    --fp-zen-edge-gap: 8px;
+    --fp-zen-dock-gap: 8px;
+    --fp-zen-glass-overscan: calc(3 * var(--fp-zen-glass-blur));
+    --fp-zen-shift-left: calc(-100vw - 48px);
+    --fp-zen-shift-right: calc(100vw + 48px);
+    --fp-zen-panel-shadow: 0 0 0 1px var(--fp-zen-edge, rgba(255, 255, 255, .12)),
+                           0 3px 8px rgba(0, 0, 0, .20), 0 10px 28px rgba(0, 0, 0, .28);
+    --fp-zen-firefox-left: 0px;
+    --fp-zen-firefox-right: auto;
+    --fp-zen-firefox-gutter-left: var(--fp-zen-edge-gap);
+    --fp-zen-firefox-gutter-right: 0px;
+    --fp-zen-firefox-rest-shift: var(--fp-zen-shift-left);
+    --fp-zen-floorp-offset: 0px;
+    --fp-zen-floorp-left: var(--fp-zen-floorp-offset);
+    --fp-zen-floorp-right: auto;
+    --fp-zen-floorp-gutter-left: var(--fp-zen-edge-gap);
+    --fp-zen-floorp-gutter-right: 0px;
+    --fp-zen-floorp-rest-shift: var(--fp-zen-shift-left);
+    --fp-zen-floorp-panel-offset: calc(var(--fp-zen-floorp-offset) + var(--zenmode-selectbox-width, 42px) + var(--fp-zen-dock-gap));
+    --fp-zen-floorp-panel-left: var(--fp-zen-floorp-panel-offset);
+    --fp-zen-floorp-panel-right: auto;
+    --fp-zen-floorp-panel-bridge-left: calc(-1 * var(--fp-zen-dock-gap));
+    --fp-zen-floorp-panel-bridge-right: auto;
+    --fp-zen-outer-firefox-anchor: --fp-zen-firefox-launcher;
+
+    /* On hover, change the paint after the slide; on leave, drop the
+       blur at the end of the grace period, before the return slide. */
+    :where(:root[zenmode]) & {
+      --fp-zen-side-duration: 190ms;
+      --fp-zen-panel-entry-ease: cubic-bezier(.25, 0, .30, 1);
+      --fp-zen-panel-entry-clip: inset(-8px 100% -8px 0px);
+      --fp-zen-firefox-glass-gate: none;
+      --fp-zen-floorp-glass-gate: none;
+      --fp-zen-firefox-glass-fill: var(--fp-zen-sidebar-tint);
+      --fp-zen-floorp-glass-fill: var(--fp-zen-sidebar-tint);
+    }
+
+    /* Clip at the window edge, never around the individual glass surfaces. */
+    overflow-x: clip !important;
+
+    &:has(> #sidebar-box:is([sidebar-positionend]:dir(ltr), :not([sidebar-positionend]):dir(rtl))) {
+      --fp-zen-firefox-left: auto;
+      --fp-zen-firefox-right: 0px;
+      --fp-zen-firefox-gutter-left: 0px;
+      --fp-zen-firefox-gutter-right: var(--fp-zen-edge-gap);
+      --fp-zen-firefox-rest-shift: var(--fp-zen-shift-right);
+      --fp-zen-panel-entry-clip: inset(-8px 0px -8px 100%);
+    }
+
+    &:has(> #panel-sidebar-box[data-overlay-position="right"]) {
+      --fp-zen-floorp-left: auto;
+      --fp-zen-floorp-right: var(--fp-zen-floorp-offset);
+      --fp-zen-floorp-gutter-left: 0px;
+      --fp-zen-floorp-gutter-right: var(--fp-zen-edge-gap);
+      --fp-zen-floorp-rest-shift: var(--fp-zen-shift-right);
+      --fp-zen-floorp-panel-left: auto;
+      --fp-zen-floorp-panel-right: var(--fp-zen-floorp-panel-offset);
+      --fp-zen-floorp-panel-bridge-left: auto;
+      --fp-zen-floorp-panel-bridge-right: calc(-1 * var(--fp-zen-dock-gap));
+    }
+
+    &:has(> #sidebar-box:not([hidden])) {
+      --fp-zen-outer-firefox-anchor: --fp-zen-firefox-panel;
+    }
+
+    :root[zenmode] &:has(> #sidebar-box:not([hidden])) {
+      /* A wide dock is already visible much earlier than the narrow bar.
+         Spread the on-screen part of its travel across more of the slide. */
+      --fp-zen-firefox-open-ease: linear(0, .45 9%, .70 20%, .85 42%, .94 68%, 1);
+    }
+
+    /* Do not animate a clipped backdrop while Firefox swaps about:blank for
+       the requested document: that produces a visible flash on first open. */
+
+    & > :is(#sidebar-container, #sidebar-box:not([hidden])),
+    :where(:root[zenmode]) & > :is(#panel-sidebar-select-box:not([hidden]), #panel-sidebar-box:not([data-floating="true"])) {
+      position: absolute !important;
+      inset: var(--fp-zen-edge-gap) auto !important;
+      margin: 0 !important;
+      padding-left: var(--fp-zen-dock-padding-left, 0px) !important;
+      padding-right: var(--fp-zen-dock-padding-right, 0px) !important;
+      border: 0 !important;
+      border-radius: var(--uc-tab-radius, 10px) !important;
+      background: transparent !important;
+      backdrop-filter: none !important;
+      box-shadow: none !important;
+      opacity: 1 !important;
+      transition: none !important;
+
+      /* Firefox and Floorp share one neutral tint with no decorative glaze. */
+      &::before {
+        content: "" !important;
+        position: absolute !important;
+        inset: 0 var(--fp-zen-dock-gutter-right, 0px) 0 var(--fp-zen-dock-gutter-left, 0px) !important;
+        z-index: -1 !important;
+        pointer-events: none !important;
+        border-radius: inherit !important;
+        --fp-zen-rendered-glass: var(--fp-zen-dock-glass-gate, var(--fp-zen-sidebar-filter));
+        background: var(--fp-zen-sidebar-tint) !important;
+        backdrop-filter: var(--fp-zen-rendered-glass) !important;
+        box-shadow: 0 3px 9px rgba(0, 0, 0, .17) !important;
+      }
+
+      /* Full-page samples can repaint the entire page for each dock. Keep
+         them opt-in for Zen; the vertical tabs use native compositing below. */
+      @supports (background-image: image(rgb(0 0 0 / .5)), -moz-element(#tabbrowser-tabbox)) {
+        @media (forced-colors: none) and
+               ((not (-moz-pref("floorp.zenmode.enabled"))) or (-moz-pref("liquidmica.zen.sidebar.sampled-blur"))) {
+          &::before {
+            --fp-zen-glass-bleed: var(--fp-zen-glass-overscan);
+            inset: calc(-1 * var(--fp-zen-glass-overscan))
+                   calc(var(--fp-zen-dock-gutter-right, 0px) - var(--fp-zen-glass-overscan))
+                   calc(-1 * var(--fp-zen-glass-overscan))
+                   calc(var(--fp-zen-dock-gutter-left, 0px) - var(--fp-zen-glass-overscan)) !important;
+            background-color: var(--fp-zen-dock-glass-fill, transparent) !important;
+            background-image: var(--fp-zen-dock-glass-gate, image(var(--fp-zen-sidebar-sample-tint)), -moz-element(#tabbrowser-tabbox)) !important;
+            background-attachment: scroll, fixed !important;
+            background-position: center, left top !important;
+            background-repeat: no-repeat !important;
+            background-size: auto, 100vw 100vh !important;
+            filter: var(--fp-zen-rendered-glass) !important;
+            clip-path: inset(var(--fp-zen-glass-overscan) round var(--uc-tab-radius, 10px)) !important;
+          }
+
+          :where(:root[zenmode]) &::before { backdrop-filter: none !important; }
+        }
+      }
+
+      /* Move the glass and the controls together. All docks on one edge
+         share the same displacement; the anchors and hit areas stay put. */
+      &::before,
+      & > :not(panel, menupopup, tooltip, #panel-sidebar-float) {
+        translate: var(--fp-zen-dock-shift) !important;
+        transition: translate var(--fp-zen-side-duration) var(--fp-zen-dock-ease)
+                    var(--fp-zen-dock-dismiss-delay) !important;
+      }
+
+      :where(:root[zenmode]) &::before {
+        transition: translate var(--fp-zen-side-duration) var(--fp-zen-dock-ease) var(--fp-zen-dock-dismiss-delay),
+                    --fp-zen-rendered-glass 0s var(--fp-zen-dock-glass-delay) allow-discrete,
+                    background-color 0s var(--fp-zen-dock-glass-delay),
+                    background-image 0s var(--fp-zen-dock-glass-delay) allow-discrete !important;
+      }
+
+      /* The trigger stays put even when the visible card is shut. */
+      &::after {
+        content: "" !important;
+        position: absolute !important;
+        inset: 0 var(--fp-zen-edge-trigger-right, auto) 0 var(--fp-zen-edge-trigger-left, auto) !important;
+        width: var(--fp-zen-edge-gap) !important;
+        pointer-events: var(--fp-zen-edge-trigger-events, none) !important;
+      }
+    }
+
+    /* Keep transparent padding at the physical edge so it remains a hit
+       area even though the glass itself is inset. */
+    & > #sidebar-container,
+    &:not(:has(> #sidebar-container:not([hidden]))) > #sidebar-box:not([hidden]),
+    :where(:root[zenmode]) & > #panel-sidebar-select-box:not([hidden]) {
+      box-sizing: content-box !important;
+      --fp-zen-dock-padding-left: var(--fp-zen-dock-gutter-left, 0px);
+      --fp-zen-dock-padding-right: var(--fp-zen-dock-gutter-right, 0px);
+    }
+
+    & > :is(#sidebar-container, #sidebar-box:not([hidden])) {
+      --fp-zen-dock-shift: var(--fp-zen-firefox-shift, var(--fp-zen-firefox-rest-shift));
+      --fp-zen-dock-ease: var(--fp-zen-firefox-ease);
+      --fp-zen-dock-dismiss-delay: var(--fp-zen-firefox-dismiss-delay);
+      --fp-zen-dock-glass-gate: var(--fp-zen-firefox-glass-gate);
+      --fp-zen-dock-glass-fill: var(--fp-zen-firefox-glass-fill);
+      --fp-zen-dock-glass-delay: var(--fp-zen-firefox-glass-delay, max(0ms, calc(var(--fp-zen-dock-dismiss-delay) - 32ms)));
+      --fp-zen-edge-trigger-left: var(--fp-zen-firefox-left);
+      --fp-zen-edge-trigger-right: var(--fp-zen-firefox-right);
+      pointer-events: var(--fp-zen-firefox-panel-events, none) !important;
+      /* Stay hit-testable during the grace period so returning cancels
+         the pending close and the first click still reaches the tab. */
+      transition: pointer-events 0s var(--fp-zen-dock-dismiss-delay) allow-discrete !important;
+    }
+
+    & > #sidebar-container {
+      anchor-name: --fp-zen-firefox-launcher;
+      --fp-zen-dock-glass-anchor: --fp-zen-firefox-launcher;
+      --uc-floating-tab-selected-fill: rgb(255 255 255 / 24%);
+      --uc-floating-tab-selected-hover-fill: rgb(255 255 255 / 26%);
+      --fp-zen-dock-gutter-left: var(--fp-zen-firefox-gutter-left);
+      --fp-zen-dock-gutter-right: var(--fp-zen-firefox-gutter-right);
+      --fp-zen-edge-trigger-events: auto;
+      z-index: 90 !important;
+
+      :where(:root[zenmode]) & {
+        /* Floorp's revealed toolbox is at 101. */
+        z-index: 110 !important;
+        --uc-floating-tab-selected-fill: rgb(255 255 255 / var(--fp-zen-selected-tab-alpha, 24%));
+        --uc-floating-tab-selected-hover-fill: rgb(255 255 255 / calc(var(--fp-zen-selected-tab-alpha, 24%) + 2%));
+
+        & #tabbrowser-tabs[orient="vertical"]
+        .tabbrowser-tab:not([pinned], [selected], [visuallyselected], [visually-selected], [multiselected]) {
+          --uc-unselected-tab-hover-fill: var(--fp-zen-unselected-tab-hover);
+        }
+      }
+    }
+
+    /* Firefox may assign the launcher width=0 when a resize crosses its
+       collapse threshold. Leave 12px on both sides of the compact 36px tab
+       card, in addition to the outer edge hit area, for its shadow. */
+    :where(:root[zenmode]) & > #sidebar-container:has(#vertical-tabs[visible]) {
+      min-inline-size: calc(var(--uc-tab-height, 36px) + 24px) !important;
+    }
+
+    & > #sidebar-box:not([hidden]) {
+      /* Restore display only when Firefox itself considers the panel open. */
+      display: flex !important;
+      anchor-name: --fp-zen-firefox-panel;
+      --fp-zen-dock-glass-anchor: --fp-zen-firefox-panel;
+      max-inline-size: 75vw !important;
+      overflow: visible !important;
+      visibility: visible !important;
+      z-index: 89 !important;
+      :where(:root[zenmode]) & { z-index: 109 !important; }
+    }
+
+    &:has(> #sidebar-container:not([hidden])) > #sidebar-box:not([hidden]) {
+      /* Match the Floorp cards without moving the resize handle to the gap. */
+      margin-inline: var(--fp-zen-dock-gap) 0 !important;
+
+      &::after {
+        inset-block: 0 !important;
+        inset-inline: calc(-1 * var(--fp-zen-dock-gap)) auto !important;
+        width: var(--fp-zen-dock-gap) !important;
+        pointer-events: inherit !important;
+        translate: var(--fp-zen-dock-shift) !important;
+        transition: translate var(--fp-zen-side-duration) var(--fp-zen-dock-ease)
+                    var(--fp-zen-dock-dismiss-delay) !important;
+      }
+
+      :root[sidebar-positionend] & {
+        margin-inline: 0 var(--fp-zen-dock-gap) !important;
+
+        &::after { inset-inline: auto calc(-1 * var(--fp-zen-dock-gap)) !important; }
+      }
+    }
+
+    &:not(:has(> #sidebar-container:not([hidden]))) > #sidebar-box:not([hidden]) {
+      /* With the launcher off, the opened Firefox panel owns the edge. */
+      --fp-zen-dock-gutter-left: var(--fp-zen-firefox-gutter-left);
+      --fp-zen-dock-gutter-right: var(--fp-zen-firefox-gutter-right);
+      --fp-zen-edge-trigger-events: auto;
+    }
+
+    :root[zenmode] & > #panel-sidebar-select-box:not([hidden]) {
+      anchor-name: --fp-zen-floorp-rail;
+      --fp-zen-dock-glass-anchor: --fp-zen-floorp-rail;
+      left: var(--fp-zen-floorp-left) !important;
+      right: var(--fp-zen-floorp-right) !important;
+      --fp-zen-dock-gutter-left: var(--fp-zen-floorp-gutter-left);
+      --fp-zen-dock-gutter-right: var(--fp-zen-floorp-gutter-right);
+      --fp-zen-edge-trigger-left: var(--fp-zen-floorp-left);
+      --fp-zen-edge-trigger-right: var(--fp-zen-floorp-right);
+      --fp-zen-edge-trigger-events: var(--fp-zen-floorp-idle-events, auto);
+      z-index: 108 !important;
+      align-items: center !important;
+      /* Clip neither glass nor icons while moving. Once open, only real
+         vertical overflow in the icon list is scrollable. */
+      overflow: var(--fp-zen-floorp-rail-overflow, visible) !important;
+      transition: pointer-events 0s var(--fp-zen-dock-dismiss-delay) allow-discrete,
+                  overflow 0s var(--fp-zen-floorp-scroll-delay, 0s) allow-discrete !important;
+    }
+
+    /* Use the Floorp rail's fixed backdrop for the Firefox cards as well.
+       The scrollable tab list and the optional sidebar document only move
+       their own contents; neither owns the surface that samples the page. */
+    :root[zenmode] & > :is(#sidebar-container, #sidebar-box:not([hidden]), #panel-sidebar-select-box:not([hidden])) {
+      &::before {
+        position: fixed !important;
+        position-anchor: var(--fp-zen-dock-glass-anchor);
+        inset: calc(anchor(top) - var(--fp-zen-glass-bleed, 0px))
+               calc(anchor(right) + var(--fp-zen-dock-gutter-right, 0px) - var(--fp-zen-glass-bleed, 0px))
+               calc(anchor(bottom) - var(--fp-zen-glass-bleed, 0px))
+               calc(anchor(left) + var(--fp-zen-dock-gutter-left, 0px) - var(--fp-zen-glass-bleed, 0px)) !important;
+      }
+    }
+
+    @supports (backdrop-filter: blur(1px)) {
+      @media (forced-colors: none) {
+        /* Filter the panel frame itself. Its inner pseudo-element resolves
+           against the panel, not the web page behind it. Move the whole
+           frame so the native glass, header and content share one slide. */
+        :root[zenmode] &:has(> #sidebar-container #vertical-tabs[visible])
+        > #sidebar-box:not([hidden]) {
+          --fp-zen-rendered-glass: var(--fp-zen-dock-glass-gate, var(--fp-zen-sidebar-filter));
+          background: var(--fp-zen-sidebar-tint) !important;
+          backdrop-filter: var(--fp-zen-rendered-glass) !important;
+          box-shadow: 0 3px 9px rgba(0, 0, 0, .17) !important;
+          translate: var(--fp-zen-dock-shift) !important;
+          transition: translate var(--fp-zen-side-duration) var(--fp-zen-dock-ease) var(--fp-zen-dock-dismiss-delay),
+                      pointer-events 0s var(--fp-zen-dock-dismiss-delay) allow-discrete,
+                      --fp-zen-rendered-glass 0s var(--fp-zen-tabs-open-glass-delay,
+                        calc(var(--fp-zen-dock-dismiss-delay) + var(--fp-zen-side-duration))) allow-discrete !important;
+
+          &::before { content: none !important; }
+          &::after,
+          & > :is(#sidebar-header, #sidebar-panel-header, .sidebar-browser-stack) {
+            translate: none !important;
+          }
+        }
+
+        /* The inner Firefox pseudo-element cannot see the page's WebRender
+           surface. Paint its card alongside the page instead, below all
+           sidebar controls, using the same tint and filter as the Floorp rail. */
+        :root[zenmode] &:has(> #sidebar-container #vertical-tabs[visible]) {
+          & > #sidebar-container::before { content: none !important; }
+
+          &::after {
+            content: "";
+            position: fixed;
+            position-anchor: --fp-zen-firefox-launcher;
+            inset: anchor(top)
+                   calc(anchor(right) + var(--fp-zen-firefox-gutter-right))
+                   anchor(bottom)
+                   calc(anchor(left) + var(--fp-zen-firefox-gutter-left));
+            z-index: 105;
+            pointer-events: none;
+            border-radius: var(--uc-tab-radius, 10px);
+            background-color: var(--fp-zen-sidebar-tint);
+            box-shadow: 0 3px 9px rgba(0, 0, 0, .17);
+            translate: var(--fp-zen-firefox-shift, var(--fp-zen-firefox-rest-shift));
+            --fp-zen-rendered-glass: var(--fp-zen-firefox-glass-gate, var(--fp-zen-sidebar-filter));
+            backdrop-filter: var(--fp-zen-rendered-glass);
+            transition: translate var(--fp-zen-side-duration) var(--fp-zen-firefox-ease) var(--fp-zen-firefox-dismiss-delay),
+                        --fp-zen-rendered-glass 0s var(--fp-zen-tabs-open-glass-delay,
+                          calc(var(--fp-zen-firefox-dismiss-delay) + var(--fp-zen-side-duration))) allow-discrete;
+          }
+        }
+      }
+    }
+
+    :root[zenmode] & > #panel-sidebar-box:not([data-floating="true"]) {
+      left: var(--fp-zen-floorp-panel-left) !important;
+      right: var(--fp-zen-floorp-panel-right) !important;
+      min-inline-size: min(225px, max(0px, calc(100% - var(--fp-zen-floorp-panel-offset) - 8px))) !important;
+      max-inline-size: max(0px, calc(100% - var(--fp-zen-floorp-panel-offset) - 8px)) !important;
+      overflow: visible !important;
+      z-index: 107 !important;
+
+      &::before {
+        box-shadow: var(--fp-zen-panel-shadow) !important;
+      }
+
+      /* Keep the visible gap between the cards hit-testable while open. */
+      &::after {
+        inset: 0 var(--fp-zen-floorp-panel-bridge-right) 0 var(--fp-zen-floorp-panel-bridge-left) !important;
+        width: var(--fp-zen-dock-gap) !important;
+        pointer-events: var(--fp-zen-floorp-events, none) !important;
+      }
+    }
+
+    & > :is(#panel-sidebar-select-box, #panel-sidebar-box) {
+      --fp-zen-dock-shift: var(--fp-zen-floorp-shift, var(--fp-zen-floorp-rest-shift));
+      --fp-zen-dock-ease: var(--fp-zen-floorp-ease);
+      --fp-zen-dock-dismiss-delay: var(--fp-zen-floorp-dismiss-delay);
+      --fp-zen-dock-glass-gate: var(--fp-zen-floorp-glass-gate);
+      --fp-zen-dock-glass-fill: var(--fp-zen-floorp-glass-fill);
+      --fp-zen-dock-glass-delay: var(--fp-zen-floorp-glass-delay, max(0ms, calc(var(--fp-zen-dock-dismiss-delay) - 32ms)));
+      opacity: 1 !important;
+      pointer-events: var(--fp-zen-floorp-events, none) !important;
+      transition: pointer-events 0s var(--fp-zen-dock-dismiss-delay) allow-discrete !important;
+    }
+
+    :root[zenmode] & > #panel-sidebar-box[data-floating="true"] {
+      /* The floating controller already owns top/left. Ignore Zen's native
+         docked-panel margin so it can't move this panel a second time. */
+      margin-inline-start: 0 !important;
+      --fp-zen-rendered-glass: var(--fp-zen-dock-glass-gate, var(--fp-zen-sidebar-filter));
+      background: var(--fp-zen-sidebar-tint) !important;
+      backdrop-filter: var(--fp-zen-rendered-glass) !important;
+      box-shadow: var(--fp-zen-panel-shadow) !important;
+      translate: var(--fp-zen-dock-shift) !important;
+      transition: translate var(--fp-zen-side-duration) var(--fp-zen-dock-ease) var(--fp-zen-dock-dismiss-delay),
+                  --fp-zen-rendered-glass 0s var(--fp-zen-dock-glass-delay) allow-discrete,
+                  pointer-events 0s var(--fp-zen-dock-dismiss-delay) allow-discrete !important;
+    }
+
+    & > #sidebar-launcher-splitter,
+    :root[zenmode] & > :is(#panel-sidebar-splitter, #floorp-firefox-sidebar-edge-toggle) {
+      display: none !important;
+    }
+
+    &:has(> :is(#sidebar-container, #sidebar-box, #sidebar-splitter, #sidebar-launcher-splitter):is(:hover, :focus-visible, :has(:focus-visible))),
+    &:has(> #sidebar-box:not([hidden]):focus-within),
+    &:has(> #sidebar-box:not([hidden]) #sidebar:focus),
+    &:has(> :is(#sidebar-splitter, #sidebar-launcher-splitter)[state="dragging"]) {
+      --fp-zen-firefox-shift: none;
+      --fp-zen-firefox-ease: var(--fp-zen-firefox-open-ease);
+      --fp-zen-firefox-glass-gate: initial;
+      --fp-zen-firefox-glass-fill: initial;
+      --fp-zen-firefox-glass-delay: var(--fp-zen-side-duration);
+      --fp-zen-tabs-open-glass-delay: 0ms;
+      --fp-zen-firefox-dismiss-delay: 0ms;
+      --fp-zen-firefox-panel-events: auto;
+    }
+
+    :root[zenmode] &:has(> :is(#panel-sidebar-select-box, #panel-sidebar-box):not([hidden]):is(:hover, :focus-visible, :has(:focus-visible))),
+    :root[zenmode] &:has(> #panel-sidebar-box:focus-within),
+    :root[zenmode] &:has(> #panel-sidebar-box browser:focus) {
+      --fp-zen-floorp-shift: none;
+      --fp-zen-floorp-ease: var(--fp-zen-side-open-ease);
+      --fp-zen-floorp-glass-gate: initial;
+      --fp-zen-floorp-glass-fill: initial;
+      --fp-zen-floorp-glass-delay: var(--fp-zen-side-duration);
+      --fp-zen-floorp-dismiss-delay: 0ms;
+      --fp-zen-floorp-events: auto;
+      --fp-zen-floorp-rail-overflow: hidden auto;
+      --fp-zen-floorp-scroll-delay: var(--fp-zen-side-duration);
+    }
+
+    /* A shared edge still reveals one adjacent group: Firefox launcher,
+       Firefox panel, Floorp buttons, and finally the docked Floorp panel. */
+    :root[zenmode] &:is(
+      :has(> #panel-sidebar-box[data-overlay-position="left"]):has(
+        > #sidebar-box:is(:not([sidebar-positionend]):dir(ltr), [sidebar-positionend]:dir(rtl))
+      ),
+      :has(> #panel-sidebar-box[data-overlay-position="right"]):has(
+        > #sidebar-box:is([sidebar-positionend]:dir(ltr), :not([sidebar-positionend]):dir(rtl))
+      )
+    ):has(> #sidebar-container #vertical-tabs[visible]) {
+      --fp-zen-floorp-offset: anchor(var(--fp-zen-outer-firefox-anchor) right, 0px);
+      /* Space the painted cards apart without introducing a dead zone
+         between their hover areas. */
+      --fp-zen-floorp-gutter-left: var(--fp-zen-dock-gap);
+      --fp-zen-floorp-gutter-right: 0px;
+      --fp-zen-floorp-idle-events: none;
+      --fp-zen-floorp-shift: var(--fp-zen-firefox-shift, var(--fp-zen-firefox-rest-shift));
+      --fp-zen-floorp-ease: var(--fp-zen-firefox-ease);
+      --fp-zen-floorp-glass-gate: var(--fp-zen-firefox-glass-gate);
+      --fp-zen-floorp-glass-fill: var(--fp-zen-firefox-glass-fill);
+      --fp-zen-floorp-glass-delay: var(--fp-zen-firefox-glass-delay);
+      --fp-zen-floorp-dismiss-delay: var(--fp-zen-firefox-dismiss-delay);
+      --fp-zen-floorp-events: var(--fp-zen-firefox-panel-events, none);
+
+      &:has(> #panel-sidebar-box[data-overlay-position="right"]) {
+        --fp-zen-floorp-offset: anchor(var(--fp-zen-outer-firefox-anchor) left, 0px);
+        --fp-zen-floorp-gutter-left: 0px;
+        --fp-zen-floorp-gutter-right: var(--fp-zen-dock-gap);
+      }
+
+      @supports (left: anchor-size(width)) {
+        &:has(> #sidebar-container #vertical-tabs[visible]) {
+          --fp-zen-panel-reveal: 0;
+          /* The Firefox panel is painted at its final width immediately.
+             Moving the Floorp rail through it produces overlapping blur
+             layers and a flash; place both cards before the first paint. */
+          transition: none;
+          --fp-zen-floorp-offset: calc(anchor(--fp-zen-firefox-launcher right, 0px)
+            + var(--fp-zen-panel-reveal) * (anchor-size(--fp-zen-firefox-panel width, 0px) + var(--fp-zen-dock-gap)));
+
+          &:has(> #sidebar-box:not([hidden])) { --fp-zen-panel-reveal: 1; }
+
+          &:has(> #panel-sidebar-box[data-overlay-position="right"]) {
+            --fp-zen-floorp-offset: calc(anchor(--fp-zen-firefox-launcher left, 0px)
+              + var(--fp-zen-panel-reveal) * (anchor-size(--fp-zen-firefox-panel width, 0px) + var(--fp-zen-dock-gap)));
+          }
+        }
+      }
+
+      &:has(> :is(#sidebar-container, #sidebar-box, #sidebar-splitter, #sidebar-launcher-splitter, #panel-sidebar-select-box, #panel-sidebar-box):not([hidden]):is(:hover, :focus-visible, :has(:focus-visible))),
+      &:has(> #sidebar-box:not([hidden]):focus-within),
+      &:has(> #sidebar-box:not([hidden]) #sidebar:focus),
+      &:has(> #panel-sidebar-box:focus-within),
+      &:has(> #panel-sidebar-box browser:focus),
+      &:has(> :is(#sidebar-splitter, #sidebar-launcher-splitter)[state="dragging"]) {
+        --fp-zen-firefox-shift: none;
+        --fp-zen-firefox-ease: var(--fp-zen-firefox-open-ease);
+        --fp-zen-firefox-glass-gate: initial;
+        --fp-zen-firefox-glass-fill: initial;
+        --fp-zen-firefox-glass-delay: var(--fp-zen-side-duration);
+        --fp-zen-tabs-open-glass-delay: 0ms;
+        --fp-zen-firefox-dismiss-delay: 0ms;
+        --fp-zen-firefox-panel-events: auto;
+        --fp-zen-floorp-rail-overflow: hidden auto;
+        --fp-zen-floorp-scroll-delay: var(--fp-zen-side-duration);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      --fp-zen-side-duration: 0ms;
+
+      :where(:root[zenmode]) & { --fp-zen-side-duration: 0ms; }
+    }
+
+    @media (-moz-pref("liquidmica.zen.sidebar.instant")) {
+      :where(:root[zenmode]) & { --fp-zen-side-duration: 0ms; }
+    }
+  }
+
+  :root:not([inDOMFullscreen]):where([zenmode], :not(:has(#panel-sidebar-select-box, #panel-sidebar-box))) #browser {
+    position: relative !important;
+
+    :root[sidebar-positionend] & { justify-content: flex-end; }
+
+    & > #tabbrowser-tabbox {
+      position: absolute !important;
+      inset: 0 !important;
+      width: auto !important;
+      height: auto !important;
+      margin: 0 !important;
+      border-inline: 0 !important;
+
+      /* Nova adds a content separator when a native sidebar opens in flow. */
+      & .browserContainer { border-inline-width: 0 !important; }
+    }
+
+    & > :is(#sidebar-container, #sidebar-box:not([hidden])) {
+      position: relative !important;
+      inset: auto !important;
+      flex: 0 0 auto !important;
+      margin-block: var(--fp-zen-edge-gap) !important;
+      height: auto !important;
+    }
+
+    /* Use Firefox's native launcher splitter so the persisted sidebar width,
+       floating backdrop, and adjoining Floorp rail all follow the drag. */
+    &:has(> #sidebar-container #vertical-tabs[visible]) > #sidebar-launcher-splitter:not([hidden]) {
+      display: flex !important;
+      position: relative !important;
+      flex: 0 0 var(--fp-zen-dock-gap) !important;
+      inline-size: var(--fp-zen-dock-gap) !important;
+      min-inline-size: var(--fp-zen-dock-gap) !important;
+      max-inline-size: var(--fp-zen-dock-gap) !important;
+      margin: var(--fp-zen-edge-gap) 0 !important;
+      border: 0 !important;
+      border-radius: 4px !important;
+      background: transparent !important;
+      appearance: none !important;
+      cursor: ew-resize !important;
+      pointer-events: auto !important;
+      z-index: 91 !important;
+      :where(:root[zenmode]) & { z-index: 111 !important; }
+      translate: var(--fp-zen-firefox-shift, var(--fp-zen-firefox-rest-shift)) !important;
+      transition: translate var(--fp-zen-side-duration) var(--fp-zen-firefox-ease) var(--fp-zen-firefox-dismiss-delay) !important;
+
+      &:is(:hover, :focus-visible, [state="dragging"]) {
+        background: color-mix(in srgb, var(--toolbar-color, currentColor) 27%, transparent) !important;
+      }
+    }
+
+    & > #sidebar-splitter:not([hidden]) {
+      display: flex !important;
+      position: relative !important;
+      flex: 0 0 var(--fp-zen-dock-gap) !important;
+      margin: var(--fp-zen-edge-gap) 0 !important;
+      border: 0 !important;
+      border-radius: 4px !important;
+      background: transparent !important;
+      appearance: none !important;
+      cursor: ew-resize !important;
+      z-index: 91 !important;
+      :where(:root[zenmode]) & { z-index: 111 !important; }
+      translate: var(--fp-zen-firefox-shift, var(--fp-zen-firefox-rest-shift)) !important;
+      transition: translate var(--fp-zen-side-duration) var(--fp-zen-firefox-ease) var(--fp-zen-firefox-dismiss-delay) !important;
+
+      &:is(:hover, :focus-visible, [state="dragging"]) {
+        background: color-mix(in srgb, var(--toolbar-color, currentColor) 27%, transparent) !important;
+      }
+    }
+
+    & > #sidebar-box > #floorp-firefox-sidebar-overlay-resizer { display: none !important; }
+  }
+
+  /* Keep the frame when Firefox hides an already-initialized launcher.
+     On a cold start this mode has no tab UI until its toolbar button runs. */
+  @media (-moz-pref("sidebar.visibility", "hide-sidebar")) and (-moz-pref("sidebar.verticalTabs")) {
+    :root:not([zenmode], [inDOMFullscreen], :has(#panel-sidebar-select-box, #panel-sidebar-box))
+    #browser > #sidebar-container[hidden] {
+      display: flex !important;
+
+      &::after {
+        width: min(var(--fp-zen-edge-gap), max(0px, calc(100% - var(--fp-zen-edge-gap)))) !important;
+      }
+    }
+
+    :root:not([zenmode], [inDOMFullscreen], :has(#panel-sidebar-select-box, #panel-sidebar-box))
+    #browser:has(> #sidebar-container:not([hidden])) {
+      --fp-zen-firefox-shift: none;
+      --fp-zen-firefox-ease: var(--fp-zen-side-open-ease);
+      --fp-zen-firefox-dismiss-delay: 0ms;
+      --fp-zen-firefox-panel-events: auto;
+    }
+  }
+
+  /* Keep Firefox's toolbar shortcut to pin the hover launcher open. */
+  @media (-moz-pref("sidebar.visibility", "expand-on-hover")) {
+    :root:not([zenmode], [sidebar-expand-on-hover], [inDOMFullscreen], :has(#panel-sidebar-select-box, #panel-sidebar-box))
+    #browser:has(> #sidebar-container[sidebar-launcher-expanded]:not([hidden])) {
+      --fp-zen-firefox-shift: none;
+      --fp-zen-firefox-ease: var(--fp-zen-side-open-ease);
+      --fp-zen-firefox-dismiss-delay: 0ms;
+      --fp-zen-firefox-panel-events: auto;
+    }
+  }
+
+  :root:not([inDOMFullscreen]):where([zenmode], :not(:has(#panel-sidebar-select-box, #panel-sidebar-box))) #browser {
+    & > #sidebar-box :is(.sidebar-browser-stack, #sidebar),
+    :root[zenmode] & > #panel-sidebar-box #panel-sidebar-header {
+      background: transparent !important;
+      backdrop-filter: none !important;
+      box-shadow: none !important;
+    }
+
+    /* Round the embedded content, not the sliding outer frame or its shadow. */
+    :root[zenmode] & > #panel-sidebar-box > #panel-sidebar-browser-box {
+      --fp-zen-panel-radius: var(--uc-tab-radius, 10px);
+      border-radius: 0 0 var(--fp-zen-panel-radius) var(--fp-zen-panel-radius) !important;
+      overflow: clip !important;
+      clip-path: inset(0 round 0 0 var(--fp-zen-panel-radius) var(--fp-zen-panel-radius)) !important;
+    }
+  }
+
+  /* The light palette also paints these elements from an important layer. */
+  @layer liquidmica-light {
+    :root[zenmode] #browser {
+      & > :is(#panel-sidebar-select-box, #panel-sidebar-box:not([data-floating="true"])),
+      & > #panel-sidebar-box #panel-sidebar-header {
+        background: transparent !important;
+        backdrop-filter: none !important;
+        box-shadow: none !important;
+      }
+
+      & > #panel-sidebar-box[data-floating="true"] {
+        background: var(--fp-zen-sidebar-tint) !important;
+        box-shadow: var(--fp-zen-panel-shadow) !important;
+      }
+    }
+  }
+}
+}
+
+/* If Firefox retains the launcher's hidden attribute during a tab-layout
+   switch, keep its visible vertical tabs reachable in the Zen overlay. */
+:root[zenmode] #browser#browser > #sidebar-container[hidden]:has(#vertical-tabs[visible]) {
+  display: flex !important;
+}
+
+/* Zen uses Firefox's sidebar only as the vertical-tab launcher. When tabs
+   are horizontal, leave the edge entirely to Floorp's own sidebar. */
+:root[zenmode]:not(:has(#vertical-tabs[visible])) #browser#browser > :is(
+  #sidebar-container, #sidebar-box, #sidebar-launcher-splitter, #sidebar-splitter
+) {
+  display: none !important;
+}
+
+/* A light browser theme may run over a dark system theme. In normal mode the
+   Firefox panel needs its own light surface and ink, not the dark defaults. */
+@media (-moz-pref("browser.theme.toolbar-theme", 1)),
+       (prefers-color-scheme: light) and (not (-moz-pref("browser.theme.toolbar-theme", 0))) {
+  :root:not([zenmode], [privatebrowsingmode="temporary"], [lwt-sidebar="dark"], [lwt-toolbar="dark"], [lwt-default-theme-in-dark-mode="true"])
+  #browser > #sidebar-box#sidebar-box {
+    --sidebar-text-color: var(--uc-light-text, rgb(32 42 55)) !important;
+    --sidebar-background-color: var(--uc-light-chrome, rgb(246 248 252 / 28%)) !important;
+    color: var(--sidebar-text-color) !important;
+    color-scheme: light !important;
+    background: var(--sidebar-background-color) !important;
+  }
+}
+
+/* With no Firefox launcher, follow Floorp's own edge-reveal state. The
+   hidden Firefox rail must not be needed to make the Floorp dock visible. */
+:root[zenmode][zenmode-reveal-side]:not(:has(#vertical-tabs[visible])) #browser#browser {
+  --fp-zen-floorp-shift: none;
+  --fp-zen-floorp-ease: var(--fp-zen-side-open-ease);
+  --fp-zen-floorp-glass-gate: initial;
+  --fp-zen-floorp-glass-fill: initial;
+  --fp-zen-floorp-glass-delay: var(--fp-zen-side-duration);
+  --fp-zen-floorp-dismiss-delay: 0ms;
+  --fp-zen-floorp-events: auto;
+  --fp-zen-floorp-rail-overflow: hidden auto;
+  --fp-zen-floorp-scroll-delay: var(--fp-zen-side-duration);
+}
+
+/* The distinct Floorp sidebar surface needs the same top inset with or
+   without Zen. The unpinned scrollbox already contributes 4px of padding. */
+:root:is([zenmode], :has(#panel-sidebar-select-box, #panel-sidebar-box))
+#vertical-tabs[visible] #tabbrowser-tabs[orient="vertical"] {
+    padding-block-start: 4px !important;
+
+    &:has(> #pinned-tabs-container > .tabbrowser-tab[pinned]:not([hidden])) {
+        padding-block-start: 6px !important;
+    }
+}
+
+/* PanelSidebarAddModal has no parent-side type attribute. Floorp requests
+   a 600 x 620 browser for this form. Leave other Nora modal sizes alone. */
+@-moz-document url("chrome://browser/content/browser.xhtml") {
+  #modal-parent-container:has(> #modal-child-browser:is(
+    [style*="width:600px;height:620px"], [style*="width: 600px; height: 620px"]
+  )) {
+    --fp-add-width: min(460px, calc(100% - 24px));
+    --fp-add-height: min(454px, calc(100% - 24px));
+    &::before, & > #modal-child-browser {
+      /* Don't anchor the pseudo-element to its later sibling: that can
+         resolve to a zero-sized box. Center both within the same overlay. */
+      position: absolute !important;
+      inset: 0 !important;
+      margin: auto !important;
+      box-sizing: border-box !important;
+      width: var(--fp-add-width) !important;
+      height: var(--fp-add-height) !important;
+      max-height: none !important;
+      translate: none !important;
+      transform: none !important;
+      border-radius: 14px !important;
+    }
+    @media (forced-colors: none) {
+      & > #modal-child-browser, &::before { color-scheme: var(--lm-menu-scheme, light dark) !important; }
+      &::before {
+        background: var(--lm-menu-shell, light-dark(rgb(248 251 255 / 78%), rgb(20 22 29 / 80%))) !important;
+        border-color: var(--lm-menu-edge, light-dark(#c4c9d0, #535661)) !important;
+        box-shadow: 0 12px 36px light-dark(rgb(30 37 48 / 20%), rgb(0 0 0 / 40%)) !important;
+        backdrop-filter: blur(28px) saturate(116%) !important;
+      }
+    }
+  }
+}
+
+/* The form is in a separate document: parent tokens cannot cross into it.
+   Scope by the panel-width field, present for web, static and extension panels. */
+@-moz-document url("chrome://noraneko-modal-child/content/index.html") {
+  html:has(#dynamic-form input[name="width"]) {
+    & #dynamic-form { height: 100%; padding: 12px 16px !important; }
+    & #dynamic-form > .flex-grow {
+      min-height: 0; overflow-y: auto; padding-block: 10px !important; gap: 9px !important;
+      & > div { margin-block: 0 !important; flex-shrink: 0; }
+      & label { margin-block-end: 3px !important; }
+    }
+    & #dynamic-form > .flex-none { padding-block: 6px !important; }
+    & #dynamic-form h1 { font-size: 17px !important; }
+    & #dynamic-form :is(input:not([type="checkbox"], [type="radio"]), .relative > button) {
+      height: 32px !important; min-height: 32px !important; max-height: 32px !important;
+      padding-inline: 10px !important;
+    }
+    @media (forced-colors: none) {
+      --fp-add-scheme: dark;
+      @media (-moz-pref("browser.theme.toolbar-theme", 1)), (prefers-color-scheme: light) and (not (-moz-pref("browser.theme.toolbar-theme", 0))) {
+        --fp-add-scheme: light;
+      }
+      &, & :is(body, #root, #dynamic-form) { color-scheme: var(--fp-add-scheme) !important; }
+      &, & body, & #root, & #root > div, & #dynamic-form { background: transparent !important; }
+      & #dynamic-form {
+        color: light-dark(#202a37, #f2f0f8) !important;
+        --fp-add-edge: light-dark(rgb(39 57 79 / 23%), rgb(255 255 255 / 23%));
+        --fp-add-field: light-dark(rgb(255 255 255 / 72%), rgb(26 29 37 / 76%));
+        & > .flex-none { border-color: var(--fp-add-edge) !important; }
+        & :is(input:not([type="checkbox"], [type="radio"]), .relative > button) {
+          background: var(--fp-add-field) !important; border-color: var(--fp-add-edge) !important;
+          color: inherit !important; border-radius: 8px !important;
+        }
+        & .relative > button:not(:disabled):hover { background: light-dark(#fafbfc, #373b44) !important; }
+        & input[type="checkbox"] { accent-color: AccentColor; }
+        & :is(input, button):focus-visible { outline: 2px solid AccentColor !important; outline-offset: -2px !important; }
+        /* Only the two footer actions are counterparts of commonDialog's
+           accept/cancel. Dropdown triggers keep their field styling. */
+        & > div:last-child { gap: 8px !important; }
+        & > div:last-child > button {
+          --fp-fill: light-dark(#f4f5f7, #31343b);
+          --fp-hover: light-dark(#e8ecf1, #414650);
+          --fp-pressed: light-dark(#dbe2eb, #282d35);
+          --fp-ink: light-dark(#1d1827, #f9f6ff);
+          --fp-edge: light-dark(rgb(38 33 49 / 21%), rgb(255 255 255 / 22%));
+          --fp-hover-edge: var(--fp-edge);
+          --fp-pressed-edge: var(--fp-edge);
+          &[type="submit"] {
+            --fp-fill: light-dark(#6bcff9, #29475d);
+            --fp-hover: light-dark(#84dafb, #355975);
+            --fp-pressed: light-dark(#57bce9, #21394d);
+            --fp-ink: light-dark(#0a3043, #f9f6ff);
+            --fp-edge: light-dark(rgb(255 255 255 / 84%), rgb(255 255 255 / 16%));
+            --fp-hover-edge: light-dark(rgb(255 255 255 / 98%), rgb(255 255 255 / 16%));
+            --fp-pressed-edge: light-dark(rgb(255 255 255 / 72%), rgb(255 255 255 / 16%));
+          }
+          @media -moz-pref("browser.nova.enabled") {
+            /* Same bevel, cast shadow and timing as --lm-* in the Nova
+               commonDialog sheet (those variables do not cross this frame). */
+            --fp-fill: light-dark(#f4f4f7, #313038);
+            --fp-hover: light-dark(#eddcfe, #52416f);
+            --fp-pressed: light-dark(#d8bff4, #41335b);
+            --fp-ink: light-dark(#202a37, #f9f6ff);
+            --fp-edge: light-dark(#c4c5ce, #60606a);
+            --fp-rim: light-dark(rgb(255 255 255 / 98%), rgb(232 222 246 / 48%));
+            --fp-highlight: light-dark(white, #b8a7cb);
+            --fp-hover-edge: color-mix(in srgb, var(--fp-rim) 85%, transparent);
+            --fp-pressed-edge: var(--fp-edge) var(--fp-highlight) var(--fp-highlight) var(--fp-edge);
+            --fp-lift: inset 0 1px 0 var(--fp-rim), 0 5px 13px light-dark(rgb(61 45 80 / 20%), rgb(0 0 0 / 42%));
+            --fp-inset: inset 0 2px 3px light-dark(rgb(45 36 62 / 22%), rgb(0 0 0 / 42%));
+            @media (prefers-reduced-motion: no-preference) {
+              --fp-transition: background-color 100ms ease, border-color 100ms ease, box-shadow 100ms ease;
+            }
+            &[type="submit"] {
+              --fp-fill: light-dark(#be99e6, #523e71);
+              --fp-hover: light-dark(#dabcf8, #664f8b);
+              --fp-pressed: light-dark(#af85dc, #423061);
+              --fp-ink: light-dark(#202a37, #f9f6ff);
+              --fp-edge: light-dark(#7f5dbe, #937cae);
+              --fp-hover-edge: var(--fp-rim);
+              --fp-pressed-edge: var(--fp-edge) var(--fp-highlight) var(--fp-highlight) var(--fp-edge);
+            }
+          }
+          block-size: 32px !important; min-block-size: 32px !important;
+          margin: 0 !important; padding: 3px 12px !important;
+          font: message-box !important; font-weight: 600 !important;
+          color: var(--fp-ink) !important;
+          background: var(--fp-fill) !important;
+          border: 1px solid var(--fp-edge) !important; border-radius: 8px !important;
+          box-shadow: none !important; transition: var(--fp-transition, none) !important;
+          &:enabled:hover { background: var(--fp-hover) !important; border-color: var(--fp-hover-edge) !important; box-shadow: var(--fp-lift, none) !important; }
+          &:enabled:active { background: var(--fp-pressed) !important; border-color: var(--fp-pressed-edge) !important; box-shadow: var(--fp-inset, none) !important; }
+          &:focus-visible { outline: 1px solid light-dark(#3e364a, #dbd3e7) !important; outline-offset: 2px !important; }
+        }
+      }
+      & body > div.fixed {
+        background: light-dark(rgb(248 251 255 / 95%), rgb(32 35 44 / 95%)) !important;
+        color: light-dark(#202a37, #f2f0f8) !important;
+        & li { min-height: 30px !important; padding-block: 4px !important; }
+        & li:hover { background: light-dark(#ffffffce, #ffffff20) !important; }
+      }
+    }
+  }
 }
 
 /* Floorp-specific light surfaces: the layer overrides the shared dark
@@ -1875,11 +2697,6 @@ menupopup:not(.in-menulist)
         --fp-mica-rail-overlay: rgba(255, 255, 255, 0.24) !important;
         --fp-mica-panel-overlay: rgba(255, 255, 255, 0.14) !important;
         --fp-mica-header-overlay: rgba(255, 255, 255, 0.18) !important;
-        --fp-glass-hover: rgba(42, 68, 99, 0.10) !important;
-        --fp-glass-selected: rgba(38, 96, 164, 0.17) !important;
-        --fp-glass-selected-hover: rgba(38, 96, 164, 0.22) !important;
-        --fp-glass-active: rgba(38, 96, 164, 0.24) !important;
-        --fp-glass-border: rgba(39, 57, 79, 0.20) !important;
       }
       :is(#panel-sidebar-select-box, #panel-sidebar-box, #panel-sidebar-header) {
         color-scheme: light !important;
@@ -1898,36 +2715,11 @@ menupopup:not(.in-menulist)
           inset 0 -1px 0 rgba(39, 57, 79, 0.12) !important;
       }
       #panel-sidebar-box[data-floating="true"] {
-        border-color: var(--fp-glass-border) !important;
+        border-color: rgba(39, 57, 79, 0.20) !important;
         box-shadow: inset 0 0 0 9999px var(--fp-mica-panel-overlay),
           0 14px 34px rgba(26, 42, 64, 0.16),
           inset 0 1px 0 rgba(255, 255, 255, 0.86) !important;
       }
-      #panel-sidebar-select-box .panel-sidebar-panel:not([disabled]):hover,
-      #panel-sidebar-select-box .panel-sidebar-button-wrapper:hover > .panel-sidebar-panel:not([disabled]),
-      #panel-sidebar-header .panel-sidebar-actions:not([disabled]):hover {
-        background-color: var(--fp-glass-hover) !important;
-        border-color: var(--fp-glass-border) !important;
-        box-shadow: inset 0 0 0 1px var(--fp-glass-border),
-          inset 0 1px 0 rgba(255, 255, 255, 0.86),
-          0 2px 8px rgba(26, 42, 64, 0.10) !important;
-      }
-      #panel-sidebar-select-box .panel-sidebar-panel[data-checked="true"] {
-        background-color: var(--fp-glass-selected) !important;
-        border-color: rgba(31, 83, 144, 0.40) !important;
-      }
-      #panel-sidebar-select-box .panel-sidebar-panel[data-checked="true"]:hover {
-        background-color: var(--fp-glass-selected-hover) !important;
-      }
-      #panel-sidebar-select-box .panel-sidebar-panel:not([disabled]):active,
-      #panel-sidebar-header .panel-sidebar-actions:not([disabled]):active {
-        background-color: var(--fp-glass-active) !important;
-      }
-      #panel-sidebar-select-box .panel-sidebar-panel[disabled]:hover {
-        background-color: transparent !important;
-        box-shadow: none !important;
-      }
-
       /* The modal frame supplies one glass surface to its transparent child
          chrome document, including the web-panel/container chooser. */
       #modal-parent-container::before {
@@ -1939,17 +2731,6 @@ menupopup:not(.in-menulist)
       }
       #modal-parent-container > #modal-child-browser { color-scheme: light !important; }
 
-      :root[zenmode] #navigator-toolbox {
-        background: rgba(246, 249, 253, 0.66) !important;
-        border-block-end-color: rgba(39, 57, 79, 0.20) !important;
-        box-shadow: 0 8px 24px rgba(26, 42, 64, 0.14),
-          inset 0 -1px 0 rgba(255, 255, 255, 0.80) !important;
-        backdrop-filter: blur(var(--uc-panel-glass-blur, 28px)) saturate(120%) brightness(104%) !important;
-      }
-      :root[zenmode] #navigator-toolbox :is(#titlebar, #TabsToolbar, #nav-bar, #PersonalToolbar) {
-        background: transparent !important;
-        backdrop-filter: none !important;
-      }
     }
 
     @-moz-document url-prefix("chrome://noraneko-modal-child/") {
@@ -2013,7 +2794,7 @@ menupopup:not(.in-menulist)
    and its equal top/bottom inset to that available row instead of expanding
    the toolbar or changing its overflow behavior.
    --------------------------------------------------------------------- */
-:root:has(#workspaces-toolbar-button, #panel-sidebar-box)
+:root:has(#workspaces-toolbar-button, #panel-sidebar-box):not(:has(#tabbrowser-tabs[orient="vertical"]))
 :not(:has(#vertical-tabs[visible])) {
     --uc-tab-height: 33px !important;
     --uc-tab-gap: 2px !important;
@@ -2221,6 +3002,29 @@ menupopup:not(.in-menulist)
       filter: none !important;
       --toolbarbutton-icon-fill: currentColor !important;
       --toolbarbutton-icon-fill-attention: currentColor !important;
+    }
+  }
+}
+
+/* A temporary private window can be dark even when toolbar-theme is light.
+   Floorp uses .static for built-in panel images and .web/.extension for
+   custom artwork; never run an inversion filter over the entire rail. */
+@-moz-document url("chrome://browser/content/browser.xhtml") {
+  @media (-moz-pref("browser.theme.dark-private-windows")) and (forced-colors: none) {
+    #main-window[privatebrowsingmode="temporary"] {
+      & #panel-sidebar-select-box :is(.panel-sidebar-panel.static,
+        #panel-sidebar-add, #panel-sidebar-addons-icon, #panel-sidebar-passwords-icon, #panel-sidebar-preferences-icon),
+      & #panel-sidebar-header .panel-sidebar-actions {
+        color: #f5f6f8 !important;
+        fill: currentColor !important;
+        --toolbarbutton-icon-fill: currentColor !important;
+        & :is(img, image, svg, .toolbarbutton-icon, .toolbarbutton-badge-stack) {
+          -moz-context-properties: fill, fill-opacity !important;
+          color: inherit !important;
+          fill: currentColor !important;
+          filter: none !important;
+        }
+      }
     }
   }
 }

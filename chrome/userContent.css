@@ -1,3 +1,135 @@
+/* Shared with userChrome via its existing import. XUL menus, HTML
+   panel-lists and New Tab's command lists have different paint surfaces. */
+@-moz-document url-prefix("chrome://"), url("about:addons"), url("about:downloads"),
+               url("about:firefoxview"), url("about:newtab"), url("about:home") {
+  @media (forced-colors: none) {
+    :root {
+      --lm-menu-scheme: light;
+      --lm-menu-shell: light-dark(rgba(252,253,255,.74), rgba(8,10,13,.46));
+      --lm-menu-edge: light-dark(rgb(39 57 79 / 22%), rgb(255 255 255 / 13%));
+      --lm-menu-ink: light-dark(#202a37, #f2f0f8);
+      --lm-menu-muted: light-dark(#53606e, #c1c4cc);
+      --lm-menu-rule: light-dark(rgb(39 57 79 / 19%), rgb(255 255 255 / 16%));
+      --lm-menu-hover: light-dark(rgb(255 255 255 / 72%), rgb(255 255 255 / 13%));
+      --lm-menu-pressed: light-dark(rgb(236 238 242 / 80%), rgb(255 255 255 / 19%));
+      --lm-menu-shadow: 0 2px 7px light-dark(rgb(26 35 49 / 12%), rgb(0 0 0 / 24%));
+    }
+    @media (-moz-pref("browser.theme.toolbar-theme", 0)), (prefers-color-scheme: dark) and (not (-moz-pref("browser.theme.toolbar-theme", 1))) {
+      :root { --lm-menu-scheme: dark; }
+    }
+    :root[lwt-popup="light"] { --lm-menu-scheme: light; }
+    :root:is([lwt-popup="dark"], [lwt-default-theme-in-dark-mode="true"]) { --lm-menu-scheme: dark; }
+
+    /* Match context roots, not every menupopup: a language picker or a
+       bookmark folder with context="placesContext" isn't a context menu.
+       Anonymous and dynamically populated submenus inherit this scope. */
+    menupopup:is(#contentAreaContextMenu, #toolbar-context-menu, [id$="ContextMenu" i],
+      [id$="-context-menu" i], [id$="Context" i], [type="context"], .textbox-contextmenu,
+      .search-one-offs-context-menu, #split-view-menu, #blockedPopupOptions,
+      #backForwardMenu, #customization-toolbar-menu,
+      /* Button dropdowns and pickers that otherwise keep Firefox/Nova's own
+         menu surface: Translations settings (gear) and language lists,
+         sidebar switcher/sort menus, container indicator, bookmark folders
+         (toolbar, menu button, menubar). The Places chevron/Other Bookmarks
+         popups keep their own block in userChrome.css. Attribute forms keep
+         this list's specificity at one ID. */
+      [id$="-settings-menupopup"], .translations-panel-language-menupopup-from,
+      .translations-panel-language-menupopup-to, #sidebarMenu-popup,
+      #sidebar-history-menu, #sidebar-opentabs-menu, #userContext-indicator-menu,
+      [placespopup="true"]:not([id="PlacesChevronPopup"], [id="OtherBookmarksPopup"])),
+    panel-list:is(.urlbarView-result-menu, [data-tab-type], [id$="-context-menu"]),
+    addon-options panel-list,
+    .activity-stream :is(.context-menu:has(> ul), panel-list.panel-list-no-icons,
+      [class$="-context-menu-wrapper"] panel-list, .widgets-header-context-menu panel-list) {
+      &, & menupopup, & panel-list {
+        color-scheme: var(--lm-menu-scheme) !important;
+        --panel-menuitem-border-radius: 8px !important;
+        --menuitem-border-radius: 8px !important;
+        --panel-separator-color: var(--lm-menu-rule) !important;
+        color: var(--lm-menu-ink) !important;
+      }
+      & menupopup, &:where(menupopup) {
+        appearance: auto !important;
+        -moz-default-appearance: menupopup !important;
+        background: var(--lm-menu-shell) !important;
+        border: 1px solid var(--lm-menu-edge) !important;
+        border-radius: 10px !important;
+        box-shadow: none !important;
+        --panel-background: transparent !important;
+        --panel-border-color: transparent !important;
+      }
+      :is(&, & menupopup)::part(content), .menupopup-arrowscrollbox {
+        background: transparent !important;
+        border: 0 !important;
+        box-shadow: none !important;
+      }
+      /* HTML popovers do not have a native Windows backdrop. */
+      &:where(.context-menu, panel-list:not([inxulpanel])), & panel-list:not([inxulpanel]) {
+        background: var(--lm-menu-shell) !important;
+        backdrop-filter: blur(20px) saturate(115%) !important;
+        border: 1px solid var(--lm-menu-edge) !important;
+        border-radius: 10px !important;
+        box-shadow: 0 5px 16px rgb(0 0 0 / 19%) !important;
+      }
+      /* Only actionable rows paint. In particular, don't highlight the
+         list, the navigation group or every checked item. */
+      :is(&, & menupopup, & menugroup) > :is(menuitem, menu),
+      :is(&, & panel-list) > panel-item, & > ul > li > :is(a, button) {
+        appearance: none !important;
+        box-sizing: border-box !important;
+        border: 1px solid transparent !important;
+        border-radius: 8px !important;
+        background-color: transparent !important;
+        box-shadow: none !important;
+        color: var(--lm-menu-ink) !important;
+        transition: none !important;
+        &:not([disabled], [aria-disabled="true"], .disabled):is(:hover, :focus-visible, [_moz-menuactive="true"], [open="true"]) {
+          background-color: var(--lm-menu-hover) !important;
+          background-image: none !important;
+          box-shadow: var(--lm-menu-shadow) !important;
+        }
+        &:not([disabled], [aria-disabled="true"], .disabled):active {
+          background-color: var(--lm-menu-pressed) !important;
+          box-shadow: inset 0 1px 2px rgb(0 0 0 / 14%) !important;
+        }
+        &:is([disabled], [aria-disabled="true"], .disabled) {
+          color: var(--lm-menu-muted) !important;
+          opacity: .58 !important;
+        }
+      }
+      :is(&, & menupopup) > :is(menuitem, menu), :is(&, & panel-list) > panel-item {
+        min-height: 30px !important;
+        margin: 1px 5px !important;
+      }
+      :is(&, & menupopup) > :is(menuitem, menu) { padding: 4px 8px !important; }
+      & > ul { padding: 4px 5px !important; }
+      & > ul > li > :is(a, button) { min-height: 30px !important; }
+      panel-item {
+        --button-background-color-menu-hover: transparent !important;
+        --button-background-color-menu-active: transparent !important;
+        --button-text-color-menu-hover: var(--lm-menu-ink) !important;
+        --button-text-color-menu-active: var(--lm-menu-ink) !important;
+        --panel-item-button-border-radius: 8px !important;
+        --panel-item-button-margin: 0 !important;
+        /* Leave the inner background-image intact: it carries the icon/check. */
+      }
+      :is(&, & panel-list):not(:has(> panel-item:hover)) > panel-item:focus-within:not([disabled]) {
+        background-color: var(--lm-menu-hover) !important;
+        box-shadow: var(--lm-menu-shadow) !important;
+      }
+      .menu-accel { color: var(--lm-menu-muted) !important; }
+      menuseparator, & > ul > li.separator {
+        height: 1px !important;
+        padding: 0 !important;
+        margin: 4px 12px !important;
+        width: auto !important;
+        border: 0 !important;
+        background: var(--lm-menu-rule) !important;
+      }
+    }
+  }
+}
+
 /* =========================================================
    MULTI-ACCOUNT CONTAINERS — PAGE ACTION LIQUID GLASS
    ========================================================= */
@@ -483,7 +615,7 @@
             rgba(255, 255, 255, 0.94) !important;
 
         background:
-            var(--uc-sidebar-panel-surface) !important;
+            var(--uc-zen-sidebar-surface, var(--uc-sidebar-panel-surface)) !important;
 
         background-image:
             none !important;
@@ -806,7 +938,7 @@
             transparent !important;
 
         --sidebar-box-background:
-            rgba(18, 20, 25, 0.48) !important;
+            var(--uc-zen-sidebar-surface, rgba(18, 20, 25, 0.48)) !important;
 
         --sidebar-box-border-color:
             var(--uc-sidebar-panel-border) !important;
@@ -965,7 +1097,7 @@
             var(--uc-sidebar-panel-text) !important;
 
         background:
-            var(--uc-sidebar-panel-surface) !important;
+            var(--uc-zen-sidebar-surface, var(--uc-sidebar-panel-surface)) !important;
 
         background-image:
             none !important;
@@ -1224,7 +1356,7 @@
             color-scheme: light !important;
             color: rgba(28, 34, 44, 0.96) !important;
             --uc-sidebar-panel-surface: rgba(246, 249, 253, 0.74) !important;
-            background-color: var(--uc-sidebar-panel-surface) !important;
+            background-color: var(--uc-zen-sidebar-surface, var(--uc-sidebar-panel-surface)) !important;
         }
 
         #sidebar-panel-close,
@@ -1270,7 +1402,7 @@
             --uc-sidebar-panel-active: rgba(35, 83, 130, 0.16) !important;
             --uc-sidebar-panel-border: rgba(35, 48, 64, 0.19) !important;
             --uc-sidebar-panel-text: rgba(28, 34, 44, 0.96) !important;
-            --sidebar-box-background: rgba(255, 255, 255, 0.44) !important;
+            --sidebar-box-background: var(--uc-zen-sidebar-surface, rgba(255, 255, 255, 0.44)) !important;
             --border-color-deemphasized: rgba(35, 48, 64, 0.15) !important;
             --panel-separator-color: rgba(35, 48, 64, 0.16) !important;
             --button-border-color-hover: rgba(35, 48, 64, 0.24) !important;
@@ -1286,7 +1418,7 @@
             --link-color-hover: rgb(0, 112, 133) !important;
             --link-color-visited: rgba(28, 34, 44, 0.96) !important;
             color: var(--uc-sidebar-panel-text) !important;
-            background-color: var(--uc-sidebar-panel-surface) !important;
+            background-color: var(--uc-zen-sidebar-surface, var(--uc-sidebar-panel-surface)) !important;
         }
 
         :is(html, body, .content-container, .content-header, .content-scrollable,
@@ -1423,6 +1555,184 @@
         --link-color-hover: rgb(0, 82, 110) !important;
         --link-color-visited: rgb(0, 103, 135) !important;
       }
+    }
+  }
+}
+
+/* The floating sidebar supplies the glass outside these documents. Skip
+   their own tint in both palettes so it doesn't cover the page blur. */
+@-moz-document url("chrome://browser/content/places/historySidebar.xhtml"),
+               url("chrome://browser/content/places/bookmarksSidebar.xhtml"),
+               url("chrome://browser/content/sidebar/sidebar-customize.html"),
+               url("chrome://browser/content/sidebar/sidebar-bookmarks.html"),
+               url("chrome://browser/content/sidebar/sidebar-history.html"),
+               url("chrome://browser/content/sidebar/sidebar-syncedtabs.html"),
+               url("chrome://browser/content/syncedtabs/sidebar.xhtml"),
+               url("chrome://browser/content/genai/chat.html") {
+  @media (-moz-pref("floorp.zenmode.enabled")) {
+    :root {
+      --uc-zen-sidebar-surface: transparent !important;
+      --sidebar-background-color: transparent !important;
+      --background-color-canvas: transparent !important;
+    }
+
+    @media (-moz-pref("browser.theme.toolbar-theme", 1)),
+           (prefers-color-scheme: light) and (not (-moz-pref("browser.theme.toolbar-theme", 0))) {
+      :root, :is(.sidebar-panel, #history-panel, #bookmarks-panel) {
+        color-scheme: light !important;
+        color: rgb(32, 42, 55) !important;
+      }
+
+      :root {
+        --uc-sidebar-panel-text: rgb(32, 42, 55) !important;
+        --uc-sidebar-panel-field: rgb(255 255 255 / 64%) !important;
+        --uc-sidebar-panel-button: rgb(255 255 255 / 54%) !important;
+        --uc-sidebar-panel-hover: rgb(35 52 72 / 10%) !important;
+        --uc-sidebar-panel-active: rgb(35 83 130 / 16%) !important;
+        --uc-sidebar-panel-border: rgb(35 48 64 / 19%) !important;
+        --text-color-deemphasized: rgb(79 91 106) !important;
+      }
+
+      .sidebar-placesTreechildren::-moz-tree-cell-text,
+      .sidebar-placesTreechildren::-moz-tree-image,
+      .sidebar-placesTreechildren::-moz-tree-twisty {
+        color: rgb(32, 42, 55) !important;
+      }
+    }
+  }
+}
+
+/* Follow the browser toolbar theme even when Windows itself is dark.
+   Keep the panel's outer glass transparent in Zen; only the cards need a fill. */
+@-moz-document url("chrome://browser/content/places/historySidebar.xhtml"),
+               url("chrome://browser/content/places/bookmarksSidebar.xhtml"),
+               url("chrome://browser/content/sidebar/sidebar-customize.html"),
+               url("chrome://browser/content/sidebar/sidebar-bookmarks.html"),
+               url("chrome://browser/content/sidebar/sidebar-history.html"),
+               url("chrome://browser/content/sidebar/sidebar-syncedtabs.html"),
+               url("chrome://browser/content/syncedtabs/sidebar.xhtml"),
+               url("chrome://browser/content/genai/chat.html") {
+  @media (-moz-pref("browser.theme.toolbar-theme", 1)),
+         (prefers-color-scheme: light) and (not (-moz-pref("browser.theme.toolbar-theme", 0))) {
+    :root:root {
+      color-scheme: light !important;
+      --uc-sidebar-panel-surface: rgb(246 249 253 / 72%) !important;
+      --uc-sidebar-panel-field: rgb(255 255 255 / 72%) !important;
+      --uc-sidebar-panel-button: rgb(255 255 255 / 54%) !important;
+      --uc-sidebar-panel-hover: rgb(35 52 72 / 10%) !important;
+      --uc-sidebar-panel-active: rgb(35 83 130 / 16%) !important;
+      --uc-sidebar-panel-border: rgb(35 48 64 / 19%) !important;
+      --uc-sidebar-panel-text: rgb(32 42 55) !important;
+      --sidebar-box-background: rgb(252 253 255 / 44%) !important;
+      --card-background-color: rgb(252 253 255 / 50%) !important;
+      --button-text-color-ghost-hover: var(--uc-sidebar-panel-text) !important;
+      --button-text-color-ghost-active: var(--uc-sidebar-panel-text) !important;
+      --button-text-color-primary: var(--uc-sidebar-panel-text) !important;
+      --text-color-deemphasized: rgb(79 91 106) !important;
+      color: var(--uc-sidebar-panel-text) !important;
+      background: var(--uc-zen-sidebar-surface, var(--uc-sidebar-panel-surface)) !important;
+    }
+  }
+}
+
+/* Legacy places tree (Bookmarks/History) in light mode. The XUL tree paints
+   its rows through ::-moz-tree-* pseudos, so the root color above does not
+   reach them and the unlayered dark rows stay white. Use the same top-level
+   document + media form as the block above; dark mode keeps the base rules. */
+@-moz-document url("chrome://browser/content/places/historySidebar.xhtml"),
+               url("chrome://browser/content/places/bookmarksSidebar.xhtml") {
+  @media (-moz-pref("browser.theme.toolbar-theme", 1)),
+         (prefers-color-scheme: light) and (not (-moz-pref("browser.theme.toolbar-theme", 0))) {
+    :root, .sidebar-panel, #history-panel, #bookmarks-panel {
+      color-scheme: light !important;
+      color: rgb(32 42 55) !important;
+    }
+
+    #sidebar-panel-header { border-block-end-color: rgb(35 48 64 / 16%) !important; }
+
+    #search-box,
+    #viewButton {
+      color: rgb(32 42 55) !important;
+      background: rgb(255 255 255 / 54%) !important;
+      border-color: rgb(35 48 64 / 18%) !important;
+      box-shadow: inset 0 1px 0 rgb(255 255 255 / 78%) !important;
+    }
+
+    #viewButton:hover { background: rgb(35 52 72 / 10%) !important; }
+
+    .sidebar-placesTreechildren {
+      scrollbar-color: rgb(39 57 79 / 32%) transparent !important;
+    }
+
+    .sidebar-placesTreechildren::-moz-tree-row(hover) {
+      background: rgb(35 52 72 / 10%) !important;
+      border-color: rgb(35 48 64 / 18%) !important;
+    }
+
+    .sidebar-placesTreechildren::-moz-tree-row(selected) {
+      background: rgb(35 83 130 / 16%) !important;
+      border-color: rgb(35 83 130 / 28%) !important;
+    }
+
+    .sidebar-placesTreechildren::-moz-tree-row(selected, focus) {
+      background: rgb(35 83 130 / 22%) !important;
+      border-color: rgb(35 83 130 / 34%) !important;
+    }
+
+    .sidebar-placesTreechildren::-moz-tree-cell-text,
+    .sidebar-placesTreechildren::-moz-tree-image,
+    .sidebar-placesTreechildren::-moz-tree-twisty,
+    .sidebar-placesTreechildren::-moz-tree-cell-text(selected),
+    .sidebar-placesTreechildren::-moz-tree-image(selected),
+    .sidebar-placesTreechildren::-moz-tree-twisty(selected) {
+      color: rgb(32 42 55) !important;
+    }
+
+    #viewButton > menupopup {
+      --panel-background: rgb(246 249 253 / 72%) !important;
+      --panel-color: rgb(32 42 55) !important;
+      color: rgb(32 42 55) !important;
+      background: rgb(246 249 253 / 72%) !important;
+      border-color: rgb(35 48 64 / 18%) !important;
+    }
+
+    #viewButton > menupopup > menuitem:hover {
+      background: rgb(42 68 99 / 10%) !important;
+      border-color: rgb(39 57 79 / 20%) !important;
+    }
+  }
+}
+
+@-moz-document url("chrome://browser/content/sidebar/sidebar-history.html"),
+               url("chrome://browser/content/sidebar/sidebar-syncedtabs.html"),
+               url("chrome://browser/content/syncedtabs/sidebar.html"),
+               url("chrome://browser/content/syncedtabs/sidebar.xhtml") {
+  @media (-moz-pref("browser.theme.toolbar-theme", 1)),
+         (prefers-color-scheme: light) and (not (-moz-pref("browser.theme.toolbar-theme", 0))) {
+    body {
+      color-scheme: light !important;
+      --sidebar-box-background: rgb(252 253 255 / 44%) !important;
+      --card-background-color: rgb(252 253 255 / 50%) !important;
+      --sidebar-box-color: rgb(32 42 55) !important;
+      --link-color-hover: var(--sidebar-box-color) !important;
+      --button-text-color-ghost-hover: var(--sidebar-box-color) !important;
+      --button-text-color-ghost-active: var(--sidebar-box-color) !important;
+    }
+  }
+}
+
+/* The chat footer is browser chrome, separate from the provider's web page.
+   Its primary moz-button paints the label from its shadow button tokens. */
+@-moz-document url("chrome://browser/content/genai/chat.html") {
+  @media (-moz-pref("browser.theme.toolbar-theme", 1)),
+         (prefers-color-scheme: light) and (not (-moz-pref("browser.theme.toolbar-theme", 0))) {
+    #summarize-button {
+      --button-text-color-primary: #202a37 !important;
+      --button-text-color-primary-hover: var(--button-text-color-primary) !important;
+      --button-text-color-primary-active: var(--button-text-color-primary) !important;
+      --button-text-color-primary-selected: var(--button-text-color-primary) !important;
+      --button-text-color-primary-disabled: #636e7d !important;
+      --button-opacity-disabled: 1 !important;
     }
   }
 }
@@ -1596,9 +1906,194 @@
    bookmark Save palette, without changing permission or browser panels. */
 @-moz-document url("chrome://global/content/commonDialog.xhtml") {
   :root {
-    --uc-nova-common-confirm-fill: #be99e6;
-    --uc-nova-common-confirm-hover: #dabcf8;
-    --uc-nova-common-confirm-pressed: #af85dc;
+    --uc-nova-common-confirm-fill: var(--uc-confirm-light-fill);
+    --uc-nova-common-confirm-hover: var(--uc-confirm-light-hover);
+    --uc-nova-common-confirm-pressed: var(--uc-confirm-light-pressed);
+  }
+}
+
+/* Nova action buttons. This sheet is also imported by userChrome, so a
+   standalone XUL prompt and a browser panel get the very same finish. */
+@-moz-document url("chrome://browser/content/browser.xhtml"),
+               url("chrome://global/content/commonDialog.xhtml"),
+               url("chrome://mozapps/content/handling/permissionDialog.xhtml") {
+  @media (-moz-pref("browser.nova.enabled")) and (forced-colors: none) {
+    :root {
+      --lm-action-scheme: light dark;
+      --lm-light: 0%;
+      --lm-ink: color-mix(in srgb, #202a37 var(--lm-light), #f9f6ff);
+      --lm-primary: color-mix(in srgb, #be99e6 var(--lm-light), #523e71);
+      --lm-primary-hover: color-mix(in srgb, #dabcf8 var(--lm-light), #664f8b);
+      --lm-primary-active: color-mix(in srgb, #af85dc var(--lm-light), #423061);
+      --lm-primary-edge: color-mix(in srgb, #7f5dbe var(--lm-light), #937cae);
+      --lm-secondary: color-mix(in srgb, #f4f4f7 var(--lm-light), #313038);
+      --lm-secondary-hover: color-mix(in srgb, #eddcfe var(--lm-light), #52416f);
+      --lm-secondary-active: color-mix(in srgb, #d8bff4 var(--lm-light), #41335b);
+      --lm-secondary-edge: color-mix(in srgb, #c4c5ce var(--lm-light), #60606a);
+      --lm-lit: color-mix(in srgb, rgb(255 255 255 / 90%) var(--lm-light), rgb(255 255 255 / 28%));
+      --lm-shade: color-mix(in srgb, rgb(65 44 86 / 22%) var(--lm-light), rgb(0 0 0 / 42%));
+      --lm-glass: linear-gradient(180deg, color-mix(in srgb, #ffffff40 var(--lm-light), #ffffff18), transparent 57%);
+      --lm-glass-hover: linear-gradient(180deg, color-mix(in srgb, #ffffff80 var(--lm-light), #ffffff30), transparent 54%, var(--lm-shade));
+      --lm-raised: inset 0 1px 0 var(--lm-lit), 0 1px 3px var(--lm-shade);
+      /* Original light popup finish: a 1px reflection and a soft cast shadow;
+         do not move the button or recolor its fill or label. */
+      --lm-hover-rim: color-mix(in srgb, rgb(255 255 255 / 98%) var(--lm-light), rgb(232 222 246 / 48%));
+      --lm-cast: color-mix(in srgb, rgb(61 45 80 / 20%) var(--lm-light), rgb(0 0 0 / 42%));
+      --lm-lifted: inset 0 1px 0 var(--lm-hover-rim), 0 5px 13px var(--lm-cast);
+      --lm-action-time: 100ms;
+      --lm-action-transition: background-color var(--lm-action-time) ease,
+        border-color var(--lm-action-time) ease, box-shadow var(--lm-action-time) ease;
+      --lm-pressed: inset 0 2px 3px var(--lm-shade);
+      /* The native shadow sheets accept four colors in their hover/active
+         border-color shorthands. Keep the bevel even without ::part paint. */
+      --lm-highlight: color-mix(in srgb, #fff var(--lm-light), #b8a7cb);
+      --lm-bevel-hover: color-mix(in srgb, var(--lm-hover-rim) 85%, transparent);
+      --lm-bevel-active: var(--lm-secondary-edge) var(--lm-highlight) var(--lm-highlight) var(--lm-secondary-edge);
+      --lm-accent-hover: var(--lm-hover-rim);
+      --lm-accent-active: var(--lm-primary-edge) var(--lm-highlight) var(--lm-highlight) var(--lm-primary-edge);
+    }
+    @media (prefers-reduced-motion: reduce) { :root { --lm-action-time: 0ms; } }
+    @media (prefers-color-scheme: light) { :root { --lm-action-scheme: light; --lm-light: 100%; } }
+    @media (prefers-color-scheme: dark) { :root { --lm-action-scheme: dark; --lm-light: 0%; } }
+    @media (-moz-pref("browser.theme.toolbar-theme", 1)) { :root { --lm-action-scheme: light; --lm-light: 100%; } }
+    @media (-moz-pref("browser.theme.toolbar-theme", 0)) { :root { --lm-action-scheme: dark; --lm-light: 0%; } }
+    :root:is([lwt-popup="light"], [lwt-toolbar="light"]:not([lwt-popup="dark"])) { --lm-action-scheme: light; --lm-light: 100%; }
+    :root:is([lwt-popup="dark"], [lwt-toolbar="dark"]:not([lwt-popup="light"])) { --lm-action-scheme: dark; --lm-light: 0%; }
+
+    /* XUL dialog.js exports accept and cancel under the SAME part name.
+       common-shared.css picks the primary/normal tokens via button[default]
+       inside that shadow tree. Don't cover its role-specific fill with a
+       single background shorthand on ::part(dialog-button). */
+    :root:root:root :is(#commonDialog#commonDialog, dialog),
+    :root:root:root :is(#commonDialog#commonDialog, dialog)::part(dialog-button):not(:disabled),
+    :root:root:root :is(#editBookmarkPanel, #full-page-translations-panel, #select-translations-panel, #notification-popup, panel, #feature-callout) :is(moz-button[type="primary"], moz-button[type="default"],
+      .panel-footer moz-button:not([type]), .translations-panel-button-group moz-button:not([type]),
+      #editBookmarkPanelDoneButton, #editBookmarkPanelRemoveButton,
+      #full-page-translations-panel-translate, #full-page-translations-panel-cancel,
+      .popup-notification-primary-button, .popup-notification-secondary-button) {
+      color-scheme: var(--lm-action-scheme) !important;
+      --button-border: 1px solid var(--lm-secondary-edge) !important;
+      --button-border-radius: 8px !important;
+      --button-background-color: var(--lm-secondary) !important;
+      --button-background-color-hover: var(--lm-secondary-hover) !important;
+      --button-background-color-active: var(--lm-secondary-active) !important;
+      --button-background-color-primary: var(--lm-primary) !important;
+      --button-background-color-primary-hover: var(--lm-primary-hover) !important;
+      --button-background-color-primary-active: var(--lm-primary-active) !important;
+      --button-border-color: var(--lm-secondary-edge) !important;
+      --button-border-color-hover: var(--lm-bevel-hover) !important;
+      --button-border-color-active: var(--lm-bevel-active) !important;
+      --button-border-color-primary: var(--lm-primary-edge) !important;
+      --button-border-color-primary-hover: var(--lm-accent-hover) !important;
+      --button-border-color-primary-active: var(--lm-accent-active) !important;
+      --button-text-color: var(--lm-ink) !important;
+      --button-text-color-hover: var(--lm-ink) !important;
+      --button-text-color-active: var(--lm-ink) !important;
+      --button-text-color-primary: var(--lm-ink) !important;
+      --button-text-color-primary-hover: var(--lm-ink) !important;
+      --button-text-color-primary-active: var(--lm-ink) !important;
+    }
+    dialog::part(dialog-button):not(:disabled) {
+      color: var(--lm-ink) !important;
+      border-radius: 8px !important;
+      background-image: var(--lm-glass) !important;
+      box-shadow: var(--lm-raised) !important;
+      transition: var(--lm-action-transition) !important;
+    }
+    dialog::part(dialog-button):not(:disabled):hover {
+      background-image: var(--lm-glass-hover) !important;
+      box-shadow: var(--lm-lifted) !important;
+    }
+    dialog::part(dialog-button):not(:disabled):active {
+      background-image: none !important;
+      box-shadow: var(--lm-pressed) !important;
+    }
+    /* Firefox's user sheet also matches the XUL button INSIDE the dialog
+       shadow root. A dialog ancestor selector cannot cross that boundary.
+       Let common-shared.css keep the native fill, label and default role. */
+    button[part~="dialog-button"][dlgtype]:not([disabled], :disabled) {
+      transition: var(--lm-action-transition) !important;
+    }
+    button[part~="dialog-button"][dlgtype]:not([disabled], :disabled, :active):hover {
+      box-shadow: var(--lm-lifted) !important;
+    }
+    button[part~="dialog-button"][dlgtype]:not([disabled], :disabled):active {
+      box-shadow: var(--lm-pressed) !important;
+    }
+
+    /* Only text actions; leave toolbar icons, menu rows, destructive
+       buttons and disabled controls alone. A split button has two faces. */
+    :is(panel, dialog, #feature-callout) :is(
+      moz-button[type="primary"], moz-button[type="default"],
+      .panel-footer moz-button:not([type]), .translations-panel-button-group moz-button:not([type]),
+      button[dlgtype], .footer-button, .panel-button,
+      #editBookmarkPanelDoneButton, #editBookmarkPanelRemoveButton,
+      #full-page-translations-panel-translate, #full-page-translations-panel-cancel,
+      .popup-notification-primary-button, .popup-notification-secondary-button,
+      .action-buttons :is(.primary, .secondary)
+    ):not([disabled], :disabled, [aria-disabled="true"], [type~="destructive"], .danger-button):where(
+      :not(#editBMPanel_foldersExpander, #editBMPanel_tagsSelectorExpander)
+    ) {
+      --lm-fill: var(--lm-secondary);
+      --lm-hover: var(--lm-secondary-hover);
+      --lm-active: var(--lm-secondary-active);
+      --lm-edge: var(--lm-secondary-edge);
+      --lm-hover-edge: var(--lm-bevel-hover);
+      --lm-active-edge: var(--lm-bevel-active);
+      &:is([type="primary"], [type="submit"], [default="true"], [dlgtype="accept"], .primary,
+           .popup-notification-primary-button, #editBookmarkPanelDoneButton, #full-page-translations-panel-translate) {
+        --lm-fill: var(--lm-primary);
+        --lm-hover: var(--lm-primary-hover);
+        --lm-active: var(--lm-primary-active);
+        --lm-edge: var(--lm-primary-edge);
+        --lm-hover-edge: var(--lm-accent-hover);
+        --lm-active-edge: var(--lm-accent-active);
+      }
+      /* Only the exported span is the visible face of a moz-button. */
+      &:is(moz-button) {
+        background: transparent !important;
+        border-color: transparent !important;
+        box-shadow: none !important;
+      }
+      /* This shadow follows the rendered button, not the host rectangle.
+         It also works where user sheets cannot decorate the shadow part. */
+      &:is(moz-button):not([type~="split"]) {
+        transition: filter var(--lm-action-time) ease !important;
+      }
+      &:is(moz-button):not([type~="split"], :active):hover {
+        filter: drop-shadow(0 5px 6.5px var(--lm-cast)) !important;
+      }
+      &:not(moz-button), &::part(button), &::part(chevron-button) {
+        color-scheme: var(--lm-action-scheme) !important;
+        color: var(--lm-ink) !important;
+        background: var(--lm-glass) var(--lm-fill) padding-box !important;
+        border: 1px solid var(--lm-edge) !important;
+        box-shadow: var(--lm-raised) !important;
+        transition: var(--lm-action-transition) !important;
+      }
+      &:not(moz-button), &:not([type~="split"])::part(button) { border-radius: 8px !important; }
+      &::part(moz-button-label), &:not(moz-button) > .button-box > .button-text {
+        color-scheme: var(--lm-action-scheme) !important;
+        color: var(--lm-ink) !important;
+        -webkit-text-fill-color: currentColor !important;
+      }
+      &:not(moz-button):hover, &:not([type~="split"]):hover::part(button),
+      &::part(button):hover, &::part(chevron-button):hover {
+        background: var(--lm-glass-hover) var(--lm-hover) padding-box !important;
+        border-color: var(--lm-hover-edge) !important;
+        box-shadow: var(--lm-lifted) !important;
+      }
+      /* The host already casts the outer shadow; don't draw it twice. */
+      &:is(moz-button):not([type~="split"], :active):hover::part(button) {
+        box-shadow: inset 0 1px 0 var(--lm-hover-rim) !important;
+      }
+      &:not(moz-button):active, &:not([type~="split"]):active::part(button),
+      &::part(button):active, &::part(chevron-button):active {
+        background: var(--lm-active) padding-box !important;
+        border-color: var(--lm-active-edge) !important;
+        box-shadow: var(--lm-pressed) !important;
+      }
+    }
   }
 }
 
@@ -1610,19 +2105,25 @@
   :root {
     --uc-action-scheme: light dark;
     --uc-confirm-text: light-dark(rgb(29, 24, 39), rgb(249, 246, 255));
-    --uc-confirm-top: light-dark(rgb(255 255 255 / 68%), rgb(225 209 255 / 22%));
-    /* Use the bookmark Save button's lavender as the confirmation accent. */
-    --uc-confirm-fill: light-dark(rgb(190, 153, 230), rgb(82, 62, 113));
-    --uc-confirm-hover: light-dark(rgb(218, 188, 248), rgb(102, 79, 139));
-    --uc-confirm-pressed: light-dark(rgb(175, 133, 220), rgb(66, 48, 97));
-    --uc-secondary-fill: light-dark(rgb(244, 244, 247), rgb(49, 48, 56));
-    --uc-secondary-hover: light-dark(rgb(237, 220, 254), rgb(82, 65, 111));
-    --uc-secondary-pressed: light-dark(rgb(216, 191, 244), rgb(65, 51, 91));
+    --uc-confirm-top: light-dark(rgb(255 255 255 / 68%), rgb(232 240 248 / 20%));
+    /* Keep the original blue confirmation accent outside Nova. */
+    --uc-confirm-light-fill: #be99e6;
+    --uc-confirm-light-hover: #dabcf8;
+    --uc-confirm-light-pressed: #af85dc;
+    --uc-legacy-confirm-light-fill: #6bcff9;
+    --uc-legacy-confirm-light-hover: #89dcfc;
+    --uc-legacy-confirm-light-pressed: #53bbe8;
+    --uc-confirm-fill: light-dark(var(--uc-legacy-confirm-light-fill), #29475d);
+    --uc-confirm-hover: light-dark(var(--uc-legacy-confirm-light-hover), #355975);
+    --uc-confirm-pressed: light-dark(var(--uc-legacy-confirm-light-pressed), #21394d);
+    --uc-secondary-fill: light-dark(#f4f5f7, #31343b);
+    --uc-secondary-hover: light-dark(#e8ecf1, #414650);
+    --uc-secondary-pressed: light-dark(#dbe2eb, #282d35);
     --uc-confirm-edge: light-dark(rgb(38 33 49 / 21%), rgb(255 255 255 / 22%));
     --uc-confirm-hover-edge: var(--uc-confirm-edge);
     --uc-confirm-focus: light-dark(rgb(62, 54, 74), rgb(219, 211, 231));
     --uc-confirm-sheen: light-dark(rgb(255 255 255 / 90%), rgb(255 255 255 / 26%));
-    --uc-confirm-lower-rim: light-dark(rgb(52 34 75 / 13%), rgb(9 5 16 / 25%));
+    --uc-confirm-lower-rim: light-dark(rgb(33 47 62 / 13%), rgb(7 12 19 / 25%));
     --uc-confirm-shade: light-dark(rgb(45 36 62 / 22%), rgb(0 0 0 / 42%));
     --uc-confirm-glass: linear-gradient(180deg, var(--uc-confirm-top), transparent 56%, var(--uc-confirm-lower-rim));
     --uc-confirm-raised: inset 0 1px 0 var(--uc-confirm-sheen),
@@ -1630,6 +2131,18 @@
     --uc-confirm-raised-hover: inset 0 1px 0 var(--uc-confirm-sheen),
       inset 0 -1px 1px var(--uc-confirm-lower-rim), 0 3px 6px var(--uc-confirm-shade);
     --uc-confirm-inset: inset 0 2px 3px var(--uc-confirm-shade);
+  }
+  @media -moz-pref("browser.nova.enabled") {
+    :root {
+      --uc-confirm-top: light-dark(rgb(255 255 255 / 68%), rgb(225 209 255 / 22%));
+      --uc-confirm-fill: light-dark(var(--uc-confirm-light-fill), #523e71);
+      --uc-confirm-hover: light-dark(var(--uc-confirm-light-hover), #664f8b);
+      --uc-confirm-pressed: light-dark(var(--uc-confirm-light-pressed), #423061);
+      --uc-secondary-fill: light-dark(#f4f4f7, #313038);
+      --uc-secondary-hover: light-dark(#eddcfe, #52416f);
+      --uc-secondary-pressed: light-dark(#d8bff4, #41335b);
+      --uc-confirm-lower-rim: light-dark(rgb(52 34 75 / 13%), rgb(9 5 16 / 25%));
+    }
   }
   @media (-moz-pref("browser.theme.toolbar-theme", 1)) {
     :root { --uc-action-scheme: light; }
@@ -1748,6 +2261,59 @@
         outline-offset: 2px !important;
       }
 
+    }
+  }
+}
+
+/* Nova sidebar panels: the cyan focus, checkbox and help-link accents become
+   Nova violet. Element rules carry no :root prefix so they also reach inputs
+   and links inside moz-checkbox / moz-box-link shadow trees. Outside Nova the original cyan rules above stay in effect. */
+@-moz-document url("chrome://browser/content/sidebar/sidebar-customize.html"),
+               url("chrome://browser/content/sidebar/sidebar-bookmarks.html"),
+               url("chrome://browser/content/sidebar/sidebar-history.html"),
+               url("chrome://browser/content/sidebar/sidebar-syncedtabs.html"),
+               url("chrome://browser/content/syncedtabs/sidebar.xhtml"),
+               url("chrome://browser/content/genai/chat.html") {
+  @media (-moz-pref("browser.nova.enabled")) and (forced-colors: none) {
+    :root:root {
+      --uc-nova-panel-accent: light-dark(rgb(121, 84, 191), rgb(150, 116, 222));
+      --uc-nova-panel-focus: light-dark(rgba(121, 84, 191, 0.72), rgba(199, 169, 255, 0.72));
+      --uc-nova-panel-focus-ring: light-dark(rgba(121, 84, 191, 0.28), rgba(199, 169, 255, 0.28));
+      --uc-nova-panel-link: light-dark(#634294, #c7a9ff);
+      --uc-nova-panel-link-hover: light-dark(#4f3279, #dcc8ff);
+      --focus-outline-color: var(--uc-nova-panel-focus) !important;
+      --color-accent-primary: var(--uc-nova-panel-accent) !important;
+    }
+    input[type="checkbox"][type="checkbox"] {
+      accent-color: var(--uc-nova-panel-accent) !important;
+    }
+    #search-box#search-box:focus-within,
+    #viewButton#viewButton:focus-visible,
+    #viewButton#viewButton[open] {
+      border-color: var(--uc-nova-panel-focus) !important;
+      box-shadow: 0 0 0 1px var(--uc-nova-panel-focus-ring) !important;
+    }
+    :is(input[type="text"], input[type="search"], select, moz-input-search):focus-visible {
+      border-color: var(--uc-nova-panel-focus) !important;
+      outline: 1px solid var(--uc-nova-panel-focus-ring) !important;
+    }
+    #multi-stage-message-root#multi-stage-message-root label:has(.selected) {
+      border-color: var(--uc-nova-panel-focus) !important;
+    }
+  }
+}
+
+/* Help/settings links only, as in the cyan rule above. */
+@-moz-document url("chrome://browser/content/sidebar/sidebar-customize.html"),
+               url("chrome://browser/content/genai/chat.html") {
+  @media (-moz-pref("browser.nova.enabled")) and (forced-colors: none) {
+    :root:root {
+      --link-color: var(--uc-nova-panel-link) !important;
+      --link-color-hover: var(--uc-nova-panel-link-hover) !important;
+      --link-color-visited: var(--uc-nova-panel-link) !important;
+    }
+    :is(a, a:visited, [is="text-link"]) {
+      color: var(--link-color) !important;
     }
   }
 }
