@@ -1,13 +1,13 @@
 <div align="center">
-<img width="500" height="333" alt="index" src="https://github.com/user-attachments/assets/68c90e88-03c6-4d31-a0c2-4dde1501ba78" />
+<img width="960" height="540" alt="liquid-mica-promo-loop" src="https://github.com/user-attachments/assets/116c8870-dcfd-4b97-b9b9-9d09030cfe18" />
   <div id="user-content-toc">
     <ul align="center" style="list-style: none; padding: 0; margin: 0;">
       <summary>
         <h1>Liquid Mica</h1>
       </summary>
-      <img src="https://img.shields.io/badge/Firefox-161.0-FF7139?style=flat&logo=firefoxbrowser&logoColor=white"/>
+      <img src="https://img.shields.io/badge/Firefox-162.0-FF7139?style=flat&logo=firefoxbrowser&logoColor=white"/>
       <img src="https://img.shields.io/badge/Firefox Developer Edition-162.0b3-0093EE?style=flat&logo=firefoxbrowser&logoColor=white"/>
-      <img src="https://img.shields.io/badge/Floorp-12.21.3@161.0-5309E8?style=flat&logo=floorp&logoColor=white"/>
+      <img src="https://img.shields.io/badge/Floorp-12.21.5@162.0-5309E8?style=flat&logo=floorp&logoColor=white"/>
     </ul>
     
    </div>
@@ -19,21 +19,9 @@ MacOS의 리퀴드 글래스 느낌을 Windows의 Mica와 혼합한 FireFox user
 </div>
 
 ## 개요
-이 테마는 기존의 밋밋한 FireFox 창에서 벗어나 MacOS의 리퀴드 글래스 느낌을 주면 어떨까 하여 ChatGPT(codex) 바이브 코딩으로 제작한 테마입니다(+Gemini와 Claude 도움도 받음).
+이 테마는 호불호가 많은 Nova 디자인이나 밋밋했던 Proton 디자인 에서 벗어나 MacOS의 리퀴드 글래스 느낌과 Windows의 Mica 블러와 조합하면 어떨까 하여 ChatGPT(codex) 바이브 코딩으로 제작한 테마입니다(+Gemini와 Claude 도움도 받음).
 
-메뉴창, 메시지 상자, 알림 팝업 등 최대한 스타일에 맞게 수정되었으며, 밋밋한 메뉴창에 일부 아이콘을 추가하고 세로 탭에서도 테마가 유연하게 적용되도록 만들었습니다.
-
-**본 테마는 다가올 Firefox 162에서 강제되는 Nova 디자인에도 대응합니다.**
-
-## 미리보기
-<details>
-  <summary>펼쳐서 미리보기</summary>
-  <img width="100%" alt="1" src="https://github.com/user-attachments/assets/a843df25-fc12-4164-ac81-bec0c87c7804" />
-  <img width="100%" alt="2" src="https://github.com/user-attachments/assets/b6ad72f8-6cba-4034-9259-98e6a09e0b6b" />
-  <img width="100%" alt="3" src="https://github.com/user-attachments/assets/00dc6a1d-3c03-4638-9b88-5654fc79b7fb" />
-  <img width="100%" alt="4" src="https://github.com/user-attachments/assets/66f22a22-51f2-4c77-94c9-0d8c69b4ac18" />
-  <img width="100%" alt="5" src="https://github.com/user-attachments/assets/464ee584-a0f5-405f-a4fa-a3fd2d9cbe2d" />
-</details>
+메뉴창, 메시지 상자, 알림 팝업 등 최대한 스타일에 맞게 수정되었으며, 밋밋한 메뉴창에 아이콘을 추가하고 세로 탭에서도 테마가 유연하게 적용되도록 만들었습니다.
 
 ## 설치 방법
 > [!WARNING]
