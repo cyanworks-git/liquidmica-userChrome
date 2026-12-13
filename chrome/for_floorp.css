@@ -323,6 +323,153 @@
         none !important;
 }
 
+/* Floorp's built-in Downloads sidebar loads about:downloads, not the
+   Library or the direct chrome:// document styled by the shared sheets. */
+@-moz-document url("about:downloads") {
+  @media (-moz-pref("floorp.panelSidebar.enabled")) and (forced-colors: none) {
+    #contentAreaDownloadsView:root {
+      color-scheme: light dark !important;
+      --fp-download-ink: light-dark(#202a37, #eef1f6);
+      --fp-download-muted: light-dark(#526171, #b5beca);
+      --fp-download-edge: light-dark(rgb(39 57 79 / 18%), rgb(255 255 255 / 15%));
+      --fp-download-hover: light-dark(rgb(255 255 255 / 56%), rgb(255 255 255 / 9%));
+      --fp-download-selected: light-dark(rgb(255 255 255 / 81%), rgb(255 255 255 / 17%));
+      --fp-download-sheen: light-dark(rgb(255 255 255 / 74%), rgb(255 255 255 / 10%));
+      --fp-download-action-hover: light-dark(rgb(42 68 99 / 12%), rgb(255 255 255 / 16%));
+      --fp-download-action-pressed: light-dark(rgb(42 68 99 / 20%), rgb(255 255 255 / 23%));
+      --fp-download-focus: light-dark(#416b99, #aac4e6);
+      box-sizing: border-box !important;
+      padding: 8px 10px !important;
+      color: var(--fp-download-ink) !important;
+      background: transparent !important;
+    }
+
+    @media (-moz-pref("browser.theme.toolbar-theme", 1)) {
+      #contentAreaDownloadsView:root { color-scheme: light !important; }
+    }
+
+    @media (-moz-pref("browser.theme.toolbar-theme", 0)) {
+      #contentAreaDownloadsView:root { color-scheme: dark !important; }
+    }
+
+    #contentAreaDownloadsView #downloadsListBox {
+      appearance: none !important;
+      margin: 0 !important;
+      padding: 2px !important;
+      border: 0 !important;
+      outline: none !important;
+      box-shadow: none !important;
+      color: inherit !important;
+      background: transparent !important;
+      scrollbar-color: var(--fp-download-edge) transparent !important;
+    }
+
+    #contentAreaDownloadsView #downloadsListBox > richlistitem {
+      appearance: none !important;
+      min-block-size: 52px !important;
+      margin: 1px 0 !important;
+      color: var(--fp-download-ink) !important;
+      background: transparent !important;
+      border: 1px solid transparent !important;
+      border-radius: 8px !important;
+      outline: none !important;
+      box-shadow: none !important;
+    }
+
+    #contentAreaDownloadsView #downloadsListBox > richlistitem:not([selected], [disabled]):hover {
+      background: var(--fp-download-hover) !important;
+      border-color: var(--fp-download-edge) !important;
+      box-shadow: inset 0 1px 0 var(--fp-download-sheen) !important;
+    }
+
+    #contentAreaDownloadsView #downloadsListBox > richlistitem[selected],
+    #contentAreaDownloadsView #downloadsListBox:focus > richlistitem[selected] {
+      /* The native Windows bevel applies only to a focused selected item. */
+      background: var(--fp-download-selected) !important;
+      border-color: var(--fp-download-edge) !important;
+      box-shadow: inset 0 1px 0 var(--fp-download-sheen) !important;
+      outline: none !important;
+    }
+
+    #contentAreaDownloadsView #downloadsListBox:focus-visible > richlistitem[current] {
+      /* Keep keyboard focus on the current item, not on the whole list. */
+      outline: 1px solid var(--fp-download-focus) !important;
+      outline-offset: -2px !important;
+    }
+
+    #contentAreaDownloadsView .downloadTypeIcon {
+      inline-size: 24px !important;
+      block-size: 24px !important;
+      margin: 0 9px !important;
+    }
+
+    #contentAreaDownloadsView .downloadDetails {
+      color: var(--fp-download-muted) !important;
+      opacity: 1 !important;
+    }
+
+    #contentAreaDownloadsView #downloadsListEmptyDescription {
+      color: var(--fp-download-muted) !important;
+    }
+
+    #contentAreaDownloadsView .downloadButton {
+      color: inherit !important;
+      margin-inline-end: 4px !important;
+      padding-inline: 3px !important;
+      background: transparent !important;
+      box-shadow: none !important;
+    }
+
+    #contentAreaDownloadsView .downloadButton > .button-box {
+      padding: 6px !important;
+      border-radius: 7px !important;
+    }
+
+    #contentAreaDownloadsView .downloadButton:not([disabled]):hover > .button-box {
+      background: var(--fp-download-action-hover) !important;
+      box-shadow: inset 0 1px 0 var(--fp-download-sheen) !important;
+    }
+
+    #contentAreaDownloadsView .downloadButton:not([disabled]):hover:active > .button-box {
+      background: var(--fp-download-action-pressed) !important;
+      box-shadow: none !important;
+    }
+
+    /* Use the shared menu colors and state rules; match the browser's
+       native popup clipping and add the same icon gutter as its menus. */
+    #contentAreaDownloadsView #downloadsContextMenu {
+      overflow: clip !important;
+      clip-path: inset(0 round var(--uc-context-native-radius, 10px)) !important;
+    }
+
+    #contentAreaDownloadsView #downloadsContextMenu > menuitem:not([type="checkbox"], [type="radio"]) {
+      padding-inline-start: 30px !important;
+      background-image: var(--lm-menu-item-icon, none) !important;
+      background-position: 8px center !important;
+      background-repeat: no-repeat !important;
+      background-size: 16px 16px !important;
+      -moz-context-properties: fill, fill-opacity !important;
+      fill: currentColor !important;
+      fill-opacity: 1 !important;
+
+      &:dir(rtl) {
+        background-position: calc(100% - 8px) center !important;
+      }
+
+      &.downloadCopyLocationMenuItem { --lm-menu-item-icon: url("menu-icons/link.svg"); }
+      &.downloadRemoveFromHistoryMenuItem { --lm-menu-item-icon: url("menu-icons/history.svg"); }
+      &[command="downloadsCmd_clearDownloads"] { --lm-menu-item-icon: url("menu-icons/broom.svg"); }
+      &.downloadDeleteFileMenuItem { --lm-menu-item-icon: url("menu-icons/bin.svg"); }
+      &.downloadShowMenuItem { --lm-menu-item-icon: url("menu-icons/folder-open.svg"); }
+      &.downloadOpenReferrerMenuItem { --lm-menu-item-icon: url("menu-icons/square-arrow-out-up-right.svg"); }
+      &.downloadUseSystemDefaultMenuItem { --lm-menu-item-icon: url("menu-icons/app-window.svg"); }
+      &.downloadPauseMenuItem { --lm-menu-item-icon: url("menu-icons/pause.svg"); }
+      &.downloadResumeMenuItem { --lm-menu-item-icon: url("menu-icons/play.svg"); }
+      &.downloadUnblockMenuItem { --lm-menu-item-icon: url("menu-icons/shield.svg"); }
+    }
+  }
+}
+
 /* =========================================================
    FLOORP WORKSPACE BUTTON — EXACT CENTERING
    ========================================================= */
@@ -1845,9 +1992,11 @@ menupopup:not(.in-menulist)
 }
 
 @supports (left: anchor(right)) {
+/* Expand-on-hover already has a native collapsed launcher and its own
+   in-flow widening in userChrome.css. Do not slide that launcher offscreen. */
 @media (-moz-pref("floorp.zenmode.enabled")),
        ((-moz-pref("sidebar.revamp")) and (-moz-pref("sidebar.verticalTabs")) and
-        ((-moz-pref("sidebar.visibility", "expand-on-hover")) or (-moz-pref("sidebar.visibility", "hide-sidebar")))) {
+        (-moz-pref("sidebar.visibility", "hide-sidebar"))) {
   :root:not([inDOMFullscreen]):where([zenmode], :not(:has(#panel-sidebar-select-box, #panel-sidebar-box))) #browser {
     --fp-zen-side-duration: 320ms;
     /* Cross the hidden part early, then ease through the visible part.
@@ -1885,8 +2034,7 @@ menupopup:not(.in-menulist)
     --fp-zen-floorp-panel-bridge-right: auto;
     --fp-zen-outer-firefox-anchor: --fp-zen-firefox-launcher;
 
-    /* On hover, change the paint after the slide; on leave, drop the
-       blur at the end of the grace period, before the return slide. */
+    /* Skip live glass while the docks are completely offscreen. */
     :where(:root[zenmode]) & {
       --fp-zen-side-duration: 190ms;
       --fp-zen-panel-entry-ease: cubic-bezier(.25, 0, .30, 1);
@@ -2214,6 +2362,30 @@ menupopup:not(.in-menulist)
         width: var(--fp-zen-dock-gap) !important;
         pointer-events: var(--fp-zen-floorp-events, none) !important;
       }
+
+      @supports (backdrop-filter: blur(1px)) {
+        @media (forced-colors: none) {
+          /* Like the Firefox panel, sample the page from the panel frame,
+             and slide the glass and its content as one surface. */
+          --fp-zen-rendered-glass: var(--fp-zen-dock-glass-gate, var(--fp-zen-sidebar-filter));
+          --fp-zen-panel-background: var(--fp-zen-sidebar-tint);
+          --fp-zen-panel-filter: var(--fp-zen-rendered-glass);
+          --fp-zen-panel-box-shadow: var(--fp-zen-panel-shadow);
+          background: var(--fp-zen-panel-background) !important;
+          backdrop-filter: var(--fp-zen-panel-filter) !important;
+          box-shadow: var(--fp-zen-panel-box-shadow) !important;
+          translate: var(--fp-zen-dock-shift) !important;
+          transition: translate var(--fp-zen-side-duration) var(--fp-zen-dock-ease) var(--fp-zen-dock-dismiss-delay),
+                      --fp-zen-rendered-glass 0s var(--fp-zen-dock-glass-delay) allow-discrete,
+                      pointer-events 0s var(--fp-zen-dock-dismiss-delay) allow-discrete !important;
+
+          &::before { content: none !important; }
+          & > :not(panel, menupopup, tooltip, #panel-sidebar-float) {
+            translate: none !important;
+            transition: none !important;
+          }
+        }
+      }
     }
 
     & > :is(#panel-sidebar-select-box, #panel-sidebar-box) {
@@ -2222,24 +2394,22 @@ menupopup:not(.in-menulist)
       --fp-zen-dock-dismiss-delay: var(--fp-zen-floorp-dismiss-delay);
       --fp-zen-dock-glass-gate: var(--fp-zen-floorp-glass-gate);
       --fp-zen-dock-glass-fill: var(--fp-zen-floorp-glass-fill);
-      --fp-zen-dock-glass-delay: var(--fp-zen-floorp-glass-delay, max(0ms, calc(var(--fp-zen-dock-dismiss-delay) - 32ms)));
+      --fp-zen-dock-glass-delay: var(--fp-zen-floorp-glass-delay, calc(var(--fp-zen-dock-dismiss-delay) + var(--fp-zen-side-duration)));
       opacity: 1 !important;
       pointer-events: var(--fp-zen-floorp-events, none) !important;
       transition: pointer-events 0s var(--fp-zen-dock-dismiss-delay) allow-discrete !important;
     }
 
     :root[zenmode] & > #panel-sidebar-box[data-floating="true"] {
-      /* The floating controller already owns top/left. Ignore Zen's native
-         docked-panel margin so it can't move this panel a second time. */
+      /* An open popup follows Floorp's own position and close controls.
+         Let the dock retract independently instead of sliding the popup offscreen. */
       margin-inline-start: 0 !important;
-      --fp-zen-rendered-glass: var(--fp-zen-dock-glass-gate, var(--fp-zen-sidebar-filter));
       background: var(--fp-zen-sidebar-tint) !important;
-      backdrop-filter: var(--fp-zen-rendered-glass) !important;
+      backdrop-filter: var(--fp-zen-sidebar-filter) !important;
       box-shadow: var(--fp-zen-panel-shadow) !important;
-      translate: var(--fp-zen-dock-shift) !important;
-      transition: translate var(--fp-zen-side-duration) var(--fp-zen-dock-ease) var(--fp-zen-dock-dismiss-delay),
-                  --fp-zen-rendered-glass 0s var(--fp-zen-dock-glass-delay) allow-discrete,
-                  pointer-events 0s var(--fp-zen-dock-dismiss-delay) allow-discrete !important;
+      translate: none !important;
+      pointer-events: auto !important;
+      transition: none !important;
     }
 
     & > #sidebar-launcher-splitter,
@@ -2268,7 +2438,7 @@ menupopup:not(.in-menulist)
       --fp-zen-floorp-ease: var(--fp-zen-side-open-ease);
       --fp-zen-floorp-glass-gate: initial;
       --fp-zen-floorp-glass-fill: initial;
-      --fp-zen-floorp-glass-delay: var(--fp-zen-side-duration);
+      --fp-zen-floorp-glass-delay: 0ms;
       --fp-zen-floorp-dismiss-delay: 0ms;
       --fp-zen-floorp-events: auto;
       --fp-zen-floorp-rail-overflow: hidden auto;
@@ -2295,7 +2465,7 @@ menupopup:not(.in-menulist)
       --fp-zen-floorp-ease: var(--fp-zen-firefox-ease);
       --fp-zen-floorp-glass-gate: var(--fp-zen-firefox-glass-gate);
       --fp-zen-floorp-glass-fill: var(--fp-zen-firefox-glass-fill);
-      --fp-zen-floorp-glass-delay: var(--fp-zen-firefox-glass-delay);
+      --fp-zen-floorp-glass-delay: var(--fp-zen-tabs-open-glass-delay);
       --fp-zen-floorp-dismiss-delay: var(--fp-zen-firefox-dismiss-delay);
       --fp-zen-floorp-events: var(--fp-zen-firefox-panel-events, none);
 
@@ -2449,17 +2619,6 @@ menupopup:not(.in-menulist)
     }
   }
 
-  /* Keep Firefox's toolbar shortcut to pin the hover launcher open. */
-  @media (-moz-pref("sidebar.visibility", "expand-on-hover")) {
-    :root:not([zenmode], [sidebar-expand-on-hover], [inDOMFullscreen], :has(#panel-sidebar-select-box, #panel-sidebar-box))
-    #browser:has(> #sidebar-container[sidebar-launcher-expanded]:not([hidden])) {
-      --fp-zen-firefox-shift: none;
-      --fp-zen-firefox-ease: var(--fp-zen-side-open-ease);
-      --fp-zen-firefox-dismiss-delay: 0ms;
-      --fp-zen-firefox-panel-events: auto;
-    }
-  }
-
   :root:not([inDOMFullscreen]):where([zenmode], :not(:has(#panel-sidebar-select-box, #panel-sidebar-box))) #browser {
     & > #sidebar-box :is(.sidebar-browser-stack, #sidebar),
     :root[zenmode] & > #panel-sidebar-box #panel-sidebar-header {
@@ -2480,11 +2639,17 @@ menupopup:not(.in-menulist)
   /* The light palette also paints these elements from an important layer. */
   @layer liquidmica-light {
     :root[zenmode] #browser {
-      & > :is(#panel-sidebar-select-box, #panel-sidebar-box:not([data-floating="true"])),
+      & > #panel-sidebar-select-box,
       & > #panel-sidebar-box #panel-sidebar-header {
         background: transparent !important;
         backdrop-filter: none !important;
         box-shadow: none !important;
+      }
+
+      & > #panel-sidebar-box:not([data-floating="true"]) {
+        background: var(--fp-zen-panel-background, transparent) !important;
+        backdrop-filter: var(--fp-zen-panel-filter, none) !important;
+        box-shadow: var(--fp-zen-panel-box-shadow, none) !important;
       }
 
       & > #panel-sidebar-box[data-floating="true"] {
@@ -2531,7 +2696,7 @@ menupopup:not(.in-menulist)
   --fp-zen-floorp-ease: var(--fp-zen-side-open-ease);
   --fp-zen-floorp-glass-gate: initial;
   --fp-zen-floorp-glass-fill: initial;
-  --fp-zen-floorp-glass-delay: var(--fp-zen-side-duration);
+  --fp-zen-floorp-glass-delay: 0ms;
   --fp-zen-floorp-dismiss-delay: 0ms;
   --fp-zen-floorp-events: auto;
   --fp-zen-floorp-rail-overflow: hidden auto;

@@ -6,19 +6,35 @@
     :root {
       --lm-menu-scheme: light;
       --lm-menu-shell: light-dark(rgba(252,253,255,.74), rgba(8,10,13,.46));
+      --lm-context-glass-tint: light-dark(rgb(252 253 255 / 64%), rgb(8 10 13 / 34%));
+      --lm-native-context-tint: var(--lm-menu-shell);
       --lm-menu-edge: light-dark(rgb(39 57 79 / 22%), rgb(255 255 255 / 13%));
       --lm-menu-ink: light-dark(#202a37, #f2f0f8);
       --lm-menu-muted: light-dark(#53606e, #c1c4cc);
       --lm-menu-rule: light-dark(rgb(39 57 79 / 19%), rgb(255 255 255 / 16%));
       --lm-menu-hover: light-dark(rgb(255 255 255 / 72%), rgb(255 255 255 / 13%));
+      --lm-menu-hover-edge: light-dark(transparent, rgb(255 255 255 / 8%));
+      --lm-menu-light-hover-filter: blur(10px) saturate(132%) brightness(108%);
+      --lm-menu-hover-filter: var(--lm-menu-light-hover-filter);
       --lm-menu-pressed: light-dark(rgb(236 238 242 / 80%), rgb(255 255 255 / 19%));
       --lm-menu-shadow: 0 2px 7px light-dark(rgb(26 35 49 / 12%), rgb(0 0 0 / 24%));
     }
-    @media (-moz-pref("browser.theme.toolbar-theme", 0)), (prefers-color-scheme: dark) and (not (-moz-pref("browser.theme.toolbar-theme", 1))) {
-      :root { --lm-menu-scheme: dark; }
+    /* XUL popups live in a separate window, so their blur comes from the
+       Windows backdrop, not from CSS sampling the browser window. */
+    @media (-moz-windows-mica-popups) {
+      :root { --lm-native-context-tint: var(--lm-context-glass-tint); }
     }
-    :root[lwt-popup="light"] { --lm-menu-scheme: light; }
-    :root:is([lwt-popup="dark"], [lwt-default-theme-in-dark-mode="true"]) { --lm-menu-scheme: dark; }
+    @media (-moz-pref("browser.theme.toolbar-theme", 0)), (prefers-color-scheme: dark) and (not (-moz-pref("browser.theme.toolbar-theme", 1))) {
+      :root { --lm-menu-scheme: dark; --lm-menu-hover-filter: none; }
+    }
+    :root[lwt-popup="light"] {
+      --lm-menu-scheme: light;
+      --lm-menu-hover-filter: var(--lm-menu-light-hover-filter);
+    }
+    :root:is([lwt-popup="dark"], [lwt-default-theme-in-dark-mode="true"]) {
+      --lm-menu-scheme: dark;
+      --lm-menu-hover-filter: none;
+    }
 
     /* Match context roots, not every menupopup: a language picker or a
        bookmark folder with context="placesContext" isn't a context menu.
@@ -51,12 +67,15 @@
       & menupopup, &:where(menupopup) {
         appearance: auto !important;
         -moz-default-appearance: menupopup !important;
-        background: var(--lm-menu-shell) !important;
+        background: var(--lm-native-context-tint) !important;
         border: 1px solid var(--lm-menu-edge) !important;
         border-radius: 10px !important;
         box-shadow: none !important;
         --panel-background: transparent !important;
+        --panel-background-color: transparent !important;
         --panel-border-color: transparent !important;
+        --arrowpanel-background: transparent !important;
+        --arrowpanel-border-color: transparent !important;
       }
       :is(&, & menupopup)::part(content), .menupopup-arrowscrollbox {
         background: transparent !important;
@@ -65,7 +84,7 @@
       }
       /* HTML popovers do not have a native Windows backdrop. */
       &:where(.context-menu, panel-list:not([inxulpanel])), & panel-list:not([inxulpanel]) {
-        background: var(--lm-menu-shell) !important;
+        background: var(--lm-context-glass-tint) !important;
         backdrop-filter: blur(20px) saturate(115%) !important;
         border: 1px solid var(--lm-menu-edge) !important;
         border-radius: 10px !important;
@@ -85,8 +104,10 @@
         transition: none !important;
         &:not([disabled], [aria-disabled="true"], .disabled):is(:hover, :focus-visible, [_moz-menuactive="true"], [open="true"]) {
           background-color: var(--lm-menu-hover) !important;
-          background-image: none !important;
+          background-image: var(--lm-menu-item-icon, none) !important;
+          border-color: var(--lm-menu-hover-edge) !important;
           box-shadow: var(--lm-menu-shadow) !important;
+          backdrop-filter: var(--lm-menu-hover-filter) !important;
         }
         &:not([disabled], [aria-disabled="true"], .disabled):active {
           background-color: var(--lm-menu-pressed) !important;
@@ -1426,12 +1447,6 @@
             color: var(--uc-sidebar-panel-text) !important;
         }
 
-        #multi-stage-message-root :is(.screen, .optin-wrapper) {
-            color: var(--uc-sidebar-panel-text) !important;
-            background: rgba(255, 255, 255, 0.48) !important;
-            border-color: var(--uc-sidebar-panel-border) !important;
-            box-shadow: 0 10px 28px rgba(26, 39, 54, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.82) !important;
-        }
     }
 }
 
@@ -1541,8 +1556,7 @@
         --button-border-color-primary-hover: rgba(39, 57, 79, 0.24) !important;
         --button-border-color-primary-active: rgba(31, 83, 144, 0.40) !important;
       }
-      :is(button, .button):not(#main-button, #chevron-button):not([disabled]):hover,
-      #multi-stage-message-root label:hover {
+      :is(button, .button):not(#main-button, #chevron-button):not([disabled]):hover {
         border-color: rgba(39, 57, 79, 0.24) !important;
         box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.86), 0 2px 8px rgba(26, 42, 64, 0.10) !important;
       }
@@ -2314,6 +2328,82 @@
     }
     :is(a, a:visited, [is="text-link"]) {
       color: var(--link-color) !important;
+    }
+  }
+}
+
+/* Keep this light-only onboarding override unlayered, alongside the
+   shared sidebar user-sheet defaults it overrides. */
+@-moz-document url("chrome://browser/content/genai/chat.html") {
+  @media (forced-colors: none) and (-moz-pref("browser.theme.toolbar-theme", 1)),
+         (forced-colors: none) and (prefers-color-scheme: light) and (not (-moz-pref("browser.theme.toolbar-theme", 0))) {
+    #multi-stage-message-root {
+      --uc-chat-ink: #202a37;
+      --uc-chat-edge: rgb(39 57 79 / 17%);
+      --uc-chat-hover: #e9edf2;
+      --uc-chat-pressed: #dfe5ec;
+      --uc-chat-accent: #2c648d;
+      --uc-chat-selected: #e1eef9;
+      --uc-chat-selected-hover: #d5e7f7;
+      --uc-chat-link: #006783;
+    }
+    @media (-moz-pref("browser.nova.enabled")) {
+      #multi-stage-message-root {
+        --uc-chat-accent: #7954bf;
+        --uc-chat-selected: #eee4fa;
+        --uc-chat-selected-hover: #e4d5f6;
+        --uc-chat-link: #634294;
+      }
+    }
+    #multi-stage-message-root :is(.screen, .optin-wrapper) {
+      color: var(--uc-chat-ink) !important;
+      background: rgb(248 250 253 / 96%) !important;
+      border-color: var(--uc-chat-edge) !important;
+      box-shadow: 0 8px 24px rgb(26 39 54 / 13%), inset 0 1px 0 rgb(255 255 255 / 85%) !important;
+    }
+    #multi-stage-message-root .screen:focus {
+      /* The card itself gets programmatic focus; mark interactive controls instead. */
+      outline: none !important;
+    }
+    #multi-stage-message-root .link-paragraph {
+      color: #4f5b6a !important;
+    }
+    #multi-stage-message-root :is(a, [is="text-link"]) {
+      color: var(--uc-chat-link) !important;
+      text-decoration-color: currentColor !important;
+    }
+    #multi-stage-message-root :is(label.select-item, button.primary, button.additional-cta) {
+      color: var(--uc-chat-ink) !important;
+      background: rgb(255 255 255 / 82%) !important;
+      border: 1px solid var(--uc-chat-edge) !important;
+      border-radius: 8px !important;
+      box-shadow: inset 0 1px 0 rgb(255 255 255 / 80%) !important;
+      transform: none !important;
+    }
+    #multi-stage-message-root label.select-item {
+      margin: 1.5px !important;
+      outline: none !important;
+    }
+    #multi-stage-message-root :is(label.select-item, button.primary, button.additional-cta):not(:disabled):hover {
+      background: var(--uc-chat-hover) !important;
+      border-color: var(--uc-chat-edge) !important;
+      box-shadow: inset 0 1px 0 rgb(255 255 255 / 75%), 0 1px 4px rgb(26 39 54 / 10%) !important;
+    }
+    #multi-stage-message-root :is(label.select-item, button.primary, button.additional-cta):not(:disabled):active {
+      background: var(--uc-chat-pressed) !important;
+      box-shadow: inset 0 1px 2px rgb(26 39 54 / 10%) !important;
+    }
+    #multi-stage-message-root label.select-item:has(.selected) {
+      background: var(--uc-chat-selected) !important;
+      border-color: var(--uc-chat-accent) !important;
+    }
+    #multi-stage-message-root label.select-item:has(.selected):hover {
+      background: var(--uc-chat-selected-hover) !important;
+    }
+    #multi-stage-message-root :is(label.select-item:is(:focus-visible, :has(input:focus-visible)),
+        button.primary:focus-visible, button.additional-cta:focus-visible) {
+      outline: 2px solid var(--uc-chat-accent) !important;
+      outline-offset: 1px !important;
     }
   }
 }

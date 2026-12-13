@@ -34,7 +34,7 @@
     #appMenu-popup,
     #customizationui-widget-panel
 )
-.subviewbutton:not(.subviewbutton-iconic, [checked="true"], [targetURI])
+.subviewbutton:not(.subviewbutton-iconic, [checked="true"], [targetURI], .all-tabs-secondary-button)
 > .toolbarbutton-icon {
     display: -moz-box !important;
 

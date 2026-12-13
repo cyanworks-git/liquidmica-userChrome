@@ -1,8 +1,8 @@
 /* Legacy translation paint has its own layer; Nova actions are shared via userContent. */
 @layer liquidmica-translation;
-/* Refresh the imported sidebar layout and its panel surfaces together. */
-@import url("for_floorp.css?rev=zen-panel-no-overlap");
-@import url("userContent.css?rev=sidebar-light-list-cards");
+/* Floorp-only chrome surfaces and built-in panel documents. */
+@import url("for_floorp.css?rev=zen-sidebar-glass");
+@import url("userContent.css?rev=context-menu-glass");
 @import url("menu_icons.css");
 
 /* Short, single divider between the two horizontal split tabs. */
@@ -369,6 +369,9 @@
         --panel-background-color: transparent !important;
         --arrowpanel-background: transparent !important;
         background: var(--uc-context-native-tint) !important;
+      }
+      menupopup {
+        background: var(--lm-native-context-tint, var(--uc-context-native-tint)) !important;
       }
       panel:has(.panel-arrowcontent) { background: transparent !important; }
       panel .panel-arrowcontent {
@@ -6985,6 +6988,17 @@ tooltip:-moz-native-anonymous :is(.tooltip-label, label, description),
         rgba(255, 255, 255, 0.11) !important;
 }
 
+/* Discover Extensions is a moz-button with its own shadow button face.
+   Don't paint a second surface on its .subviewbutton host. */
+@layer liquidmica-light {
+    #unified-extensions-view moz-button#unified-extensions-discover-extensions {
+        background: transparent !important;
+        border-color: transparent !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+    }
+}
+
 /* =====================================================================
    MAIN MENUBAR POPUPS — NATIVE MICA + LIQUID GLASS
    파일 / 편집 / 보기 / 기록 / 북마크 / 도구 / 도움말
@@ -10015,8 +10029,7 @@ notification-message[message-bar-type="infobar"]
   --button-hover-bgcolor: transparent !important;
   --button-active-bgcolor: transparent !important;
 
-  background: var(--uc-context-native-tint, rgba(8, 10, 13, 0.46)) !important;
-  background-color: var(--uc-context-native-tint, rgba(8, 10, 13, 0.46)) !important;
+  background: var(--lm-native-context-tint, var(--uc-context-native-tint, rgba(8, 10, 13, 0.46))) !important;
   background-image: none !important;
   border: 1px solid var(--uc-context-native-border, rgba(255, 255, 255, 0.11)) !important;
   border-radius: var(--uc-context-native-radius, 10px) !important;
@@ -11683,6 +11696,109 @@ tab-split-view-wrapper
       }
     }
   }
+
+  /* Firefox pauses hover detection during a resize. Keep the same icon
+     inset while it swaps the hover marker for the drag-active marker. */
+  :root:is([sidebar-expand-on-hover], [sidebar-launcher-drag-active]):not([zenmode])
+  #sidebar-container[sidebar-launcher-expanded]:not([sidebar-positionend])
+  #tabbrowser-tabs[orient="vertical"][expanded] {
+    --uc-hover-pin-start-inset: 13px;
+    & .tabbrowser-tab:not([pinned]) .tab-content {
+      padding-inline-start: 13px !important;
+    }
+    & :is(#vertical-tabs-newtab-button, #tabs-newtab-button) {
+      padding-inline-start: 10px !important;
+    }
+  }
+
+  /* Use the same one-column flow before and after the launcher widens.
+     The native transition can then reveal the titles without moving pins
+     into the center of a wider card or changing their row heights. */
+  :root:not([zenmode]) #sidebar-container #tabbrowser-tabs[orient="vertical"] {
+    & > #pinned-tabs-container:has(> .tabbrowser-tab[pinned]:not([hidden])) {
+      --uc-hover-pin-divider: light-dark(rgb(40 52 66 / 16%), rgb(255 255 255 / 15%));
+      --uc-hover-pin-spacing: 1;
+      padding-block-end: 2px !important;
+      background: linear-gradient(var(--uc-hover-pin-divider), var(--uc-hover-pin-divider))
+        center bottom / calc(100% - 16px) 1px no-repeat !important;
+    }
+
+    & > #pinned-tabs-container::part(items-wrapper) {
+      grid-template-columns: minmax(0, 1fr) !important;
+      grid-auto-rows: calc(var(--tab-min-height) + 2 * var(--uc-vertical-tab-row-margin, 1px)) !important;
+    }
+
+    /* Pins live in a separate list and otherwise miss the regular row
+       margins. Keep the visible gap the same in both launcher widths. */
+    & > #pinned-tabs-container > .tabbrowser-tab[pinned] {
+      margin-block: var(--uc-vertical-tab-row-margin, 1px) !important;
+    }
+
+    @media (forced-colors: none) {
+      /* Keep one selection surface, just like a regular tab. The pin rim
+         otherwise remains visible on top of that surface and its shadow. */
+      & > #pinned-tabs-container > .tabbrowser-tab[pinned] {
+        --uc-selected-tab-shadow-geometry: 0 2px 5px;
+        --uc-selected-tab-hover-shadow-geometry: 0 2px 6px;
+
+        &:is([selected], [visuallyselected], [visually-selected]) {
+          --uc-hover-pin-selected-fill: var(--uc-floating-tab-selected-fill, rgb(255 255 255 / 14%));
+
+          &:hover {
+            --uc-hover-pin-selected-fill: var(--uc-floating-tab-selected-hover-fill, rgb(255 255 255 / 13%));
+          }
+
+          & > .tab-stack > .tab-background {
+            background: var(--uc-hover-pin-selected-fill) !important;
+            backdrop-filter: none !important;
+          }
+        }
+
+        &:is([selected], [visuallyselected], [visually-selected], [multiselected]):not(:focus-visible)
+        > .tab-stack > .tab-background {
+          outline: none !important;
+        }
+      }
+    }
+
+    &[expanded] > #pinned-tabs-container {
+      --uc-expanded-vertical-pinned-height: var(--tab-min-height);
+      inline-size: 100% !important;
+      max-inline-size: 100% !important;
+      margin-inline-end: 0 !important;
+
+      & > .tabbrowser-tab[pinned] {
+        inline-size: calc(100% - 12px) !important;
+        margin-inline: 6px !important;
+      }
+      & > .tabbrowser-tab[pinned] .tab-content {
+        justify-content: start !important;
+        padding-inline: var(--uc-hover-pin-start-inset, 10px) 10px !important;
+        overflow: hidden !important;
+      }
+      & > .tabbrowser-tab[pinned] .tab-icon-stack {
+        margin-inline-end: var(--tab-icon-end-margin, 7.5px) !important;
+      }
+      & > .tabbrowser-tab[pinned] .tab-label-container {
+        display: flex !important;
+        flex: 1 !important;
+        min-inline-size: 0 !important;
+      }
+    }
+  }
+
+  /* These are inside the pinned arrowscrollbox shadow tree. Nova's slot
+     inset narrows only the pin cards. Give their outer shadows clearance
+     inside the scroll clip without changing the native scroll behavior. */
+  @container style(--uc-hover-pin-spacing: 1) {
+    slot[part~="items-wrapper"] {
+      padding-inline: 0 !important;
+    }
+
+    scrollbox[part~="scrollbox"] {
+      padding-block: 4px 6px !important;
+    }
+  }
 }
 
 /* hover 확장 모드가 아닐 때 리사이저가 계속 작동하도록 한다 */
@@ -13225,12 +13341,14 @@ tab-split-view-wrapper
 }
 
 /* =========================================================
-   RESPONSIVE VERTICAL PINNED GRID
+   RESPONSIVE VERTICAL PINNED ROWS
    - equal left/right distribution
    - content-driven height instead of splitter-driven height
    ========================================================= */
 #tabbrowser-tabs[orient="vertical"]
 > #pinned-tabs-container[orient="vertical"] {
+    --uc-vertical-pinned-min-width: 48px;
+
     /* The native shadow grid reads this token. Its default track was
        shorter than the custom card and clipped the bottom of the last row. */
     --tab-height-with-margin-padding:
@@ -13270,7 +13388,7 @@ tab-split-view-wrapper
         grid !important;
 
     grid-template-columns:
-        repeat(auto-fit, minmax(48px, 1fr)) !important;
+        repeat(auto-fit, minmax(var(--uc-vertical-pinned-min-width), 1fr)) !important;
 
     grid-auto-rows:
         var(--tab-height-with-margin-padding) !important;
@@ -13304,6 +13422,34 @@ tab-split-view-wrapper
 
     overflow:
         visible !important;
+}
+
+/* In the regular expanded sidebar, fill each row independently. Switch back
+   to uniform grid tracks during a pin drag: Firefox's drag animation uses
+   the dragged card's width as the horizontal step for every card. */
+@media (not (-moz-pref("sidebar.visibility", "expand-on-hover"))) and
+       (not (-moz-pref("sidebar.visibility", "hide-sidebar"))) {
+    :root:not([zenmode], [sidebar-expand-on-hover])
+    #tabbrowser-tabs[orient="vertical"][expanded]
+    > #pinned-tabs-container[orient="vertical"]:not([dragActive]) {
+        --uc-fill-pinned-rows: 1;
+        --uc-vertical-pinned-row-gap: calc(var(--uc-vertical-pinned-track-height) - var(--uc-expanded-vertical-pinned-height));
+
+        & > .tabbrowser-tab[pinned] {
+            flex: 1 1 min(100%, var(--uc-vertical-pinned-min-width)) !important;
+            inline-size: auto !important;
+        }
+    }
+
+    /* Match the slot inside the arrowscrollbox shadow tree. */
+    @container style(--uc-fill-pinned-rows: 1) {
+        slot[part~="items-wrapper"] {
+            display: flex !important;
+            flex-flow: row wrap !important;
+            row-gap: var(--uc-vertical-pinned-row-gap) !important;
+            padding-block: calc(var(--uc-vertical-pinned-row-gap) / 2) !important;
+        }
+    }
 }
 
 #tabbrowser-tabs[orient="vertical"]
@@ -13807,6 +13953,28 @@ tab-split-view-wrapper
   background-image: none !important;
   border-color: transparent !important;
   box-shadow: none !important;
+}
+
+/* Extension install and permission prompts: use the popup palette for both
+   the main text and the nested domain list, which has its own ink token. */
+@media (forced-colors: none) {
+  @layer liquidmica-light {
+    #notification-popup > #addon-webext-permissions-notification {
+      --uc-addon-permission-ink: light-dark(var(--uc-light-text, #202a37), #f5f5f5);
+      --uc-addon-permission-domain-ink: light-dark(#405064, #d4d8e0);
+
+      & :is(.popup-notification-description, .addon-webext-perm-notification-content) {
+        color-scheme: var(--lm-menu-scheme, light dark) !important;
+        color: var(--uc-addon-permission-ink) !important;
+      }
+      & .addon-webext-perm-notification-content :is(h2, label, description, .addon-webext-perm-list, moz-checkbox) {
+        color: var(--uc-addon-permission-ink) !important;
+      }
+      & .webext-perm-domains-list {
+        --domains-list-text-color: var(--uc-addon-permission-domain-ink) !important;
+      }
+    }
+  }
 }
 
 #notification-popup
@@ -18748,18 +18916,45 @@ tab-split-view-wrapper[hasactivetab]:hover {
   }
 }
 
-/* Nova sidebar footer tools (bookmarks, history, ... , >>) sit farther apart
-   than in Floorp: Nova sizes each moz-button from --tab-min-height and the
-   row keeps Firefox's 12.5px gap. Match Floorp's tighter row (32px buttons,
-   ~38px pitch). Rules inside sidebar-main's shadow tree, scoped to Nova. */
+/* Footer tools and their overflow chevron are in separate button groups
+   inside sidebar-main's shadow tree. Share the size across both groups. */
 @-moz-document url("chrome://browser/content/browser.xhtml") {
+  @media -moz-pref("sidebar.verticalTabs") {
+    .buttons-wrapper {
+      --uc-sidebar-footer-button-size: var(--tab-min-height);
+
+      @media -moz-pref("browser.nova.enabled") {
+        --uc-sidebar-footer-button-size: 32px;
+      }
+
+      > .overflow-button > moz-button.more-tools-button {
+        --button-size-icon: var(--uc-sidebar-footer-button-size) !important;
+        --button-min-height: var(--button-size-icon) !important;
+        --button-outer-padding-inline-start: 0px !important;
+        --button-outer-padding-inline-end: 0px !important;
+        --button-outer-padding-block-start: 0px !important;
+        --button-outer-padding-block-end: 0px !important;
+      }
+
+      > .overflow-button {
+        /* Keep the footer inset outside the click target. */
+        padding-block-end: var(--space-small) !important;
+      }
+
+      &:not(:has(> .tools-and-extensions[orientation="horizontal"])) > .overflow-button {
+        align-items: center !important;
+        padding-block-start: var(--space-small) !important;
+      }
+    }
+  }
+
   @media -moz-pref("browser.nova.enabled") {
     .tools-and-extensions[orientation="horizontal"] {
       gap: 6px !important;
     }
     .tools-and-extensions[orientation="horizontal"] > moz-button {
-      --button-size-icon: 32px !important;
-      --button-min-height: 32px !important;
+      --button-size-icon: var(--uc-sidebar-footer-button-size, 32px) !important;
+      --button-min-height: var(--button-size-icon) !important;
     }
   }
 
@@ -19346,6 +19541,78 @@ tab-split-view-wrapper[hasactivetab]:hover {
     }
     #downloadsListBox .downloadButton:hover:active > .button-box {
       background-color: light-dark(rgb(52 65 82 / 20%), rgb(255 255 255 / 24%)) !important;
+    }
+  }
+}
+
+/* All-tabs marks the active tab on the row, not on its inner button.
+   Give that row the same single raised surface as a menu hover in dark mode. */
+@-moz-document url("chrome://browser/content/browser.xhtml") {
+  @media (forced-colors: none) and (-moz-pref("browser.theme.toolbar-theme", 0)),
+         (forced-colors: none) and (prefers-color-scheme: dark) and (not (-moz-pref("browser.theme.toolbar-theme", 1))) {
+    #customizationui-widget-panel[viewId="allTabsMenu-allTabsView"] #allTabsMenu-allTabsView
+    .all-tabs-item[selected] {
+      background: rgb(255 255 255 / 13%) !important;
+      border: 1px solid rgb(255 255 255 / 14%) !important;
+      border-radius: 8px !important;
+      box-shadow: inset 0 1px 0 rgb(255 255 255 / 12%), 0 2px 7px rgb(0 0 0 / 24%) !important;
+    }
+    #customizationui-widget-panel[viewId="allTabsMenu-allTabsView"] #allTabsMenu-allTabsView
+    .all-tabs-item[selected] > .all-tabs-button {
+      background: transparent !important;
+      border-color: transparent !important;
+      box-shadow: none !important;
+    }
+  }
+}
+
+/* Keep the all-tabs mute and close hit targets and hover surfaces identical. */
+@-moz-document url("chrome://browser/content/browser.xhtml") {
+  @media (forced-colors: none) {
+    @layer liquidmica-light {
+      #customizationui-widget-panel[viewId="allTabsMenu-allTabsView"] #allTabsMenu-allTabsView
+      .all-tabs-item > .all-tabs-secondary-button:is(.all-tabs-mute-button, .all-tabs-close-button) {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        box-sizing: border-box !important;
+        flex: 0 0 28px !important;
+        width: 28px !important;
+        min-width: 28px !important;
+        max-width: 28px !important;
+        height: 28px !important;
+        min-height: 28px !important;
+        max-height: 28px !important;
+        margin: 2px 3px !important;
+        padding: 0 !important;
+        border: 1px solid transparent !important;
+        border-radius: 7px !important;
+        background: transparent !important;
+        box-shadow: none !important;
+      }
+      #customizationui-widget-panel[viewId="allTabsMenu-allTabsView"] #allTabsMenu-allTabsView
+      .all-tabs-item > .all-tabs-secondary-button:is(.all-tabs-mute-button, .all-tabs-close-button):not([disabled]):hover {
+        background: light-dark(rgb(42 52 65 / 12%), rgb(255 255 255 / 16%)) !important;
+        border-color: light-dark(rgb(39 57 79 / 16%), rgb(255 255 255 / 16%)) !important;
+        box-shadow: inset 0 1px 0 rgb(255 255 255 / 18%) !important;
+      }
+      #customizationui-widget-panel[viewId="allTabsMenu-allTabsView"] #allTabsMenu-allTabsView
+      .all-tabs-item > .all-tabs-secondary-button:is(.all-tabs-mute-button, .all-tabs-close-button):not([disabled]):hover:active {
+        background: light-dark(rgb(42 52 65 / 20%), rgb(255 255 255 / 24%)) !important;
+      }
+      /* The menu defaults to flex-start; center the icon-only content. */
+      #customizationui-widget-panel[viewId="allTabsMenu-allTabsView"] #allTabsMenu-allTabsView
+      .all-tabs-item > .all-tabs-secondary-button:is(.all-tabs-mute-button, .all-tabs-close-button) > .toolbarbutton-text {
+        display: none !important;
+      }
+      #customizationui-widget-panel[viewId="allTabsMenu-allTabsView"] #allTabsMenu-allTabsView
+      .all-tabs-item > .all-tabs-secondary-button:is(.all-tabs-mute-button, .all-tabs-close-button) > .toolbarbutton-icon {
+        display: block !important;
+        width: 16px !important;
+        height: 16px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
     }
   }
 }
