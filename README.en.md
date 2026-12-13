@@ -42,7 +42,7 @@ Menus, dialogs, and notification popups have been restyled to match. Icons have 
 
 ### Installing and applying the theme
 
-1. At the top of this repository, select `Code` → `Download ZIP`.
+1. Select the `Code` tab at the top, then click `Code` → `Download ZIP` at the top of the repository.
 2. Enter `about:profiles` in the Firefox address bar.
 3. Under `Root Directory` for the profile you use, click `Open Folder`.
 4. Move the `Chrome` folder from the extracted archive into the profile's root directory as-is.
