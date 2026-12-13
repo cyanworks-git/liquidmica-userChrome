@@ -1,98 +1,87 @@
 <div align="center">
-<img width="500" height="333" alt="index" src="https://github.com/user-attachments/assets/68c90e88-03c6-4d31-a0c2-4dde1501ba78" />
-
+<img width="960" height="540" alt="liquid-mica-promo-loop" src="https://github.com/user-attachments/assets/116c8870-dcfd-4b97-b9b9-9d09030cfe18" />
   <div id="user-content-toc">
     <ul align="center" style="list-style: none; padding: 0; margin: 0;">
       <summary>
         <h1>Liquid Mica</h1>
       </summary>
-      <img src="https://img.shields.io/badge/Firefox-155.0.1-FF7139?style=flat&logo=firefoxbrowser&logoColor=white"/>
-      <img src="https://img.shields.io/badge/Firefox Developer Edition-156.0b3-0093EE?style=flat&logo=firefoxbrowser&logoColor=white"/>
-      <img src="https://img.shields.io/badge/Floorp-12.17.2@155.0-5309E8?style=flat&logo=floorp&logoColor=white"/>
+      <img src="https://img.shields.io/badge/Firefox-162.0-FF7139?style=flat&logo=firefoxbrowser&logoColor=white"/>
+      <img src="https://img.shields.io/badge/Firefox Developer Edition-162.0b3-0093EE?style=flat&logo=firefoxbrowser&logoColor=white"/>
+      <img src="https://img.shields.io/badge/Floorp-12.21.5@162.0-5309E8?style=flat&logo=floorp&logoColor=white"/>
     </ul>
-  </div>
+
+   </div>
 
 A Firefox userChrome theme that blends the look of macOS Liquid Glass with Windows Mica.
 
-[한국어로 보기](./README.md)
+[한국어](./README.md) | [Changelog(Korean)](./CHANGELOG.md)
 
 </div>
 
-> [!NOTE]
-> This translation was made with the help of ChatGPT.
-> <br>If you notice any missing or incorrect translations, contributions based on the original Korean text are greatly appreciated.
-
 ## Overview
 
-Liquid Mica was created as an experiment to bring a macOS-inspired Liquid Glass aesthetic to the otherwise plain Firefox interface, combined with the visual characteristics of Windows Mica.
+I wanted an alternative to the divisive Nova design and the plainer look of Proton. Liquid Mica grew out of a simple idea: what if Firefox combined the look of macOS Liquid Glass with the blur of Windows Mica? I built the theme by vibe coding with ChatGPT (Codex), with some help from Gemini and Claude.
 
-The theme was primarily built through vibe coding with ChatGPT (Codex), with some additional help from Gemini.
-
-Menus, message boxes, notification popups, and many other UI elements have been customized to match the overall design. The theme also adds icons to several otherwise plain menu items and is designed to work flexibly with both horizontal and vertical tab layouts.
-
-## Preview (image)
-
-<details>
-  <summary>Click here to preview</summary>
-  <img width="100%" alt="1" src="https://github.com/user-attachments/assets/a843df25-fc12-4164-ac81-bec0c87c7804" />
-  <img width="100%" alt="2" src="https://github.com/user-attachments/assets/b6ad72f8-6cba-4034-9259-98e6a09e0b6b" />
-  <img width="100%" alt="3" src="https://github.com/user-attachments/assets/00dc6a1d-3c03-4638-9b88-5654fc79b7fb" />
-  <img width="100%" alt="4" src="https://github.com/user-attachments/assets/66f22a22-51f2-4c77-94c9-0d8c69b4ac18" />
-  <img width="100%" alt="5" src="https://github.com/user-attachments/assets/464ee584-a0f5-405f-a4fa-a3fd2d9cbe2d" />
-</details>
+Menus, dialogs, and notification popups have been restyled to match. Icons have been added to menus, and the theme adapts to vertical tabs as well.
 
 ## Installation
 
 > [!WARNING]
-> * This theme has been tested on **Windows 11 in Dark Mode**. Light Mode is currently not supported.
-> * Since this theme relies on the **Windows Mica design system**, it is not compatible with other operating systems.
-> * This theme has been tested on **Firefox 153.0.3**, **Firefox Developer Edition 154.0b10** and **Floorp 12.16.4@153.0**. Using older versions may cause parts of the interface or theme styling to break.
-> * **This theme does not support the Nova design**. If it is currently enabled, please refer to the instructions below.
+> * This theme was tested on Windows 11 in dark mode. Light mode is not supported.
+> * The theme uses the Windows Mica material and is not compatible with other operating systems.
+> * The theme was tested on the browser versions shown above. Some styles may not work correctly on older versions.
 
-### Before Installation
+### Before installing
 
-1. Enter `about:config` in the Firefox address bar. If a warning page appears, click **Accept the Risk and Continue**.
-2. Search for `toolkit.legacyUserProfileCustomizations.stylesheets` and set it to `true`.
-3. Search for `widget.windows.mica` and set it to `true`.
-4. Search for `widget.windows.mica.popups` and make sure its value is set to `1` or `2`. If it is set to `0`, change it to either `1` or `2`.
-5. Search for `widget.windows.mica.toplevel-backdrop` and set its value to `2`.
-6. This theme does not support the Nova design. Make sure `browser.nova.enabled` is set to `false`.
+1. Enter `about:config` in the Firefox address bar. If a warning appears, click `Accept the Risk and Continue`.
+2. Find `toolkit.legacyUserProfileCustomizations.stylesheets` and double-click it to set it to `true`.
+3. Find `widget.windows.mica` and double-click it to set it to `true`.
+4. Find `widget.windows.mica.popups` and make sure it is set to either `1` or `2`. If it is set to `0`, change it to `1` or `2`.
+5. Find `widget.windows.mica.toplevel-backdrop` and set it to `2`.
+6. Find `svg.context-properties.content.enabled` and double-click it to set it to `true`.
 
-### Installing and Applying the Theme
+### Installing and applying the theme
 
-1. At the top of the page, click `Code` → `Download ZIP` to download the repository as a ZIP file.
+1. At the top of this repository, select `Code` → `Download ZIP`.
 2. Enter `about:profiles` in the Firefox address bar.
-3. Find the profile currently in use and click **Open Folder** next to the **Root Directory**.
-4. Create a folder named `chrome`, then move the downloaded theme files into it.
-5. Either rename `liquidmica.css` to `userChrome.css`, or create a new `userChrome.css` file and add the following line:
+3. Under `Root Directory` for the profile you use, click `Open Folder`.
+4. Move the `Chrome` folder from the extracted archive into the profile's root directory as-is.
+5. Restart Firefox.
 
-   ```css
-   @import url("liquidmica.css");
-   ```
+### Using Liquid Mica alongside another theme
 
-6. Restart Firefox.
+To use Liquid Mica alongside another theme, move the `Chrome` folder from the archive into your existing `Chrome` folder, then rename the folder you just moved to `LiquidMica`.
+
+To apply Liquid Mica, open `userChrome.css` and add the following:
+<br>
+```css
+@import url("LiquidMica/userChrome.css");
+```
 <br>
 <br>
+
 
 <img width="100%" alt="6" src="https://github.com/user-attachments/assets/ed065261-dd11-450f-94e1-e5cc1d128cb6" />
 
-## Floorp Support
+## Floorp support
 
-Liquid Mica also supports **Floorp**, a browser based on the same Gecko engine as Firefox. Floorp-specific styling is handled by `liquidmica_for_floorp.css`.
+Liquid Mica also supports Floorp, which uses the same Gecko engine as Firefox. Floorp-specific styles are handled by `for_floorp.css`.
 
-Unlike Floorp's default layout, the Floorp sidebar is fixed to the left side. Since its position currently cannot be configured through Floorp Hub, Liquid Mica automatically changes the layout when vertical tabs or the default Firefox sidebar are enabled on the left.
+Unlike the default Floorp layout, the theme keeps Floorp's own sidebar on the left, and its location cannot currently be changed through Floorp Hub. When vertical tabs or the built-in Firefox sidebar are on the left, the Floorp sidebar sits immediately to their right, with its panel opening next to it.
 
-In these cases, the Floorp sidebar is moved to the right side instead, keeping the interface properly ordered. Sidebar panels are also positioned correctly next to it.
+Floorp-specific menus and windows have also been styled to match the theme.
 
-Floorp-specific menus, windows, and other interface elements have also been restyled to match the Liquid Mica theme.
-
-### Installing the Theme on Floorp
+### Installing the theme in Floorp
 
 > [!NOTE]
-> To ensure the theme is applied correctly, you **must use the `Proton` theme**.
-> You can enable it from:
-> **Menu (☰) → Floorp Hub → Tabs & Appearance**.
+> Use the `Proton` theme for Liquid Mica to display correctly.
+> You can select it under `Menu (☰)` → `Floorp Hub` → `Tabs & Appearance`. The `Floorp Hub` menu entry may appear blank in the current version due to a translation issue.
 
-1. At the top of the page, click `Code` → `Download ZIP` to download the repository as a ZIP file.
-2. In Floorp, open **Menu (☰)** → **Styles** → **Open Stylesheet Folder**. This will open the `chrome` directory used for custom stylesheets.
-3. Move the downloaded theme files into this folder.
+1. At the top of this repository, select `Code` → `Download ZIP`.
+2. In Floorp, select `Menu (☰)` → `Style` → `Open Stylesheet Folder` to open the `chrome` folder.
+3. Copy the downloaded files into that folder.
+4. Restart Floorp and check that the theme has been applied.
+
+> [!TIP]
+> * Four CSS files should appear under `Menu (☰)` → `Style`.
+> * Only `userChrome.css` needs to be checked for all styles to apply.
