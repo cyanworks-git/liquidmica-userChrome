@@ -6999,6 +6999,29 @@ tooltip:-moz-native-anonymous :is(.tooltip-label, label, description),
     }
 }
 
+/* The extensions panel can inherit a dark color scheme even in light mode.
+   Give both the panel-wide and per-extension blocklist warnings a matching
+   surface, ink and icon stripe, without changing the warning itself. */
+@media (forced-colors: none) {
+    @layer liquidmica-light {
+        #unified-extensions-view :is(#unified-extensions-messages-container > moz-message-bar, moz-message-bar.unified-extensions-item-messagebar)[type="warning"] {
+            color-scheme: var(--lm-menu-scheme, light dark) !important;
+            --uc-extension-warning-ink: light-dark(#362511, #fff2dc);
+            --message-bar-background-color: light-dark(rgb(255 246 226 / 94%), var(--message-bar-background-color-warning)) !important;
+            --message-bar-text-color: var(--uc-extension-warning-ink) !important;
+            --message-bar-border-color: light-dark(rgb(130 85 22 / 27%), rgb(255 211 134 / 22%)) !important;
+            --message-bar-icon-background-color: light-dark(rgb(232 170 63 / 26%), var(--message-bar-icon-background-color-warning)) !important;
+            --message-bar-icon-color: light-dark(#845008, var(--icon-color-warning)) !important;
+            color: var(--uc-extension-warning-ink) !important;
+        }
+
+        #unified-extensions-view :is(#unified-extensions-messages-container > moz-message-bar, moz-message-bar.unified-extensions-item-messagebar)[type="warning"] > a {
+            color: var(--uc-extension-warning-ink) !important;
+            text-decoration: underline !important;
+        }
+    }
+}
+
 /* =====================================================================
    MAIN MENUBAR POPUPS — NATIVE MICA + LIQUID GLASS
    파일 / 편집 / 보기 / 기록 / 북마크 / 도구 / 도움말
@@ -8372,16 +8395,17 @@ menuseparator {
     overflow: hidden !important;
 }
 
-/* Window-level commonDialog is used by the "close multiple tabs" prompt.
-   Restore its previous 16px visual offset without moving website prompts or
-   separate chrome documents such as the bookmark properties editor. */
-#window-modal-dialog
-> .dialogOverlay:has(
-    > .dialogBox
-    > .dialogFrame[src^="chrome://global/content/commonDialog"]
-)
-> .dialogBox {
-    inset-block-start: 16px !important;
+/* Keep window-level confirmations (including Close Tabs) below the toolbar.
+   SubDialog loads into a named frame, so a browser[src] check is unreliable.
+   Keep Firefox's viewport clamp for short windows; leave tab prompts alone. */
+#window-modal-dialog[open]:not(.spotlight)
+> .dialogOverlay[topmost="true"]
+> .dialogBox[resizable="false"]:not(.spotlightBox) {
+    margin-top: clamp(
+        3px,
+        calc(var(--chrome-offset, 20px) + 12px),
+        calc(100vh - var(--subdialog-inner-height, 0px) - 5px)
+    ) !important;
 }
 
 /* 중복 간섭을 일으키는 가상 레이어 완전 제거 */
@@ -15530,7 +15554,7 @@ tab-split-view-wrapper[hasactivetab]
 }
 
 
-/* Pin the sound/mute/play control to the favicon's bottom-end corner. */
+/* Use one sound/mute/play badge for compact tabs and hover-expanded tabs. */
 :is(
     #tabbrowser-tabs[orient="horizontal"]
     .tabbrowser-tab[pinned],
@@ -15541,11 +15565,50 @@ tab-split-view-wrapper[hasactivetab]
     #tabbrowser-tabs[orient="vertical"]:not([expanded])
     .tabbrowser-tab
 )
-.tab-icon-overlay:is(
-    [soundplaying],
-    [muted],
-    [activemedia-blocked]
-) {
+.tab-icon-stack {
+    --uc-compact-tab-audio-badge: 1;
+}
+
+@media (-moz-pref("sidebar.revamp")) and (-moz-pref("sidebar.verticalTabs")) and
+       (-moz-pref("sidebar.visibility", "expand-on-hover")) {
+    /* Key off the preference so resizing or pinning the launcher open
+       cannot swap the audio control back into the title's layout. */
+    :root:not([zenmode]) #sidebar-container #tabbrowser-tabs[orient="vertical"][expanded]
+    .tabbrowser-tab:not([pinned], [crashed]) {
+        & .tab-icon-stack {
+            --uc-compact-tab-audio-badge: 1;
+            position: relative !important;
+            flex: 0 0 16px !important;
+            inline-size: 16px !important;
+            block-size: 16px !important;
+            margin-inline-end: max(9px, var(--tab-icon-margin-inline-end, 0px)) !important;
+            overflow: visible !important;
+        }
+
+        & .tab-icon-stack > :is(.tab-icon-image, .tab-throbber, .tab-icon-pending, .tab-sharing-icon-overlay) {
+            margin-inline-end: 0 !important;
+        }
+
+        & .tab-audio-button {
+            display: none !important;
+        }
+
+        & .tab-icon-overlay {
+            -moz-context-properties: fill;
+            &[soundplaying] { list-style-image: url("chrome://browser/skin/tabbrowser/tab-audio-playing-small.svg"); }
+            &[muted] { list-style-image: url("chrome://browser/skin/tabbrowser/tab-audio-muted-small.svg"); }
+            &[activemedia-blocked] { list-style-image: url("chrome://browser/skin/tabbrowser/tab-audio-blocked-small.svg"); }
+        }
+    }
+}
+
+@container style(--uc-compact-tab-audio-badge: 1) {
+  :is(#tabbrowser-tabs[orient], #pinned-tabs-container[orient])
+  .tabbrowser-tab .tab-icon-stack > .tab-icon-overlay:is(
+      [soundplaying],
+      [muted],
+      [activemedia-blocked]
+  ) {
     box-sizing:
         border-box !important;
 
@@ -15629,6 +15692,7 @@ tab-split-view-wrapper[hasactivetab]
 
     pointer-events:
         auto !important;
+  }
 }
 
 /* =========================================================
@@ -18280,9 +18344,13 @@ tab-split-view-wrapper[hasactivetab]:hover {
     #playbackRateSettings {
       --settings-panel-background-color: rgb(24 27 34 / 76%) !important;
       --settings-panel-text-color: rgb(248, 250, 253) !important;
+      --uc-pip-rate-selected: rgb(52 88 109 / 74%);
+      --uc-pip-rate-selected-hover: rgb(66 111 133 / 84%);
+      --uc-pip-rate-selected-active: rgb(42 76 95 / 86%);
+      --uc-pip-rate-selected-edge: rgb(172 227 244 / 52%);
     }
     #playbackRateSettings > .panel-controls-box {
-      background: linear-gradient(155deg, rgb(255 255 255 / 10%), transparent 62%),
+      background: linear-gradient(155deg, rgb(255 255 255 / 4%), transparent 62%),
         var(--settings-panel-background-color) !important;
       border: 1px solid rgb(255 255 255 / 25%) !important;
       border-radius: 14px !important;
@@ -18294,19 +18362,38 @@ tab-split-view-wrapper[hasactivetab]:hover {
       color: rgb(248, 250, 253) !important;
     }
     #controls #playbackRateSettings .playback-rate-preset[aria-pressed="true"] {
-      --uc-pip-button-rest-shadow: inset 0 0 0 1px rgb(172 227 244 / 65%),
-        inset 0 2px 1px -1px rgb(239 252 255 / 65%),
-        inset 0 -2px 2px rgb(9 22 32 / 50%),
-        0 3px 7px rgb(0 0 0 / 40%);
-      --uc-pip-button-hover: rgb(66 111 133 / 84%);
-      --uc-pip-button-pressed: rgb(42 76 95 / 86%);
-      --uc-pip-button-hover-edge: rgb(190 235 250 / 76%);
-      background-color: rgb(52 88 109 / 74%) !important;
-      background-image: linear-gradient(162deg, rgb(220 248 255 / 36%),
-        rgb(153 213 236 / 12%) 45%, rgb(12 28 40 / 34%)) !important;
+      --uc-pip-button-rest-shadow: inset 0 0 0 1px var(--uc-pip-rate-selected-edge),
+        inset 0 1px 1px rgb(255 255 255 / 20%),
+        inset 0 -1px 1px rgb(0 0 0 / 24%),
+        0 2px 6px rgb(0 0 0 / 28%);
+      --uc-pip-button-hover: var(--uc-pip-rate-selected-hover);
+      --uc-pip-button-pressed: var(--uc-pip-rate-selected-active);
+      --uc-pip-button-hover-edge: var(--uc-pip-rate-selected-edge);
+      background-color: var(--uc-pip-rate-selected) !important;
+      background-image: linear-gradient(180deg, rgb(255 255 255 / 9%), transparent 75%) !important;
     }
-    #controls #playbackRateSettings .playback-rate-preset[aria-pressed="true"]:enabled:hover:active {
-      background-image: linear-gradient(180deg, rgb(13 32 44 / 28%), transparent 76%) !important;
+    #controls #playbackRateSettings .playback-rate-preset[aria-pressed="true"]:enabled:active {
+      background-color: var(--uc-pip-button-pressed) !important;
+      background-image: none !important;
+      box-shadow: inset 0 0 0 1px var(--uc-pip-button-hover-edge),
+        inset 0 2px 4px rgb(0 0 0 / 27%) !important;
+    }
+
+    @media -moz-pref("browser.nova.enabled") {
+      /* PiP stays dark over video regardless of the browser's light/dark theme. */
+      #playbackRateSettings {
+        --uc-pip-rate-accent: #cfb3ff;
+        --uc-pip-rate-selected: rgb(87 65 125 / 84%);
+        --uc-pip-rate-selected-hover: rgb(106 81 145 / 90%);
+        --uc-pip-rate-selected-active: rgb(68 49 100 / 90%);
+        --uc-pip-rate-selected-edge: rgb(207 179 255 / 54%);
+      }
+      #playbackRateSettings #playback-rate-value {
+        color: var(--uc-pip-rate-accent) !important;
+      }
+      #playbackRateSettings #playback-rate-slider::-moz-range-progress {
+        background-color: var(--uc-pip-rate-accent) !important;
+      }
     }
   }
 
@@ -18354,6 +18441,48 @@ tab-split-view-wrapper[hasactivetab]:hover {
       color-scheme: var(--lm-menu-scheme, light dark) !important;
       background: transparent !important;
       --panel-background-color: light-dark(rgb(252 253 255 / 74%), var(--popup-background-color, #171519)) !important;
+    }
+  }
+}
+
+/* The post-install doorhanger is in the app-menu panel, not
+   #notification-popup. Let the native popup provide the backdrop, and
+   remove the inset shadow frame so only the outer rounded tint is visible. */
+@-moz-document url("chrome://browser/content/browser.xhtml") {
+  @media (forced-colors: none) {
+    @layer liquidmica-light {
+      #appMenu-notification-popup:has(> #appMenu-addon-installed-notification:not([hidden])) {
+        appearance: none !important;
+        color-scheme: var(--lm-menu-scheme, light dark) !important;
+        --panel-background: transparent !important;
+        --panel-background-color: transparent !important;
+        --arrowpanel-background: transparent !important;
+        --panel-border-color: transparent !important;
+        --arrowpanel-border-color: transparent !important;
+        --panel-box-shadow: none !important;
+        --panel-box-shadow-margin: 0px !important;
+        --panel-border-radius: 0px !important;
+        --uc-addon-installed-radius: var(--uc-context-native-radius, 10px);
+        background: var(--lm-native-context-tint, light-dark(rgb(252 253 255 / 74%), rgb(8 10 13 / 46%))) !important;
+        border: 0 !important;
+        border-radius: var(--uc-addon-installed-radius) !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+        clip-path: inset(0 round var(--uc-addon-installed-radius)) !important;
+
+        @media (-moz-windows-mica-popups) {
+          appearance: auto !important;
+          -moz-default-appearance: menupopup !important;
+        }
+      }
+
+      #appMenu-notification-popup:has(> #appMenu-addon-installed-notification:not([hidden]))::part(content),
+      #appMenu-notification-popup:has(> #appMenu-addon-installed-notification:not([hidden])) .panel-arrowcontent {
+        background: transparent !important;
+        border: 0 !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+      }
     }
   }
 }
