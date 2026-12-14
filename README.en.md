@@ -14,7 +14,7 @@
 
 A Firefox userChrome theme that blends the look of macOS Liquid Glass with Windows Mica.
 
-[한국어](./README.md) | [Changelog(Korean)](./CHANGELOG.md)
+[한국어](./README.md) | [Changelog](./CHANGELOG.en.md)
 
 </div>
 
